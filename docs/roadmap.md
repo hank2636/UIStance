@@ -14,7 +14,7 @@
 | 0.1 | 爬取 AI 做 UI 相關 GitHub repos | v0、Lovable、bolt、shadcn 生態、awesome-lists | 🔄 進行中 |
 | 0.2 | 爬取 Claude Code 的 UI plugins/skills | marketplace、claude-skill topic、awesome-claude-code | 🔄 進行中 |
 | 0.3 | 整理 shortlist 給主人圈選 | 結構化比較表 + 推薦理由 | ⬜ |
-| 0.4 | 決定最終產出形態 | 文件 / skill / 套件 / 混合 | ⬜ |
+| 0.4 | 決定最終產出形態 | ✅ `.claude/skills/*`，內容通用給其他 AI | ✅ |
 | 0.5 | 寫入 spec.md 定案 | 範圍、目標使用者、驗收標準 | ⬜ |
 
 ### 驗收標準

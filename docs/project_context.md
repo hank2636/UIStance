@@ -30,10 +30,11 @@ AI 收到 UI 任務後能：
 - 整理 shortlist 給主人圈選
 - 決定最終產出形態（文件 / skill / 套件）
 
-## 關鍵決策（暫定，待 Phase 0 結束後定案）
+## 關鍵決策（2026-11-18 定案）
 
-1. **產出形態**：待定（文件集合 / Claude skills / npm 套件 / 混合）
-2. **主要目標 AI**：Claude Code（其他 LLM 相容性待定）
+1. **產出形態**：Claude Code 的自製 skill 集合，放在 `.claude/skills/*`
+2. **目標 AI**：Claude Code 為主，但內容需能通用給其他 AI（GPT / Gemini / Cursor 等）
+   - 做法：SKILL.md 寫成「可被當作 system prompt / instructions 的獨立文件」，Claude Code 吃 frontmatter，其他 AI 直接用 markdown 內文
 3. **技術棧**：若需要 reference implementation，預設 React + Tailwind + shadcn/ui
 4. **授權**：待定（MIT / Apache 2.0 / 專案內部用）
 
@@ -41,6 +42,5 @@ AI 收到 UI 任務後能：
 
 | # | 問題 | 預設假設 |
 |---|------|----------|
-| Q1 | 產出形態是什麼？ | 待 Phase 0 結束決定 |
-| Q2 | 要支援 Claude 以外的 AI 嗎？ | 待定 |
-| Q3 | 訊息末尾「183」是什麼意思？ | 暫時當作主人誤打，待確認 |
+| Q1 | 授權採用哪個？ | 待定 |
+| Q2 | 要不要公開到 GitHub？ | 待定 |

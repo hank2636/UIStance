@@ -13,10 +13,9 @@
 - 用更少的往返、更少的 token 完成設計 → 實作
 - 在設計決策（色彩、字型、間距、動效、RWD）上做出更穩定的判斷
 
-產出形態（待主人最終確認）：
-- 文件集合（spec + checklist + rubric）
-- Claude Code 的 skill / plugin
-- 可被其他專案 import 的 prompt templates / design tokens
+**產出形態（2026-11-18 定案）：**
+- Claude Code 的自製 skill 集合，放在 `.claude/skills/*`
+- 內容需「通用給其他 AI」：SKILL.md 的 markdown 內文要能直接拿來當 GPT / Gemini / Cursor 的 system prompt 或 instructions。Claude 吃 frontmatter + 內文，其他 AI 只用內文
 
 ---
 
@@ -102,7 +101,10 @@ UI-Max/
 │   ├── roadmap.md            → Phase 1-N 任務清單與驗收標準
 │   ├── research/             → Research Agent 產出的外部資料整理
 │   └── ux/                   → 若需要設計產出時放這裡
-└── skills/                   → 自製 Claude Code skills（後續建立）
+└── .claude/
+    └── skills/               → 自製 Claude Code skills（Phase 2 建立）
+        └── <skill-name>/
+            └── SKILL.md      → 含 frontmatter；內文需能當通用 prompt 用
 ```
 
 ---
