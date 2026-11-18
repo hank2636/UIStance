@@ -3,255 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trace · 本週概覽</title>
+<title>Trace · 外展訪視指揮</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #EEEEF2;
-  --bg-2: #E4E5EB;
+  --bg: #F7F6F2;
+  --bg-2: #F0ECE4;
   --surface: #FFFFFF;
-  --ink: #171923;
-  --ink-2: #41434C;
-  --muted: #71787F;
-  --muted-2: #A4A8AF;
-  --line: #E8EAEE;
-  --line-strong: #D9DCE2;
-  --accent: #E67337;
-  --accent-ink: #B14C14;
-  --accent-soft: #FBE4D5;
-  --green: #4F9A5E;
-  --green-soft: #D7ECD9;
+  --ink: #0F172A;
+  --ink-2: #2B2F36;
+  --muted: #767468;
+  --muted-2: #A09E93;
+  --line: #E6DFD0;
+  --line-soft: #EFE9DC;
+  --orange: #FF5500;
+  --orange-dark: #D64900;
+  --orange-soft: #FFE4D4;
+  --green: #0E8A4C;
+  --green-soft: #DBF0E3;
   --red: #C8463C;
   --red-soft: #F6D6D1;
-  --dark: #171923;
-  --dark-2: #2A2D3A;
-  --sans: "Inter", "Noto Sans TC", -apple-system, sans-serif;
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px;
+  --amber: #B07900;
+  --amber-soft: #F7E8B8;
+
+  --sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: transparent; }
 
-.app { display: grid; grid-template-columns: 64px 1fr; min-height: 100vh; padding: 10px; gap: 10px; }
+.page { max-width: 1240px; margin: 0 auto; padding: 24px; }
 
-/* Dark narrow sidebar */
-.side {
-  background: var(--dark);
-  border-radius: var(--r-lg);
-  padding: 16px 10px;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  color: #D0D3D9;
-}
-.side .logo {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: var(--accent); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--sans); font-weight: 800; font-size: 15px;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-}
-.side-item {
-  width: 40px; height: 40px; border-radius: 10px;
-  display: inline-flex; align-items: center; justify-content: center;
-  color: #A4A8AF; font-size: 15px;
-  transition: all 120ms ease-out;
-}
-.side-item:hover { background: var(--dark-2); color: #fff; }
-.side-item[aria-current="page"] { background: #0C0E15; color: #fff; }
-.side-item[aria-current="page"]::after { content: ""; position: absolute; left: -10px; width: 3px; height: 20px; background: var(--accent); border-radius: 2px; }
-.side-sep { height: 1px; width: 24px; background: #2E313D; margin: 10px 0; }
-.side .foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.side .foot .profile { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #D97B47, #A8502A); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; letter-spacing: 0.02em; }
-
-/* Main column */
-.content { display: flex; flex-direction: column; gap: 10px; }
-
-/* Top bar */
+/* Top pill bar (like waylinetalent.com floating topbar) */
 .topbar {
-  background: var(--surface); border-radius: var(--r-md);
-  padding: 14px 20px; display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 32px -16px rgba(15, 23, 42, 0.08);
+  margin-bottom: 20px;
 }
-.topbar .title { display: flex; flex-direction: column; gap: 2px; }
-.topbar .title h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
-.topbar .title .sub { font-size: 11.5px; color: var(--muted); }
-.topbar .title .sub .live { color: var(--green); font-weight: 500; }
-.topbar .title .sub .live::before { content: "●"; margin-right: 4px; }
-.topbar .spacer { flex: 1; }
-.topbar .search {
-  display: flex; align-items: center; gap: 8px; padding: 0 14px;
-  height: 36px; background: var(--bg); border-radius: 10px; min-width: 320px;
-  font-size: 13px; color: var(--muted);
+.topbar .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; }
+.topbar .logo svg { width: 28px; height: 20px; }
+.topbar .logo .co { font-weight: 500; color: var(--muted); font-size: 14px; padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--line); letter-spacing: 0; }
+.topbar nav { display: inline-flex; gap: 2px; flex: 1; margin-left: 12px; }
+.topbar nav a {
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 500; color: var(--ink-2);
+  position: relative;
 }
-.topbar .search input { flex: 1; border: 0; background: transparent; outline: 0; font-size: 13px; }
-.topbar .bell { width: 36px; height: 36px; border-radius: 10px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; color: var(--ink); position: relative; }
-.topbar .bell::after { content: ""; position: absolute; top: 9px; right: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--bg); }
-.btn-dark {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 36px; padding: 0 16px;
-  background: var(--dark); color: #fff;
-  border-radius: 999px; font-size: 13px; font-weight: 500;
+.topbar nav a:hover { color: var(--ink); background: var(--bg-2); }
+.topbar nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.topbar nav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; translate: -50% 0;
+  width: 18px; height: 2px; background: var(--orange); border-radius: 2px;
 }
-.btn-dark:hover { background: var(--dark-2); }
-.btn-dark .spark { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
-
-/* Tabs row */
-.tab-row {
-  background: var(--surface); border-radius: var(--r-md);
-  padding: 10px 20px; display: flex; align-items: center; gap: 4px;
-  border: 1px solid var(--line);
-}
-.tab-pill {
-  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2);
-}
-.tab-pill:hover { background: var(--bg); }
-.tab-pill[aria-current="true"] { background: var(--ink); color: #fff; }
-.tab-row .spacer { flex: 1; }
-.tab-row .meta {
-  display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px;
-}
-.tab-row .meta .k { color: var(--ink); font-weight: 500; }
-.chip {
+.topbar .status-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; border-radius: 999px;
-  background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 500;
+  padding: 5px 10px; background: var(--bg-2);
+  border-radius: 999px; font-family: var(--mono); font-size: 11px;
+  color: var(--ink-2); font-weight: 500; letter-spacing: 0.02em;
 }
-.chip-ghost { background: transparent; border: 1px solid var(--line-strong); }
-
-/* KPI tiles */
-.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.kpi-tile {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--r-md); padding: 14px 16px 10px;
-  position: relative; overflow: hidden;
-}
-.kpi-tile .lab { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
-.kpi-tile .lab .delta { font-weight: 500; }
-.kpi-tile .lab .delta.up { color: var(--green); }
-.kpi-tile .lab .delta.down { color: var(--red); }
-.kpi-tile .val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.kpi-tile .val small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 3px; }
-.kpi-tile .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-.kpi-tile .sub.warn { color: var(--accent-ink); }
-.kpi-tile .spark { margin-top: 6px; }
-
-/* Main row */
-.main-row { display: grid; grid-template-columns: 1fr 340px; gap: 10px; }
-
-.chart-card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--r-md); padding: 18px 20px 14px;
-}
-.chart-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
-.chart-head .t { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.chart-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.chart-head .legend { display: inline-flex; gap: 14px; font-size: 11.5px; color: var(--ink-2); }
-.chart-head .legend span { display: inline-flex; align-items: center; gap: 5px; }
-.chart-head .legend span::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--muted-2); }
-.chart-head .legend .l-rate::before { background: transparent; border-bottom: 2px solid var(--accent); width: 14px; height: 7px; border-radius: 0; }
-.chart-head .legend .l-count::before { background: var(--dark); border-radius: 2px; }
-
-.chart-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; align-items: end; height: 170px; padding: 0 4px; margin-top: 10px; position: relative; }
-.chart-bars::before { content: ""; position: absolute; left: 0; right: 0; bottom: 20px; height: 1px; background: var(--line); }
-.bar-col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.bar-col .bar { width: 70%; background: var(--line-strong); border-radius: 4px 4px 0 0; position: relative; }
-.bar-col .bar.active { background: var(--dark); }
-.bar-col .lab { font-size: 10.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.02em; }
-.bar-col .bubble {
-  position: absolute; top: -32px; left: 50%; translate: -50% 0;
-  padding: 3px 7px; background: var(--dark); color: #fff;
-  font-size: 11px; font-weight: 500; border-radius: 4px;
-  font-variant-numeric: tabular-nums;
-}
-.bar-col .bubble::after { content: ""; position: absolute; left: 50%; bottom: -3px; translate: -50% 0; border: 3px solid transparent; border-top-color: var(--dark); border-bottom: 0; }
-
-.chart-line { position: relative; height: 120px; margin-top: -170px; pointer-events: none; }
-
-/* Right rail — what changed */
-.rail-card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--r-md); padding: 16px 18px;
-}
-.rail-card h3 { font-size: 15px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.005em; }
-.change-item { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
-.change-item:first-of-type { border-top: 0; padding-top: 0; }
-.change-item .head { display: flex; align-items: flex-start; gap: 8px; }
-.change-item .icon-sq {
-  flex-shrink: 0; width: 20px; height: 20px; border-radius: 5px;
-  background: var(--green-soft); color: var(--green);
+.topbar .avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ink); color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 700;
+  font-weight: 700; font-size: 12px; letter-spacing: 0.02em;
 }
-.change-item.warn .icon-sq { background: var(--accent-soft); color: var(--accent-ink); }
-.change-item.danger .icon-sq { background: var(--red-soft); color: var(--red); }
-.change-item .t { font-size: 13px; font-weight: 600; line-height: 1.3; }
-.change-item .b { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-left: 28px; }
-.change-item .link { font-size: 12px; color: var(--accent-ink); margin-left: 28px; text-decoration: underline; text-decoration-color: var(--accent-soft); }
 
-/* Bottom row */
-.bottom-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; }
+/* Hero section */
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; padding: 32px 4px 36px; }
+.hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; font-weight: 500;
+}
+.hero .eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+.hero h1 {
+  font-weight: 900; font-size: 54px; line-height: 1.02; letter-spacing: -0.03em;
+  margin: 0; color: var(--ink);
+}
+.hero h1 span.accent { color: var(--orange); }
+.hero p.lede { font-size: 16px; color: var(--muted); max-width: 440px; margin: 20px 0 24px; line-height: 1.55; }
+.hero .cta-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; background: var(--orange); color: #fff;
+  border-radius: 999px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 1px 2px rgba(255, 85, 0, 0.3), 0 8px 20px -6px rgba(255, 85, 0, 0.35);
+}
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 14px; font-weight: 600;
+}
+.btn-ghost:hover { background: var(--bg-2); }
+.hero .micro { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 
-.table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
-.tc-head { padding: 14px 18px 10px; display: flex; align-items: baseline; justify-content: space-between; }
-.tc-head h3 { font-size: 15px; font-weight: 700; margin: 0; letter-spacing: -0.005em; }
-.tc-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.tc-head .link { font-size: 12.5px; color: var(--ink); font-weight: 500; }
-.tc-head .link:hover { color: var(--accent-ink); }
+/* Hero right: stat tiles (no charts!) */
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: 16px 18px;
+}
+.stat-card .lab {
+  font-family: var(--mono); font-size: 10.5px;
+  color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 6px; font-weight: 500;
+}
+.stat-card .val {
+  font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.stat-card .val small { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 3px; }
+.stat-card .sub { font-size: 11.5px; color: var(--muted); margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
+.stat-card.highlight { background: var(--ink); color: #fff; border-color: var(--ink); }
+.stat-card.highlight .lab { color: rgba(255, 255, 255, 0.6); }
+.stat-card.highlight .val { color: #fff; }
+.stat-card.highlight .val small { color: rgba(255, 255, 255, 0.6); }
+.stat-card.highlight .sub { color: var(--orange); }
 
-.wl-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-.wl-tbl th, .wl-tbl td { padding: 9px 18px; text-align: left; vertical-align: middle; font-variant-numeric: tabular-nums; }
-.wl-tbl th { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; border-bottom: 1px solid var(--line); background: var(--surface); }
-.wl-tbl td { border-bottom: 1px solid var(--line); }
-.wl-tbl tr:last-child td { border-bottom: 0; }
-.wl-tbl .lane-dot { width: 22px; height: 22px; border-radius: 6px; background: var(--dark); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600; margin-right: 8px; vertical-align: middle; }
-.wl-tbl .with-arrow { color: var(--muted); font-size: 12.5px; }
-.wl-tbl .with-arrow strong { color: var(--ink); font-weight: 500; }
-.wl-tbl .delta { font-size: 12px; font-weight: 500; }
-.wl-tbl .delta.up { color: var(--green); } .wl-tbl .delta.up::before { content: "▲"; margin-right: 3px; font-size: 9px; }
-.wl-tbl .delta.down { color: var(--red); } .wl-tbl .delta.down::before { content: "▼"; margin-right: 3px; font-size: 9px; }
-.wl-tbl .mini-bar { position: relative; background: var(--bg); height: 6px; border-radius: 999px; width: 110px; display: inline-block; vertical-align: middle; }
-.wl-tbl .mini-bar > span { position: absolute; top: 0; left: 0; bottom: 0; background: var(--accent); border-radius: 999px; }
-.worker-chip { display: inline-flex; align-items: center; gap: 6px; }
-.worker-chip .av { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#4F6E88,#2B4866); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; }
-.worker-chip .av.a2 { background: linear-gradient(135deg,#7E6BB4,#43337F); }
-.worker-chip .av.a3 { background: linear-gradient(135deg,#8A6D8D,#5A4461); }
-.worker-chip .av.a4 { background: linear-gradient(135deg,#D97B47,#A8502A); }
-.worker-chip .av.a5 { background: linear-gradient(135deg,#4F9A5E,#2F6239); }
+/* Main content: two columns */
+.main-grid { display: grid; grid-template-columns: 1fr 380px; gap: 16px; margin-top: 8px; }
 
-.demo-foot { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; gap: 8px; padding: 6px; background: rgba(23,25,35,0.92); color: #D0D3D9; border-radius: 999px; font-size: 11.5px; letter-spacing: 0.04em; backdrop-filter: blur(12px); z-index: 20; font-family: "Inter", sans-serif; }
-.demo-foot a { padding: 6px 12px; border-radius: 999px; }
-.demo-foot a:hover { background: rgba(255,255,255,0.12); }
-.demo-foot a[aria-current="page"] { background: var(--accent); color: #fff; font-weight: 500; }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.card-head {
+  padding: 18px 22px 14px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.card-head .eyebrow-mono {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; font-weight: 500;
+}
+.card-head h2 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.015em; }
+.card-head .meta {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 10px;
+}
+.card-head .meta span.sep { color: var(--muted-2); }
 
-@media (max-width: 1200px) {
-  .kpi-row { grid-template-columns: repeat(3, 1fr); }
-  .main-row { grid-template-columns: 1fr; }
-  .bottom-row { grid-template-columns: 1fr; }
+/* Data table */
+.wl-tbl { width: 100%; border-collapse: collapse; }
+.wl-tbl thead th {
+  padding: 10px 22px 10px;
+  background: var(--bg-2);
+  font-family: var(--mono); font-size: 10.5px;
+  color: var(--muted); font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-align: left; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.wl-tbl tbody td {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+  font-size: 13.5px;
+}
+.wl-tbl tbody tr:last-child td { border-bottom: 0; }
+.wl-tbl tbody tr:hover td { background: var(--bg); }
+.t-time { font-family: var(--mono); font-weight: 500; color: var(--ink); font-size: 12.5px; letter-spacing: 0.02em; }
+.t-person { display: inline-flex; align-items: center; gap: 10px; }
+.t-person .avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ink); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+.t-person .avatar.a1 { background: #2A2E39; }
+.t-person .avatar.a2 { background: #3B4252; }
+.t-person .avatar.a3 { background: #514B40; }
+.t-person .avatar.a4 { background: #3D4B3F; }
+.t-person .avatar.a5 { background: #4B3F3B; }
+.t-person .n { font-weight: 600; color: var(--ink); line-height: 1.2; }
+.t-person .sub { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; }
+.t-person .sub::before { content: "●"; color: var(--green); font-size: 7px; }
+.t-person .sub.warn::before { color: var(--orange); }
+.t-person .sub.danger::before { color: var(--red); }
+.t-type { color: var(--ink-2); font-size: 13px; }
+.t-area { color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; }
+.action-cell { text-align: right; padding-right: 22px; }
+
+.row-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink);
+}
+.row-btn:hover { background: var(--bg-2); border-color: var(--muted-2); }
+.row-btn.done { background: var(--bg-2); color: var(--muted); border-color: var(--line); cursor: default; }
+.row-btn.done::before { content: "✓"; font-weight: 700; color: var(--green); }
+.row-btn.go { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: 0 1px 2px rgba(255,85,0,0.25); }
+.row-btn.go:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+.row-btn.go::after { content: "→"; font-weight: 700; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; font-family: var(--mono); letter-spacing: 0.02em; }
+.pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; }
+.pill.ok { background: var(--green-soft); color: var(--green); } .pill.ok::before { background: var(--green); }
+.pill.due { background: var(--orange-soft); color: var(--orange-dark); } .pill.due::before { background: var(--orange); }
+.pill.over { background: var(--red-soft); color: var(--red); } .pill.over::before { background: var(--red); }
+.pill.hold { background: var(--amber-soft); color: var(--amber); } .pill.hold::before { background: var(--amber); }
+
+/* Side column — renewal/attention list */
+.attn-card .card-head { border-bottom: 1px solid var(--line); margin-bottom: 0; padding-bottom: 18px; }
+.attn-list { display: flex; flex-direction: column; }
+.attn-item { padding: 14px 22px; border-bottom: 1px solid var(--line-soft); display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; }
+.attn-item:last-child { border-bottom: 0; }
+.attn-item:hover { background: var(--bg); }
+.attn-item .n { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.005em; }
+.attn-item .meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.02em; margin-top: 2px; }
+.attn-item .body { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.attn-item .body strong { color: var(--ink); font-weight: 600; }
+
+/* Features row — modeled after "Everything you need" section */
+.features-head { padding: 32px 4px 16px; }
+.features-head .eyebrow {
+  font-family: var(--mono); font-size: 11.5px; color: var(--orange);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; font-weight: 500;
+}
+.features-head h2 { font-size: 36px; font-weight: 900; letter-spacing: -0.025em; margin: 0; line-height: 1.1; }
+.features-head p { font-size: 15px; color: var(--muted); max-width: 580px; margin: 14px 0 0; line-height: 1.55; }
+
+.features-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: 22px 24px; min-height: 180px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.feature-card .cat { font-family: var(--mono); font-size: 10.5px; color: var(--orange); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.feature-card h3 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.015em; line-height: 1.2; }
+.feature-card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.6; }
+.feature-card .foot { margin-top: auto; padding-top: 6px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.feature-card .foot::after { content: "→"; color: var(--orange); }
+
+.footline {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 24px 6px 8px; color: var(--muted); font-size: 12px; font-family: var(--mono); letter-spacing: 0.02em;
+}
+.footline .brand { color: var(--ink); font-weight: 700; font-family: var(--sans); letter-spacing: -0.01em; font-size: 14px; }
+
+.demo-foot { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; gap: 8px; padding: 6px; background: var(--ink); color: #fff; border-radius: 999px; font-size: 11.5px; font-family: var(--mono); letter-spacing: 0.04em; z-index: 30; box-shadow: 0 10px 30px -10px rgba(15,23,42,0.4); }
+.demo-foot a { padding: 6px 12px; border-radius: 999px; color: rgba(255,255,255,0.7); }
+.demo-foot a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.demo-foot a[aria-current="page"] { background: var(--orange); color: #fff; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .hero h1 { font-size: 44px; }
+  .features-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .app { grid-template-columns: 1fr; padding: 8px; gap: 8px; }
-  .side { display: none; }
-  .content { gap: 8px; }
-  .kpi-row { grid-template-columns: 1fr 1fr; }
-  .topbar { padding: 12px 14px; gap: 10px; flex-wrap: wrap; }
-  .topbar .search { display: none; }
-  .topbar .title h1 { font-size: 15px; }
-  .btn-dark { padding: 0 12px; font-size: 12px; }
-  .tab-row { padding: 8px 14px; flex-wrap: wrap; gap: 4px; }
-  .tab-row .meta { display: none; }
-  .chart-bars { grid-template-columns: repeat(12, 1fr); gap: 4px; height: 140px; }
-  .bar-col .lab { font-size: 9px; }
-  .bar-col .bubble { font-size: 9px; padding: 2px 4px; top: -22px; }
-  .wl-tbl th:nth-child(3), .wl-tbl td:nth-child(3), .wl-tbl th:nth-child(4), .wl-tbl td:nth-child(4) { display: none; }
-  .wl-tbl th, .wl-tbl td { padding: 9px 12px; font-size: 12px; }
-  .tc-head { padding: 12px 14px 8px; }
-  .chart-card { padding: 14px 14px 10px; }
-  .chart-head { flex-direction: column; gap: 6px; }
-  .chart-head .legend { font-size: 10.5px; }
+  .page { padding: 14px; }
+  .topbar { border-radius: 20px; padding: 10px 12px; flex-wrap: wrap; gap: 10px; }
+  .topbar .logo .co { padding-left: 0; margin-left: 0; border-left: 0; display: block; margin-top: 2px; font-size: 12px; }
+  .topbar nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { flex-shrink: 0; padding: 6px 12px; font-size: 12.5px; }
+  .topbar .status-chip { display: none; }
+  .hero { padding: 20px 2px 20px; }
+  .hero h1 { font-size: 32px; letter-spacing: -0.02em; }
+  .hero p.lede { font-size: 14px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .stat-card .val { font-size: 26px; }
+  .card-head { padding: 16px 18px 12px; flex-direction: column; gap: 6px; }
+  .card-head .meta { font-size: 10.5px; flex-wrap: wrap; gap: 6px; }
+  .wl-tbl thead th { padding: 10px 18px; }
+  .wl-tbl tbody td { padding: 12px 18px; font-size: 12.5px; }
+  .wl-tbl thead th:nth-child(3), .wl-tbl tbody td:nth-child(3) { display: none; }
+  .attn-item { padding: 12px 18px; }
+  .features-head h2 { font-size: 26px; }
+  .features-row { grid-template-columns: 1fr; }
   .demo-foot { font-size: 10.5px; padding: 4px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
   .demo-foot::-webkit-scrollbar { display: none; }
   .demo-foot a { padding: 5px 10px; white-space: nowrap; }
@@ -260,284 +296,250 @@ button { cursor: pointer; border: 0; background: transparent; }
 </head>
 <body>
 
-<div class="app">
+<div class="page">
 
-  <aside class="side">
-    <a class="logo" href="#" aria-label="Trace">T</a>
-    <a class="side-item" href="#" title="總覽"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
-    <a class="side-item" aria-current="page" href="#" title="報表"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20V13M22 20V8"/></svg></a>
-    <a class="side-item" href="#" title="訪視清單"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
-    <a class="side-item" href="#" title="個案"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a>
-    <a class="side-item" href="#" title="地圖"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3l-6 3v15l6-3 6 3 6-3V3l-6 3-6-3zM9 3v15M15 6v15"/></svg></a>
-    <div class="side-sep"></div>
-    <a class="side-item" href="#" title="風險"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></a>
-    <a class="side-item" href="#" title="審核"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg></a>
-    <div class="side-sep"></div>
-    <a class="side-item" href="#" title="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01A1.65 1.65 0 0010 3.09V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></a>
-    <div class="foot">
-      <div class="profile" aria-hidden="true">品</div>
+  <header class="topbar">
+    <div class="logo">
+      <svg viewBox="0 0 48 32" fill="none" aria-hidden="true">
+        <path d="M4 24 Q 10 8, 16 20 T 28 20 T 40 8" stroke="#FF5500" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Trace</span>
+      <span class="co">外展服務科 · 台北</span>
     </div>
-  </aside>
+    <nav aria-label="主要">
+      <a href="#">個案</a>
+      <a href="#" aria-current="page">排程</a>
+      <a href="#">審核</a>
+      <a href="#">報表</a>
+      <a href="#">設定</a>
+    </nav>
+    <span class="status-chip">USR-2039 · 社工師</span>
+    <span class="avatar" aria-hidden="true">品</span>
+  </header>
 
-  <div class="content">
-
-    <div class="topbar">
-      <div class="title">
-        <h1>概覽</h1>
-        <div class="sub"><span class="live">即時</span> · 外展服務科 · 本週</div>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">本週排程 · 外展訪視</div>
+      <h1>今天 12 位個案，<br><span class="accent">8 件</span>已完成。</h1>
+      <p class="lede">排程會根據昨日未結案、風險分級、以及社工當日通勤路線自動串排。隨時可以手動改期或改派。</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#">開始下一件訪視</a>
+        <a class="btn-ghost" href="#">檢視本週全排程 ∨</a>
       </div>
-      <div class="spacer"></div>
-      <label class="search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input placeholder="搜尋個案、社工、路線⋯">
-      </label>
-      <button class="bell" aria-label="通知"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></button>
-      <button class="btn-dark"><span class="spark"></span>詢問 Trace</button>
+      <div class="micro">自動排程 vs 人工 本週省下 <strong style="color:var(--ink);">4.5 小時</strong> · 上次更新 09:55</div>
     </div>
 
-    <div class="tab-row">
-      <button class="tab-pill" aria-current="true">本週</button>
-      <button class="tab-pill">近 4 週</button>
-      <button class="tab-pill">月</button>
-      <button class="tab-pill">季</button>
-      <div class="spacer"></div>
-      <div class="meta">
-        <span class="chip chip-ghost">11/16 – 11/22</span>
-        <span>對比 11/9 – 11/15</span>
-        <span class="k">更新於 09:55</span>
-        <button class="chip chip-ghost">排程</button>
-        <button class="chip">匯出報表</button>
-      </div>
-    </div>
-
-    <div class="kpi-row">
-      <div class="kpi-tile">
-        <div class="lab"><span>本週訪視</span><span class="delta up">▲ 6.2%</span></div>
+    <div class="hero-stats">
+      <div class="stat-card highlight">
+        <div class="lab">本週訪視</div>
         <div class="val">168<small>件</small></div>
-        <div class="sub">對比 158 件（上週）</div>
-        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none" width="100%" height="24">
-          <path d="M0,18 L15,15 L30,16 L45,10 L60,12 L75,7 L90,9 L105,5 L120,4" stroke="#E67337" stroke-width="1.5" fill="none"/>
-        </svg>
+        <div class="sub">▲ 6.2% vs 上週</div>
       </div>
-      <div class="kpi-tile">
-        <div class="lab"><span>準點率</span><span class="delta up">▲ 0.8 pts</span></div>
+      <div class="stat-card">
+        <div class="lab">準點率</div>
         <div class="val">92.3<small>%</small></div>
         <div class="sub">21 件晚到 &gt; 15 分</div>
-        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none" width="100%" height="24">
-          <path d="M0,14 L15,10 L30,13 L45,8 L60,11 L75,7 L90,9 L105,6 L120,8" stroke="#E67337" stroke-width="1.5" fill="none"/>
-        </svg>
       </div>
-      <div class="kpi-tile">
-        <div class="lab"><span>高風險案</span><span class="delta up">▲ 2 件</span></div>
-        <div class="val">100<small>%</small></div>
-        <div class="sub">12/12 達成</div>
-        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none" width="100%" height="24">
-          <path d="M0,10 L15,10 L30,8 L45,6 L60,6 L75,4 L90,4 L105,2 L120,2" stroke="#E67337" stroke-width="1.5" fill="none"/>
-        </svg>
+      <div class="stat-card">
+        <div class="lab">高風險達成</div>
+        <div class="val">12<small>/ 12</small></div>
+        <div class="sub">100% · 零遺漏</div>
       </div>
-      <div class="kpi-tile">
-        <div class="lab"><span>平均時長</span><span class="delta up">▲ 3 分</span></div>
-        <div class="val">42<small>分</small></div>
-        <div class="sub">含路程 68 分</div>
-        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none" width="100%" height="24">
-          <path d="M0,12 L15,13 L30,11 L45,14 L60,10 L75,11 L90,9 L105,10 L120,7" stroke="#E67337" stroke-width="1.5" fill="none"/>
-        </svg>
+      <div class="stat-card">
+        <div class="lab">待審核紀錄</div>
+        <div class="val">3<small>件</small></div>
+        <div class="sub">最舊 2 日</div>
       </div>
-      <div class="kpi-tile">
-        <div class="lab"><span>時間節省</span><span class="delta up">▲ 4.5 h</span></div>
-        <div class="val">31.5<small>h</small></div>
-        <div class="sub">自動排程 vs 人工</div>
-        <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none" width="100%" height="24">
-          <path d="M0,18 L15,16 L30,14 L45,12 L60,13 L75,9 L90,10 L105,6 L120,3" stroke="#E67337" stroke-width="1.5" fill="none"/>
-        </svg>
+    </div>
+  </section>
+
+  <section class="main-grid">
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow-mono">今日排程 · 外展訪視</div>
+          <h2>12 件路線清單</h2>
+        </div>
+        <div class="meta">
+          <span>依時間排序</span>
+          <span class="sep">·</span>
+          <span>完成 8</span>
+          <span class="sep">·</span>
+          <span>剩 4</span>
+        </div>
+      </div>
+
+      <table class="wl-tbl">
+        <thead>
+          <tr>
+            <th style="width:76px;">時間</th>
+            <th>個案</th>
+            <th>類型</th>
+            <th>分區</th>
+            <th class="action-cell">動作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="t-time">09:00</td>
+            <td><div class="t-person"><span class="avatar a1">陳</span><div><div class="n">陳秀英</div><div class="sub">74 歲 · 獨居長者 · C-2039</div></div></div></td>
+            <td class="t-type">定期訪視</td>
+            <td class="t-area">北投</td>
+            <td class="action-cell"><button class="row-btn done">已完成</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">10:30</td>
+            <td><div class="t-person"><span class="avatar a2">李</span><div><div class="n">李文輝家庭</div><div class="sub">身障 2 級 · 新案初評 · C-2127</div></div></div></td>
+            <td class="t-type">新案初評</td>
+            <td class="t-area">北投</td>
+            <td class="action-cell"><button class="row-btn done">已完成</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">13:00</td>
+            <td><div class="t-person"><span class="avatar a3">王</span><div><div class="n">王美華</div><div class="sub danger">家暴高風險 · 保護令三 · C-1884</div></div></div></td>
+            <td class="t-type">風險評估</td>
+            <td class="t-area">士林</td>
+            <td class="action-cell"><button class="row-btn done">已完成</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">14:30</td>
+            <td><div class="t-person"><span class="avatar a4">張</span><div><div class="n">張雅婷</div><div class="sub">67 歲 · 獨居長者 · C-1952</div></div></div></td>
+            <td class="t-type">定期訪視</td>
+            <td class="t-area">士林</td>
+            <td class="action-cell"><button class="row-btn go">開始訪視</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">15:45</td>
+            <td><div class="t-person"><span class="avatar a5">林</span><div><div class="n">林俊傑（化名）</div><div class="sub warn">11 歲 · 兒少保護 · C-2210</div></div></div></td>
+            <td class="t-type">跟案</td>
+            <td class="t-area">中山</td>
+            <td class="action-cell"><button class="row-btn">預備</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">16:30</td>
+            <td><div class="t-person"><span class="avatar a1">蔡</span><div><div class="n">蔡小玲</div><div class="sub">越南籍新住民 · C-2011</div></div></div></td>
+            <td class="t-type">定期訪視</td>
+            <td class="t-area">中山</td>
+            <td class="action-cell"><button class="row-btn">預備</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">17:00</td>
+            <td><div class="t-person"><span class="avatar a2">黃</span><div><div class="n">黃世豪</div><div class="sub">55 歲 · 低收入戶 · 物資 20 份</div></div></div></td>
+            <td class="t-type">物資配送</td>
+            <td class="t-area">大同</td>
+            <td class="action-cell"><button class="row-btn">預備</button></td>
+          </tr>
+          <tr>
+            <td class="t-time">18:00</td>
+            <td><div class="t-person"><span class="avatar a3">周</span><div><div class="n">周玉珍</div><div class="sub danger">末期肝癌 · 女兒同住 · C-1766</div></div></div></td>
+            <td class="t-type">臨終關懷</td>
+            <td class="t-area">北投</td>
+            <td class="action-cell"><button class="row-btn">預備</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card attn-card">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow-mono">需要留意 · 本週 4 件</div>
+          <h2>到期與追蹤</h2>
+        </div>
+      </div>
+      <div class="attn-list">
+        <div class="attn-item">
+          <div>
+            <div class="n">風險等級重評</div>
+            <div class="meta">王美華 · C-1884 · 保護令三</div>
+          </div>
+          <span class="pill over">逾期 2 日</span>
+          <div class="body">自保護令核發已滿 90 日，需<strong>本週內</strong>完成風險級別重新評估。</div>
+        </div>
+        <div class="attn-item">
+          <div>
+            <div class="n">年度家訪追蹤</div>
+            <div class="meta">陳秀英 · C-2039 · 獨居長者</div>
+          </div>
+          <span class="pill due">11/22 到期</span>
+          <div class="body">年度家訪於下週三前要完成並上傳照片，已排進 09:00 定期訪視。</div>
+        </div>
+        <div class="attn-item">
+          <div>
+            <div class="n">主管核閱</div>
+            <div class="meta">林俊傑案 · C-2210 · 兒少跟案</div>
+          </div>
+          <span class="pill hold">待主管</span>
+          <div class="body">11/14 訪視紀錄已送出，<strong>吳主任</strong>核閱中，預計今日下班前完成。</div>
+        </div>
+        <div class="attn-item">
+          <div>
+            <div class="n">護理師陪訪</div>
+            <div class="meta">周玉珍 · C-1766 · 臨終關懷</div>
+          </div>
+          <span class="pill ok">已協調</span>
+          <div class="body">護理師吳佩玲 18:00 準時到。路線已更新為北投健康中心 → 個案家。</div>
+        </div>
       </div>
     </div>
 
-    <div class="main-row">
+  </section>
 
-      <div class="chart-card">
-        <div class="chart-head">
-          <div>
-            <div class="t">訪視量與完成率</div>
-            <div class="sub">近 12 週 · 完成率含當週內改期的訪視</div>
-          </div>
-          <div class="legend">
-            <span class="l-count">訪視量</span>
-            <span class="l-rate">完成率</span>
-          </div>
-        </div>
+  <section class="features-head">
+    <div class="eyebrow">分區即時狀態</div>
+    <h2>42 件本週訪視，4 個分區都在排程上。</h2>
+    <p>社工自動依通勤路線配案，每區都有明確的負責人。遇到長程訪視或兩人同行需求，會自動改派或排程疊加。</p>
+  </section>
 
-        <div style="position:relative;">
-          <div class="chart-bars">
-            <div class="bar-col"><div class="bar" style="height:40%;"></div><div class="lab">W36</div></div>
-            <div class="bar-col"><div class="bar" style="height:46%;"></div><div class="lab">W37</div></div>
-            <div class="bar-col"><div class="bar" style="height:52%;"></div><div class="lab">W38</div></div>
-            <div class="bar-col"><div class="bar" style="height:49%;"></div><div class="lab">W39</div></div>
-            <div class="bar-col"><div class="bar" style="height:58%;"></div><div class="lab">W40</div></div>
-            <div class="bar-col"><div class="bar" style="height:61%;"></div><div class="lab">W41</div></div>
-            <div class="bar-col"><div class="bar" style="height:64%;"></div><div class="lab">W42</div></div>
-            <div class="bar-col"><div class="bar" style="height:60%;"></div><div class="lab">W43</div></div>
-            <div class="bar-col"><div class="bar" style="height:68%;"></div><div class="lab">W44</div></div>
-            <div class="bar-col"><div class="bar" style="height:72%;"></div><div class="lab">W45</div></div>
-            <div class="bar-col"><div class="bar" style="height:70%;"></div><div class="lab">W46</div></div>
-            <div class="bar-col"><div class="bar active" style="height:80%;"><div class="bubble">168 件 · 92.3%</div></div><div class="lab" style="color:var(--ink);font-weight:500;">W47</div></div>
-          </div>
-
-          <svg class="chart-line" viewBox="0 0 540 120" preserveAspectRatio="none" width="100%" height="120" style="position:absolute; top:-20px; left:0; pointer-events:none;">
-            <path d="M22,80 L67,70 L112,60 L157,65 L202,52 L247,48 L292,42 L337,45 L382,38 L427,32 L472,34 L517,28"
-                  stroke="#E67337" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="517" cy="28" r="4" fill="#E67337"/>
-            <circle cx="517" cy="28" r="7" fill="#E67337" fill-opacity="0.2"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="rail-card">
-        <h3>本週重點</h3>
-        <div class="change-item">
-          <div class="head"><div class="icon-sq">↑</div><div class="t">12 週最佳完成率</div></div>
-          <div class="b">少 8 件改期、新增 3 件跨區支援。</div>
-          <a href="#" class="link">看改期分布</a>
-        </div>
-        <div class="change-item warn">
-          <div class="head"><div class="icon-sq">!</div><div class="t">士林週四準點率下滑</div></div>
-          <div class="b">兩段長程訪視疊在同時段。建議下週拆開排。</div>
-          <a href="#" class="link">檢視路線</a>
-        </div>
-        <div class="change-item">
-          <div class="head"><div class="icon-sq">✓</div><div class="t">王美華案已穩定 3 週</div></div>
-          <div class="b">風險由 Level 5 降至 Level 3，每週 2 訪改為每週 1 訪。</div>
-          <a href="#" class="link">查看紀錄</a>
-        </div>
-        <div class="change-item danger">
-          <div class="head"><div class="icon-sq">△</div><div class="t">大同區訪視員負載過高</div></div>
-          <div class="b">吳明德本週 27 件，超出平均 42%。建議新增半職外展員。</div>
-          <a href="#" class="link">調度建議</a>
-        </div>
-      </div>
-
+  <section class="features-row">
+    <div class="feature-card">
+      <div class="cat">LANE 01 · 北投</div>
+      <h3>68 件訪視，94.1% 準點。</h3>
+      <p>主要社工：林品妤。獨居長者、臨終關懷集中，單日最高 8 件。路線 B 線（石牌 → 中央北路 → 關渡）效率最好。</p>
+      <div class="foot">查看北投社工負載</div>
     </div>
-
-    <div class="bottom-row">
-
-      <div class="table-card">
-        <div class="tc-head">
-          <div>
-            <h3>分區表現</h3>
-            <div class="sub">依本週訪視量排序</div>
-          </div>
-          <a href="#" class="link">查看全部 4 區 →</a>
-        </div>
-        <table class="wl-tbl">
-          <thead>
-            <tr>
-              <th>分區</th>
-              <th style="width:120px;">本週訪視</th>
-              <th style="width:110px;">準點率</th>
-              <th style="width:90px;">時長/件</th>
-              <th style="width:140px;">完成率</th>
-              <th style="width:90px;">對比上週</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="lane-dot">北</span>北投區</td>
-              <td>68</td>
-              <td class="with-arrow"><strong>94.1%</strong></td>
-              <td class="with-arrow">41 分</td>
-              <td><span class="mini-bar"><span style="width:95%;"></span></span></td>
-              <td><span class="delta up">+ 1.2 pts</span></td>
-            </tr>
-            <tr>
-              <td><span class="lane-dot">士</span>士林區</td>
-              <td>44</td>
-              <td class="with-arrow"><strong>88.6%</strong></td>
-              <td class="with-arrow">46 分</td>
-              <td><span class="mini-bar"><span style="width:88%;"></span></span></td>
-              <td><span class="delta down">− 2.4 pts</span></td>
-            </tr>
-            <tr>
-              <td><span class="lane-dot">中</span>中山區</td>
-              <td>29</td>
-              <td class="with-arrow"><strong>96.5%</strong></td>
-              <td class="with-arrow">38 分</td>
-              <td><span class="mini-bar"><span style="width:100%;"></span></span></td>
-              <td><span class="delta up">+ 3.1 pts</span></td>
-            </tr>
-            <tr>
-              <td><span class="lane-dot">大</span>大同區</td>
-              <td>27</td>
-              <td class="with-arrow"><strong>91.2%</strong></td>
-              <td class="with-arrow">44 分</td>
-              <td><span class="mini-bar"><span style="width:92%;"></span></span></td>
-              <td><span class="delta up">+ 0.6 pts</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-card">
-        <div class="tc-head">
-          <div>
-            <h3>訪視員負載</h3>
-            <div class="sub">本週件數 / 工時</div>
-          </div>
-          <a href="#" class="link">排班調整 →</a>
-        </div>
-        <table class="wl-tbl">
-          <thead>
-            <tr>
-              <th>訪視員</th>
-              <th style="width:70px;">件數</th>
-              <th style="width:120px;">負載</th>
-              <th style="width:70px;">差異</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="worker-chip"><span class="av a4">品</span>林品妤</span></td>
-              <td>32</td>
-              <td><span class="mini-bar"><span style="width:88%;"></span></span></td>
-              <td><span class="delta up">+ 4</span></td>
-            </tr>
-            <tr>
-              <td><span class="worker-chip"><span class="av a2">佳</span>陳佳慧</span></td>
-              <td>26</td>
-              <td><span class="mini-bar"><span style="width:72%;"></span></span></td>
-              <td><span class="delta up">+ 1</span></td>
-            </tr>
-            <tr>
-              <td><span class="worker-chip"><span class="av a4">明</span>吳明德</span></td>
-              <td>27</td>
-              <td><span class="mini-bar"><span style="width:92%; background:#C8463C;"></span></span></td>
-              <td><span class="delta up">+ 8</span></td>
-            </tr>
-            <tr>
-              <td><span class="worker-chip"><span class="av a3">君</span>王蕙君</span></td>
-              <td>22</td>
-              <td><span class="mini-bar"><span style="width:60%;"></span></span></td>
-              <td><span class="delta down">− 2</span></td>
-            </tr>
-            <tr>
-              <td><span class="worker-chip"><span class="av a5">宏</span>張家宏</span></td>
-              <td>18</td>
-              <td><span class="mini-bar"><span style="width:50%;"></span></span></td>
-              <td><span class="delta down">− 1</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+    <div class="feature-card">
+      <div class="cat">LANE 02 · 士林</div>
+      <h3>44 件訪視，88.6% 準點。</h3>
+      <p>主要社工：陳佳慧。本週高風險案 3 件，週四準點率下滑 2.4 pts — 兩段長程疊在同時段，下週建議拆開排。</p>
+      <div class="foot">檢視士林路線建議</div>
     </div>
+    <div class="feature-card">
+      <div class="cat">LANE 03 · 中山</div>
+      <h3>29 件訪視，96.5% 準點。</h3>
+      <p>主要社工：陳佳慧 + 吳明德共同覆蓋。新住民、跟案為主，週間負載穩定，週末無排。</p>
+      <div class="foot">查看中山區明細</div>
+    </div>
+    <div class="feature-card">
+      <div class="cat">LANE 04 · 大同</div>
+      <h3>27 件訪視，91.2% 準點。</h3>
+      <p>主要社工：吳明德。<strong style="color:var(--red);">負載 92%</strong> — 本週 27 件超出平均 42%，建議新增半職外展員或分流 5 件到中山。</p>
+      <div class="foot">送出排班調整</div>
+    </div>
+    <div class="feature-card" style="background: var(--ink); color: #fff; border-color: var(--ink);">
+      <div class="cat" style="color:var(--orange);">COMPLIANCE</div>
+      <h3 style="color:#fff;">本週無漏報，無逾期紀錄。</h3>
+      <p style="color:rgba(255,255,255,0.7);">42 件紀錄全部已送審，3 件待主管核閱、0 件退件。年度稽核 SHA-256 檔案戳記連續第 14 週完整。</p>
+      <div class="foot" style="color:#fff;">檢視稽核日誌</div>
+    </div>
+    <div class="feature-card">
+      <div class="cat">ONE-TAP · DEPT-156</div>
+      <h3>月報一鍵匯出，北市府格式。</h3>
+      <p>自動對齊「社會局外展服務月報」欄位，含訪視員工時統計、個案類型分布、物資配送清單，PDF 加 Excel。</p>
+      <div class="foot">預覽 11 月報表</div>
+    </div>
+  </section>
 
+  <div class="footline">
+    <div><span class="brand">Trace</span> · 外展訪視指揮系統 v3.2.1</div>
+    <div>42 件本週 · 168 件本月 · 1,884 件自上線以來</div>
   </div>
+
 </div>
 
 <nav class="demo-foot" aria-label="Demo pages">
-  <a href="./01_dashboard.html">01 · 今日概況</a>
-  <a href="./02_list.html">02 · 訪視清單</a>
-  <a href="./03_detail.html">03 · 個案詳情</a>
-  <a href="./04_wayline_style.html" aria-current="page">04 · Wayline 風格</a>
+  <a href="./04_wayline_style.html" aria-current="page">Wayline 風格 · 訪視指揮</a>
 </nav>
 
 </body>
