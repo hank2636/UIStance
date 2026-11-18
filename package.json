@@ -1,0 +1,17 @@
+{
+  "name": "ui-max",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A toolkit for AIs to build better UI/UX",
+  "type": "module",
+  "scripts": {
+    "showcase": "python3 -m http.server --directory showcase 8787"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "style-dictionary": "^4.4.0",
+    "tailwind-merge": "^3.7.0"
+  }
+}

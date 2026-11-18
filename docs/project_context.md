@@ -35,8 +35,12 @@ AI 收到 UI 任務後能：
 1. **產出形態**：Claude Code 的自製 skill 集合，放在 `.claude/skills/*`
 2. **目標 AI**：Claude Code 為主，但內容需能通用給其他 AI（GPT / Gemini / Cursor 等）
    - 做法：SKILL.md 寫成「可被當作 system prompt / instructions 的獨立文件」，Claude Code 吃 frontmatter，其他 AI 直接用 markdown 內文
-3. **技術棧**：若需要 reference implementation，預設 React + Tailwind + shadcn/ui
-4. **授權**：待定（MIT / Apache 2.0 / 專案內部用）
+3. **目標框架**：React + Vue + Svelte + Solid（四個都要涵蓋）
+4. **範例資產**：所有搜集到的範例都要保留，不限中性色或 Lady Glow 品牌色
+5. **持續改善**：**on-demand** — 只在明確要求時跑 eval，不每次生成都跑
+6. **設計 token source of truth**：**code-first** — Tailwind v4 `@theme` / CSS vars 為準，Figma 是 downstream
+7. **展示介面**：專案需有 HTML 展示頁，列出所有風格 / 配色 / 元件 + 範例網站連結 + IG 截圖（code.xr / felvrabr）
+8. **授權**：待定（MIT / Apache 2.0 / 專案內部用）
 
 ## 開放問題
 
@@ -44,3 +48,4 @@ AI 收到 UI 任務後能：
 |---|------|----------|
 | Q1 | 授權採用哪個？ | 待定 |
 | Q2 | 要不要公開到 GitHub？ | 待定 |
+| Q3 | Figma Dev seat 要付費開嗎？ | ✅ **不開，直接用免費 Framelink MCP** |
