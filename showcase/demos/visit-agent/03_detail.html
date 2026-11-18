@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>訪跡 · 陳秀英 · 個案紀錄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;700;900&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2EBDD; --paper-2: #ECE4D2; --surface: #FBF6ED;
+  --ink: #1C2733; --ink-2: #4C4635; --muted: #87806F;
+  --line: #D9CFB7; --line-soft: #E6DEC9;
+  --moss: #5B7148; --moss-deep: #3E5330; --moss-soft: #DBE1C9;
+  --brick: #B23B2D; --brick-soft: #F4D6CF;
+  --sun: #C88A2E; --sun-soft: #F2E3C5;
+  --serif: "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --sans: "Inter", "Noto Sans TC", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.app { display: grid; grid-template-columns: 220px 1fr 340px; grid-template-rows: 64px 1fr; grid-template-areas: "top top top" "nav main rail"; min-height: 100vh; }
+
+.top { grid-area: top; border-bottom: 1px solid var(--line); padding: 0 28px; display: flex; align-items: center; gap: 24px; background: var(--paper); }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 20px; display: inline-flex; gap: 8px; align-items: baseline; }
+.brand em { font-family: var(--mono); font-size: 11px; color: var(--muted); font-style: normal; letter-spacing: 0.1em; font-weight: 500; }
+.breadcrumb { color: var(--muted); font-size: 12.5px; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; }
+.breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+.top .spacer { flex: 1; }
+.user-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.user-chip .name { font-size: 12.5px; font-weight: 500; }
+.user-chip .role { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #8A9A68, #5B7148); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+
+.nav { grid-area: nav; padding: 24px 16px 24px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.nav-section { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 10px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+.nav-item:hover { background: var(--paper-2); color: var(--ink); }
+.nav-item[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.nav-item[aria-current="page"] .nav-count { color: #C9BDA4; }
+.nav-item .glyph { width: 16px; text-align: center; opacity: 0.7; display: inline-block; }
+.nav-item .nav-count { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+.main { grid-area: main; padding: 24px 32px 48px; overflow-y: auto; }
+
+/* Case header */
+.case-head {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+}
+.case-portrait {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #AA8458, #7A5E3C);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #FBF6ED; font-family: var(--serif); font-weight: 700; font-size: 28px; letter-spacing: 0.02em;
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,0.12);
+}
+.case-main .eyebrow { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+.case-main h1 { font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 6px; }
+.case-main h1 small { font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; margin-left: 10px; }
+.case-main .facts { color: var(--ink-2); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+.case-main .facts span.sep { color: var(--line); user-select: none; }
+.case-head .risk-badge {
+  text-align: center; padding: 8px 14px; border-radius: var(--r-sm);
+  background: var(--sun-soft); color: #7A5215;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+}
+.case-head .risk-badge strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #7A5215; margin-top: 2px; }
+
+/* Vitals bar */
+.vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-soft); border-radius: var(--r-md); overflow: hidden; margin-bottom: 20px; border: 1px solid var(--line-soft); }
+.vital { background: var(--surface); padding: 13px 18px; }
+.vital .lab { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+.vital .val { font-size: 14px; color: var(--ink); font-weight: 500; }
+.vital .val .sm { color: var(--muted); font-size: 12px; font-family: var(--mono); margin-left: 4px; }
+
+/* Tabs */
+.tabs-row { display: flex; align-items: center; gap: 0; border-bottom: 1px solid var(--line-soft); margin-bottom: 20px; }
+.tab-item { padding: 10px 2px; margin-right: 24px; font-size: 13.5px; font-weight: 500; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; }
+.tab-item:hover { color: var(--ink-2); }
+.tab-item[aria-current="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tab-item .ct { display: inline-flex; margin-left: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--paper-2); padding: 1px 6px; border-radius: 999px; }
+.tabs-row .spacer { flex: 1; }
+.tabs-row .meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* Form card */
+.form-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 22px 24px; margin-bottom: 18px; }
+.form-head { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+.form-head-sub { color: var(--muted); font-size: 12.5px; margin-bottom: 18px; font-family: var(--mono); letter-spacing: 0.04em; }
+
+.form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+.form-row.full { grid-template-columns: 1fr; }
+.form-row.triple { grid-template-columns: repeat(3, 1fr); }
+.field label { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  display: block; width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+.field textarea { resize: vertical; min-height: 110px; font-family: var(--serif); font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--moss); outline-offset: -1px; border-color: var(--moss); }
+.field .hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+/* Checkbox pills */
+.check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.check-item { position: relative; }
+.check-item input { position: absolute; opacity: 0; }
+.check-item label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  font-family: var(--sans); text-transform: none; letter-spacing: 0;
+  margin: 0; cursor: pointer; transition: all 140ms ease-out;
+}
+.check-item label::before {
+  content: ""; width: 14px; height: 14px;
+  border: 1.5px solid var(--line); border-radius: 3px;
+  background: var(--surface); flex-shrink: 0;
+}
+.check-item input:checked + label { border-color: var(--moss); color: var(--moss-deep); background: var(--moss-soft); }
+.check-item input:checked + label::before { background: var(--moss); border-color: var(--moss); background-image: linear-gradient(white, white), linear-gradient(white, white); background-size: 7px 1.5px, 1.5px 7px; background-position: center; background-repeat: no-repeat; }
+.check-item input:focus-visible + label { outline: 2px solid var(--moss); outline-offset: 2px; }
+
+/* Radio group — segmented */
+.seg { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 2px; margin-top: 2px; }
+.seg input { position: absolute; opacity: 0; }
+.seg label { padding: 6px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
+.seg input:checked + label { background: var(--ink); color: var(--paper); }
+
+/* Upload */
+.upload-zone {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-md);
+  padding: 20px;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.upload-zone strong { color: var(--ink); font-weight: 600; }
+.upload-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.upload-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; }
+.upload-chip .ico { width: 20px; height: 20px; border-radius: 4px; background: var(--moss-soft); color: var(--moss-deep); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+
+/* Action bar */
+.action-bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-md); position: sticky; bottom: 20px; box-shadow: 0 10px 30px -10px rgba(28, 39, 51, 0.15); z-index: 5; }
+.action-bar .status { font-family: var(--mono); font-size: 11.5px; color: var(--moss-deep); display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.04em; }
+.action-bar .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--moss); }
+.action-bar .spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 13px; }
+.btn:hover { background: var(--paper-2); }
+.btn--dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--moss { background: var(--moss); color: #fff; border-color: var(--moss); }
+.btn--ghost { background: transparent; border-color: transparent; color: var(--muted); }
+
+/* Rail */
+.rail { grid-area: rail; padding: 24px 28px 32px 20px; border-left: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 22px; }
+.rail-section h3 { font-family: var(--serif); font-size: 15px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: baseline; justify-content: space-between; }
+.rail-section h3 small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+.tl-item { position: relative; padding-bottom: 16px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before { content: ""; position: absolute; left: -19px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--moss); }
+.tl-item.urgent::before { border-color: var(--brick); }
+.tl-item .date { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+.tl-item .title { font-weight: 600; font-size: 13.5px; margin: 2px 0 2px; }
+.tl-item .body { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.tl-item .body em { font-style: normal; color: var(--moss-deep); font-weight: 500; }
+
+/* contacts */
+.contact-list { display: flex; flex-direction: column; gap: 10px; }
+.contact {
+  display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center;
+  padding: 10px 12px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-sm);
+}
+.contact .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #8A6D8D, #5A4461); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.contact .n { font-weight: 600; font-size: 13px; }
+.contact .meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.02em; }
+.contact .call { padding: 4px 10px; border-radius: 999px; background: var(--moss); color: #fff; font-size: 11.5px; font-family: var(--mono); border: 0; }
+
+.demo-foot { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; gap: 8px; padding: 6px; background: rgba(28, 39, 51, 0.92); color: #E6DEC9; border-radius: 999px; font-size: 11.5px; font-family: var(--mono); letter-spacing: 0.04em; backdrop-filter: blur(12px); z-index: 20; }
+.demo-foot a { padding: 6px 12px; border-radius: 999px; }
+.demo-foot a:hover { background: rgba(255,255,255,0.12); }
+.demo-foot a[aria-current="page"] { background: #F2EBDD; color: #1C2733; font-weight: 500; }
+
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 200px 1fr; grid-template-areas: "top top" "nav main"; }
+  .rail { display: none; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-areas: "top" "main"; }
+  .nav { display: none; }
+  .main { padding: 20px 14px 140px; }
+  .case-head { grid-template-columns: auto 1fr; padding: 16px; }
+  .case-head .risk-badge { grid-column: span 2; }
+  .form-row, .form-row.triple { grid-template-columns: 1fr; }
+  .vitals { grid-template-columns: repeat(2, 1fr); }
+  .top { padding: 0 14px; gap: 10px; height: 56px; }
+  .top .breadcrumb { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+  .user-chip { padding: 2px 2px 2px 8px; }
+  .user-chip .role { display: none; }
+  .brand { font-size: 16px; }
+  .brand em { display: none; }
+  .case-portrait { width: 56px; height: 56px; font-size: 22px; }
+  .case-main h1 { font-size: 20px; }
+  .case-main h1 small { display: block; margin-left: 0; margin-top: 2px; }
+  .case-main .facts { font-size: 11.5px; gap: 6px; }
+  .tabs-row { gap: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .tabs-row::-webkit-scrollbar { display: none; }
+  .tabs-row .meta, .tabs-row .spacer { display: none; }
+  .tab-item { flex-shrink: 0; white-space: nowrap; }
+  .form-card { padding: 18px 16px; }
+  .action-bar { flex-wrap: wrap; bottom: 70px; }
+  .action-bar .spacer { display: none; }
+  .demo-foot { font-size: 10.5px; padding: 4px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  .demo-foot::-webkit-scrollbar { display: none; }
+  .demo-foot a { padding: 5px 10px; white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="top">
+    <div class="brand">訪跡 <em>FANGJI</em></div>
+    <div class="breadcrumb"><a href="./02_list.html">訪視清單</a> / <strong>陳秀英 · V-26815</strong></div>
+    <div class="spacer"></div>
+    <div class="user-chip">
+      <div>
+        <div class="name">林品妤</div>
+        <div class="role">社工師</div>
+      </div>
+      <div class="avatar" aria-hidden="true">品</div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="主選單">
+    <div class="nav-section">每日</div>
+    <a class="nav-item" href="./01_dashboard.html"><span class="glyph">◐</span>今日概況<span class="nav-count">8/12</span></a>
+    <a class="nav-item" href="./02_list.html"><span class="glyph">☰</span>訪視清單<span class="nav-count">42</span></a>
+    <a class="nav-item" aria-current="page" href="#"><span class="glyph">▣</span>個案資料</a>
+    <a class="nav-item" href="#"><span class="glyph">◈</span>地圖與路線</a>
+
+    <div class="nav-section">管理</div>
+    <a class="nav-item" href="#"><span class="glyph">▤</span>待審核<span class="nav-count">3</span></a>
+    <a class="nav-item" href="#"><span class="glyph">◉</span>風險評估</a>
+    <a class="nav-item" href="#"><span class="glyph">▸</span>月報匯出</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="case-head">
+      <div class="case-portrait" aria-hidden="true">陳</div>
+      <div class="case-main">
+        <div class="eyebrow">Case · C-2039 · 入案 2024.03.11</div>
+        <h1>陳秀英 <small>74 歲 女</small></h1>
+        <div class="facts">
+          <span>獨居長者</span>
+          <span class="sep">·</span>
+          <span>北投區中央北路二段 185 巷 7 號 2 樓</span>
+          <span class="sep">·</span>
+          <span>上次訪視 11/16 · 09:00</span>
+          <span class="sep">·</span>
+          <span>累計 32 次</span>
+        </div>
+      </div>
+      <div class="risk-badge">風險分級<strong>LEVEL 1</strong></div>
+    </div>
+
+    <div class="vitals">
+      <div class="vital"><div class="lab">主要聯絡人</div><div class="val">陳麗華 <span class="sm">女兒 · 089-233-901</span></div></div>
+      <div class="vital"><div class="lab">身分證字號</div><div class="val">A2*****432 <span class="sm">加密顯示</span></div></div>
+      <div class="vital"><div class="lab">服務類型</div><div class="val">獨居長者 · 日間送餐 <span class="sm">每週三 五</span></div></div>
+      <div class="vital"><div class="lab">下次預定</div><div class="val">11/22 · 09:00 <span class="sm">定期訪視</span></div></div>
+    </div>
+
+    <div class="tabs-row">
+      <button class="tab-item">基本資料</button>
+      <button class="tab-item" aria-current="true">訪視紀錄 <span class="ct">32</span></button>
+      <button class="tab-item">風險評估</button>
+      <button class="tab-item">照片附件 <span class="ct">17</span></button>
+      <button class="tab-item">相關聯絡人</button>
+      <div class="spacer"></div>
+      <div class="meta">本次建立於 2026-11-18 09:04</div>
+    </div>
+
+    <form>
+
+      <div class="form-card">
+        <h2 class="form-head">本次訪視紀錄</h2>
+        <div class="form-head-sub">V-26815 · 林品妤 · 2026-11-18 · 草稿自動儲存於 09:52</div>
+
+        <div class="form-row triple">
+          <div class="field">
+            <label>到訪時間</label>
+            <input type="time" value="09:04">
+          </div>
+          <div class="field">
+            <label>離開時間</label>
+            <input type="time" value="09:48">
+          </div>
+          <div class="field">
+            <label>訪視類型</label>
+            <select>
+              <option>定期訪視</option>
+              <option>緊急訪視</option>
+              <option>新案初評</option>
+              <option>物資配送</option>
+              <option>電話關懷</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="field">
+            <label>精神狀況 · 複選</label>
+            <div class="check-grid" style="margin-top:4px;">
+              <div class="check-item"><input type="checkbox" id="m1" checked><label for="m1">情緒穩定</label></div>
+              <div class="check-item"><input type="checkbox" id="m2"><label for="m2">略為低落</label></div>
+              <div class="check-item"><input type="checkbox" id="m3"><label for="m3">焦慮不安</label></div>
+              <div class="check-item"><input type="checkbox" id="m4"><label for="m4">認知混亂</label></div>
+              <div class="check-item"><input type="checkbox" id="m5"><label for="m5">有輕生意念</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>飲食狀況</label>
+            <div class="check-grid" style="margin-top:4px;">
+              <div class="check-item"><input type="checkbox" id="f1" checked><label for="f1">正常</label></div>
+              <div class="check-item"><input type="checkbox" id="f2"><label for="f2">食慾下降</label></div>
+              <div class="check-item"><input type="checkbox" id="f3"><label for="f3">需協助</label></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>用藥狀況</label>
+            <div class="check-grid" style="margin-top:4px;">
+              <div class="check-item"><input type="checkbox" id="d1" checked><label for="d1">按時服用</label></div>
+              <div class="check-item"><input type="checkbox" id="d2"><label for="d2">漏服 1–2 次</label></div>
+              <div class="check-item"><input type="checkbox" id="d3"><label for="d3">需家屬協助</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="field">
+            <label>自由敘述 · 本次觀察</label>
+            <textarea placeholder="寫下現場觀察、對話重點、環境變化、需要主管或跨科支援的地方。這一欄將進入個案累積紀錄，不會公開。">案主精神尚佳，詢問近況時可自主對答 15 分鐘，並主動提起女兒上週日回家探望，情緒明顯好轉。
+
+居家環境較上次改善：浴室防滑墊已由女兒協助鋪設，廚房瓦斯外接管線也請里長幫忙檢查過。冰箱有豆漿、蛋、剩菜（女兒帶回）。
+
+血壓自測紀錄 11/13 收縮 142 / 舒張 82，略高於上月。建議下次由護理師陪訪。</textarea>
+            <div class="hint">自動偵測敏感關鍵字 · 送出前會提醒</div>
+          </div>
+        </div>
+
+        <div class="form-row triple">
+          <div class="field">
+            <label>風險等級調整</label>
+            <div class="seg">
+              <input type="radio" id="r1" name="r" checked><label for="r1">維持 L1</label>
+              <input type="radio" id="r2" name="r"><label for="r2">提升 L2</label>
+              <input type="radio" id="r3" name="r"><label for="r3">需跨科</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>下次訪視</label>
+            <input type="date" value="2026-11-22">
+          </div>
+          <div class="field">
+            <label>陪訪建議</label>
+            <select>
+              <option>單人即可</option>
+              <option>護理師陪訪</option>
+              <option>心理師陪訪</option>
+              <option>兩名社工同行</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="field">
+            <label>照片 / 檔案</label>
+            <div class="upload-zone">
+              拖曳檔案到這裡，或<strong> 點此選擇 </strong>（最多 20 張 · 單檔 10 MB）
+              <div class="upload-list">
+                <div class="upload-chip"><span class="ico">IMG</span>浴室防滑墊.heic</div>
+                <div class="upload-chip"><span class="ico">IMG</span>血壓機記錄.jpg</div>
+                <div class="upload-chip"><span class="ico">PDF</span>衛教單張.pdf</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <span class="status">草稿已儲存 · 剛才</span>
+        <button class="btn btn--ghost" type="button">捨棄草稿</button>
+        <div class="spacer"></div>
+        <button class="btn" type="button">僅存草稿</button>
+        <button class="btn btn--moss" type="submit">送出，待主管審核</button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <aside class="rail">
+
+    <section class="rail-section">
+      <h3>歷次訪視 <small>Latest 5</small></h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="date">11/16 · 09:00 · 林品妤</div>
+          <div class="title">定期訪視 · 42 分</div>
+          <div class="body">情緒穩定、按時服藥。<em>女兒回家探望</em>。</div>
+        </div>
+        <div class="tl-item">
+          <div class="date">11/09 · 09:00 · 林品妤</div>
+          <div class="title">定期訪視 · 38 分</div>
+          <div class="body">血壓略高（138/80）。提醒下週量測。</div>
+        </div>
+        <div class="tl-item urgent">
+          <div class="date">11/02 · 11:20 · 林品妤</div>
+          <div class="title">緊急關懷 · 25 分</div>
+          <div class="body">案主自行跌倒於浴室，女兒 11/01 晚間送回。<em>已轉案護理師複評</em>。</div>
+        </div>
+        <div class="tl-item">
+          <div class="date">10/26 · 09:00 · 王蕙君</div>
+          <div class="title">代班訪視 · 41 分</div>
+          <div class="body">精神佳，無異常。</div>
+        </div>
+        <div class="tl-item">
+          <div class="date">10/19 · 09:00 · 林品妤</div>
+          <div class="title">定期訪視 · 44 分</div>
+          <div class="body">情緒低落，提及獨居不安。安排里長每週三關懷。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail-section">
+      <h3>相關聯絡人 <small>4 位</small></h3>
+      <div class="contact-list">
+        <div class="contact">
+          <div class="av" aria-hidden="true">華</div>
+          <div><div class="n">陳麗華</div><div class="meta">女兒 · 089-233-901</div></div>
+          <button class="call" type="button">撥號</button>
+        </div>
+        <div class="contact">
+          <div class="av" style="background:linear-gradient(135deg,#6E8A5A,#425436);" aria-hidden="true">里</div>
+          <div><div class="n">張里長</div><div class="meta">中央北路里 · 089-111-823</div></div>
+          <button class="call" type="button">撥號</button>
+        </div>
+        <div class="contact">
+          <div class="av" style="background:linear-gradient(135deg,#6B7E90,#425062);" aria-hidden="true">師</div>
+          <div><div class="n">護理師吳佩玲</div><div class="meta">區健康中心 · 089-301-432</div></div>
+          <button class="call" type="button">撥號</button>
+        </div>
+        <div class="contact">
+          <div class="av" style="background:linear-gradient(135deg,#AA8458,#7A5E3C);" aria-hidden="true">鄰</div>
+          <div><div class="n">隔壁太太</div><div class="meta">同棟 3 樓 · 089-567-120</div></div>
+          <button class="call" type="button">撥號</button>
+        </div>
+      </div>
+    </section>
+
+  </aside>
+
+</div>
+
+<nav class="demo-foot" aria-label="Demo pages">
+  <a href="./01_dashboard.html">01 · 今日概況</a>
+  <a href="./02_list.html">02 · 訪視清單</a>
+  <a href="./03_detail.html" aria-current="page">03 · 個案詳情</a>
+  <a href="./04_wayline_style.html">04 · Wayline 風格</a>
+</nav>
+
+</body>
+</html>

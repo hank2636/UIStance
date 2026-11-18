@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>訪跡 · 今日概況</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;700;900&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:      #F2EBDD;
+  --paper-2:    #ECE4D2;
+  --surface:    #FBF6ED;
+  --ink:        #1C2733;
+  --ink-2:      #4C4635;
+  --muted:      #87806F;
+  --line:       #D9CFB7;
+  --line-soft:  #E6DEC9;
+  --moss:       #5B7148;
+  --moss-deep:  #3E5330;
+  --moss-soft:  #DBE1C9;
+  --brick:      #B23B2D;
+  --brick-soft: #F4D6CF;
+  --sun:        #C88A2E;
+  --sun-soft:   #F2E3C5;
+
+  --serif:  "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --sans:   "Inter", "Noto Sans TC", -apple-system, sans-serif;
+  --mono:   "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.app {
+  display: grid;
+  grid-template-columns: 220px 1fr 320px;
+  grid-template-rows: 64px 1fr;
+  grid-template-areas:
+    "top top top"
+    "nav main rail";
+  min-height: 100vh;
+}
+
+/* TOP */
+.top {
+  grid-area: top;
+  border-bottom: 1px solid var(--line);
+  padding: 0 28px;
+  display: flex; align-items: center; gap: 24px;
+  background: var(--paper);
+}
+.brand { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: 0.02em; display: inline-flex; gap: 8px; align-items: baseline; }
+.brand em { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); font-style: normal; letter-spacing: 0.1em; }
+.breadcrumb { color: var(--muted); font-size: 12.5px; }
+.breadcrumb strong { color: var(--ink); font-weight: 600; }
+.top .spacer { flex: 1; }
+.top-meta { display: flex; gap: 16px; align-items: center; color: var(--ink-2); font-size: 13px; }
+.top-meta .date { font-family: var(--mono); color: var(--ink); font-weight: 500; }
+.top-meta .pill-live { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--moss-soft); color: var(--moss-deep); font-size: 11.5px; font-weight: 500; }
+.top-meta .pill-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--moss); }
+.user-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.user-chip .name { font-size: 12.5px; font-weight: 500; }
+.user-chip .role { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.user-chip .avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #8A9A68, #5B7148); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+
+/* NAV */
+.nav {
+  grid-area: nav;
+  padding: 24px 16px 24px 28px;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.nav-section { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 10px 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+.nav-item:hover { background: var(--paper-2); color: var(--ink); }
+.nav-item[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.nav-item[aria-current="page"] .nav-count { color: #C9BDA4; }
+.nav-item .glyph { width: 16px; display: inline-block; text-align: center; opacity: 0.7; }
+.nav-item .nav-count { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 400; }
+.nav-foot { margin-top: auto; padding: 12px 10px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.nav-foot .ver { font-family: var(--mono); color: var(--ink-2); }
+
+/* MAIN */
+.main { grid-area: main; padding: 28px 32px 48px; overflow-y: auto; }
+
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.page-head .eyebrow { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.page-head h1 { font-family: var(--serif); font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
+.page-head h1 span { color: var(--moss); font-style: italic; }
+.page-head p { color: var(--ink-2); font-size: 13.5px; max-width: 420px; margin: 10px 0 0; }
+.page-head .actions { display: flex; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 13px; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+.btn:hover { background: var(--paper-2); border-color: var(--line-soft); }
+.btn--dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn--dark:hover { background: #2C3747; border-color: #2C3747; }
+.btn--moss { background: var(--moss); color: #fff; border-color: var(--moss); }
+.btn--moss:hover { background: var(--moss-deep); border-color: var(--moss-deep); }
+.btn .kbd { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border: 1px solid currentColor; border-radius: 4px; opacity: 0.5; line-height: 1.3; }
+
+/* KPI tiles */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: 16px 18px 18px;
+  position: relative;
+}
+.kpi .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.kpi .value { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.kpi .value small { font-size: 15px; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 4px; font-family: var(--sans); }
+.kpi .delta { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11px; margin-top: 6px; font-weight: 500; }
+.kpi .delta.up { color: var(--moss-deep); }
+.kpi .delta.down { color: var(--brick); }
+.kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.kpi .trend-mini { position: absolute; right: 16px; top: 16px; width: 60px; height: 24px; }
+
+/* Schedule table */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.card-head { padding: 16px 20px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.card-head h2 { font-family: var(--serif); font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.005em; }
+.card-head .sub { color: var(--muted); font-size: 12px; font-family: var(--mono); letter-spacing: 0.04em; }
+.card-head .tabs { display: inline-flex; gap: 0; background: var(--paper-2); border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 2px; }
+.card-head .tab { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; }
+.card-head .tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { padding: 11px 20px; text-align: left; vertical-align: middle; }
+.tbl th { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line-soft); background: var(--surface); }
+.tbl td { border-bottom: 1px solid var(--line-soft); }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl tr:hover td { background: #FCF9F0; }
+.tbl .t-time { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+.tbl .t-case .name { font-weight: 600; color: var(--ink); }
+.tbl .t-case .meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.tbl .t-area { color: var(--ink-2); font-size: 12.5px; }
+.tbl .t-worker { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.tbl .avatar-sm { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
+.avatar-sm.a1 { background: linear-gradient(135deg, #6E8A5A, #425436); }
+.avatar-sm.a2 { background: linear-gradient(135deg, #AA8458, #7A5E3C); }
+.avatar-sm.a3 { background: linear-gradient(135deg, #8A6D8D, #5A4461); }
+.avatar-sm.a4 { background: linear-gradient(135deg, #6B7E90, #425062); }
+
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 500; font-family: var(--mono); letter-spacing: 0.02em; }
+.pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; }
+.pill.done { background: var(--moss-soft); color: var(--moss-deep); }
+.pill.done::before { background: var(--moss); }
+.pill.doing { background: var(--sun-soft); color: #7A5215; }
+.pill.doing::before { background: var(--sun); }
+.pill.wait { background: var(--paper-2); color: var(--ink-2); }
+.pill.wait::before { background: var(--muted); }
+.pill.urgent { background: var(--brick-soft); color: var(--brick); }
+.pill.urgent::before { background: var(--brick); }
+
+.row-actions { display: inline-flex; gap: 4px; opacity: 0; transition: opacity 120ms ease-out; }
+.tbl tr:hover .row-actions { opacity: 1; }
+.row-actions .mini { padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); font-size: 11px; color: var(--ink-2); }
+.row-actions .mini:hover { background: var(--moss); color: #fff; border-color: var(--moss); }
+
+/* RAIL */
+.rail { grid-area: rail; padding: 24px 28px 32px 16px; border-left: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.rail-section h3 { font-family: var(--serif); font-size: 15px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: baseline; justify-content: space-between; }
+.rail-section h3 small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.alert { padding: 12px 14px; border-left: 3px solid var(--moss); background: var(--surface); border-radius: 0 var(--r-sm) var(--r-sm) 0; margin-bottom: 8px; }
+.alert.urgent { border-left-color: var(--brick); }
+.alert.info { border-left-color: var(--sun); }
+.alert .title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.alert .body { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.alert .time { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; letter-spacing: 0.04em; }
+
+.coverage { padding: 14px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+.coverage-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12.5px; }
+.coverage-row:last-child { margin-bottom: 0; }
+.coverage-row .label { flex: 0 0 48px; color: var(--ink-2); }
+.coverage-row .bar { flex: 1; height: 6px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+.coverage-row .bar > span { display: block; height: 100%; background: var(--moss); border-radius: inherit; }
+.coverage-row .n { font-family: var(--mono); font-weight: 500; color: var(--ink); width: 42px; text-align: right; font-size: 12px; }
+
+.mini-chart { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 14px 16px 16px; }
+.mini-chart .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.mini-chart .head .v { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.mini-chart .head .v small { font-size: 13px; color: var(--muted); font-weight: 500; font-family: var(--sans); margin-left: 3px; }
+.mini-chart .head .lab { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.quote { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-2); line-height: 1.6; padding: 14px 16px; border-left: 2px solid var(--moss); }
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* Demo footer */
+.demo-foot { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; gap: 8px; padding: 6px; background: rgba(28, 39, 51, 0.92); color: #E6DEC9; border-radius: 999px; font-size: 11.5px; font-family: var(--mono); letter-spacing: 0.04em; backdrop-filter: blur(12px); z-index: 20; }
+.demo-foot a { padding: 6px 12px; border-radius: 999px; }
+.demo-foot a:hover { background: rgba(255, 255, 255, 0.12); }
+.demo-foot a[aria-current="page"] { background: #F2EBDD; color: #1C2733; font-weight: 500; }
+
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 200px 1fr; grid-template-areas: "top top" "nav main"; }
+  .rail { display: none; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-areas: "top" "main"; }
+  .nav { display: none; }
+  .main { padding: 20px 16px 80px; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .page-head { flex-direction: column; align-items: stretch; }
+  .page-head h1 { font-size: 26px; }
+  .tbl th, .tbl td { padding: 10px 14px; }
+  .tbl th:nth-child(4), .tbl td:nth-child(4) { display: none; }
+  .top { padding: 0 14px; gap: 12px; height: 56px; }
+  .top .breadcrumb, .top .top-meta { display: none; }
+  .user-chip { padding: 2px 2px 2px 8px; }
+  .user-chip .role { display: none; }
+  .brand { font-size: 16px; }
+  .brand em { display: none; }
+  .card-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .card-head .tabs { align-self: flex-start; flex-wrap: wrap; }
+  .demo-foot { font-size: 10.5px; padding: 4px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+  .demo-foot::-webkit-scrollbar { display: none; }
+  .demo-foot a { padding: 5px 10px; white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="top">
+    <div class="brand">訪跡 <em>FANGJI</em></div>
+    <div class="breadcrumb">社會處 / 外展服務科 / <strong>今日概況</strong></div>
+    <div class="spacer"></div>
+    <div class="top-meta">
+      <div class="date">11 月 18 日 · 週三</div>
+      <div class="pill-live">系統正常</div>
+    </div>
+    <div class="user-chip">
+      <div>
+        <div class="name">林品妤</div>
+        <div class="role">社工師 · 外展組</div>
+      </div>
+      <div class="avatar" aria-hidden="true">品</div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="主選單">
+    <div class="nav-section">每日</div>
+    <a class="nav-item" aria-current="page" href="#"><span class="glyph">◐</span>今日概況<span class="nav-count">8/12</span></a>
+    <a class="nav-item" href="./02_list.html"><span class="glyph">☰</span>訪視清單<span class="nav-count">42</span></a>
+    <a class="nav-item" href="./03_detail.html"><span class="glyph">▣</span>個案資料</a>
+    <a class="nav-item" href="#"><span class="glyph">◈</span>地圖與路線</a>
+
+    <div class="nav-section">管理</div>
+    <a class="nav-item" href="#"><span class="glyph">▤</span>待審核<span class="nav-count">3</span></a>
+    <a class="nav-item" href="#"><span class="glyph">◉</span>風險評估</a>
+    <a class="nav-item" href="#"><span class="glyph">▸</span>月報匯出</a>
+
+    <div class="nav-section">設定</div>
+    <a class="nav-item" href="#"><span class="glyph">◎</span>個人偏好</a>
+    <a class="nav-item" href="#"><span class="glyph">⟐</span>團隊</a>
+
+    <div class="nav-foot">
+      版本 <span class="ver">v2.4.1</span><br>
+      上線 2025 年 9 月 · 內部使用
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Today · 2026-11-18</div>
+        <h1>早安，品妤。<br>今天 <span>12 位</span> 個案等妳。</h1>
+        <p>排程已依昨日未結案與風險分級自動調整。北投區 5 件、士林 4 件、中山 2 件、大同 1 件。</p>
+      </div>
+      <div class="actions">
+        <button class="btn">匯入昨日未結 <span class="kbd">⌘I</span></button>
+        <button class="btn btn--moss">新增訪視 <span class="kbd">N</span></button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="label">今日訪視</div>
+        <div class="value">8<small>/ 12</small></div>
+        <div class="delta up">▲ 比昨日 +1</div>
+      </div>
+      <div class="kpi">
+        <div class="label">本週完成率</div>
+        <div class="value">94.2<small>%</small></div>
+        <div class="delta up">▲ 1.8 pts</div>
+      </div>
+      <div class="kpi">
+        <div class="label">平均訪視時長</div>
+        <div class="value">42<small>分</small></div>
+        <div class="sub">含路程往返 68 分</div>
+      </div>
+      <div class="kpi">
+        <div class="label">待審核紀錄</div>
+        <div class="value">3<small>件</small></div>
+        <div class="sub">最舊 2 日 · 需今日前完成</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>今日排程</h2>
+          <div class="sub">依時間排序 · 共 12 件 · 已完成 8</div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab" aria-pressed="true">全部</button>
+          <button class="tab" aria-pressed="false">待出發</button>
+          <button class="tab" aria-pressed="false">進行中</button>
+          <button class="tab" aria-pressed="false">已完成</button>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:76px;">時間</th>
+            <th>個案</th>
+            <th>社工</th>
+            <th>類型</th>
+            <th>區域</th>
+            <th>狀態</th>
+            <th aria-label="動作"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="t-time">09:00</td>
+            <td class="t-case"><div class="name">陳秀英</div><div class="meta">74 歲 · 獨居長者 · C-2039</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a1">品</span>林品妤</div></td>
+            <td class="t-area">定期訪視</td>
+            <td class="t-area">北投</td>
+            <td><span class="pill done">已完成</span></td>
+            <td><div class="row-actions"><button class="mini">紀錄</button><button class="mini">重訪</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">10:30</td>
+            <td class="t-case"><div class="name">李文輝家庭</div><div class="meta">身障 2 級 · 新案初評 · C-2127</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a1">品</span>林品妤</div></td>
+            <td class="t-area">新案初評</td>
+            <td class="t-area">北投</td>
+            <td><span class="pill doing">進行中</span></td>
+            <td><div class="row-actions"><button class="mini">地圖</button><button class="mini">結案</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">13:00</td>
+            <td class="t-case"><div class="name">王美華</div><div class="meta">家暴高風險 · 保護令三 · C-1884</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a2">佳</span>陳佳慧</div></td>
+            <td class="t-area">風險評估</td>
+            <td class="t-area">士林</td>
+            <td><span class="pill urgent">高風險</span></td>
+            <td><div class="row-actions"><button class="mini">預備</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">14:30</td>
+            <td class="t-case"><div class="name">張雅婷</div><div class="meta">67 歲 · 獨居長者 · C-1952</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a1">品</span>林品妤</div></td>
+            <td class="t-area">定期訪視</td>
+            <td class="t-area">士林</td>
+            <td><span class="pill wait">待出發</span></td>
+            <td><div class="row-actions"><button class="mini">地圖</button><button class="mini">改期</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">15:45</td>
+            <td class="t-case"><div class="name">林俊傑（化名）</div><div class="meta">11 歲 · 兒少保護 · C-2210</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a2">佳</span>陳佳慧</div></td>
+            <td class="t-area">跟案</td>
+            <td class="t-area">中山</td>
+            <td><span class="pill wait">待出發</span></td>
+            <td><div class="row-actions"><button class="mini">地圖</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">16:30</td>
+            <td class="t-case"><div class="name">蔡小玲</div><div class="meta">越南籍新住民 · 滿 3 年 · C-2011</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a3">明</span>吳明德</div></td>
+            <td class="t-area">定期訪視</td>
+            <td class="t-area">中山</td>
+            <td><span class="pill wait">待出發</span></td>
+            <td><div class="row-actions"><button class="mini">地圖</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">17:00</td>
+            <td class="t-case"><div class="name">黃世豪</div><div class="meta">55 歲 · 低收入戶 · 物資 20 份</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a3">明</span>吳明德</div></td>
+            <td class="t-area">物資配送</td>
+            <td class="t-area">大同</td>
+            <td><span class="pill wait">待出發</span></td>
+            <td><div class="row-actions"><button class="mini">清單</button></div></td>
+          </tr>
+          <tr>
+            <td class="t-time">18:00</td>
+            <td class="t-case"><div class="name">周玉珍</div><div class="meta">末期肝癌 · 家訪 · C-1766</div></td>
+            <td><div class="t-worker"><span class="avatar-sm a1">品</span>林品妤</div></td>
+            <td class="t-area">臨終關懷</td>
+            <td class="t-area">北投</td>
+            <td><span class="pill urgent">緊急</span></td>
+            <td><div class="row-actions"><button class="mini">家屬</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <aside class="rail">
+
+    <section class="rail-section">
+      <h3>需要留意 <small>3 則</small></h3>
+      <div class="alert urgent">
+        <div class="title">王美華下午行程</div>
+        <div class="body">警政系統回報個案家屬情緒不穩，建議兩名社工同行。</div>
+        <div class="time">11:42 · 來自家防中心</div>
+      </div>
+      <div class="alert info">
+        <div class="title">張雅婷請改至 14:50</div>
+        <div class="body">女兒來電，個案剛從榮總回診返家，希望延後 20 分鐘。</div>
+        <div class="time">13:08 · 家屬來電</div>
+      </div>
+      <div class="alert">
+        <div class="title">林俊傑案已核</div>
+        <div class="body">主管已核閱上週紀錄，可繼續跟案。</div>
+        <div class="time">08:55 · 吳主任</div>
+      </div>
+    </section>
+
+    <section class="rail-section">
+      <h3>分區覆蓋 <small>Today</small></h3>
+      <div class="coverage">
+        <div class="coverage-row"><span class="label">北投</span><span class="bar"><span style="width:62%"></span></span><span class="n">5 / 8</span></div>
+        <div class="coverage-row"><span class="label">士林</span><span class="bar"><span style="width:50%"></span></span><span class="n">2 / 4</span></div>
+        <div class="coverage-row"><span class="label">中山</span><span class="bar"><span style="width:100%"></span></span><span class="n">2 / 2</span></div>
+        <div class="coverage-row"><span class="label">大同</span><span class="bar"><span style="width:0%"></span></span><span class="n">0 / 1</span></div>
+      </div>
+    </section>
+
+    <section class="rail-section">
+      <h3>完成率 <small>近 8 週</small></h3>
+      <div class="mini-chart">
+        <div class="head">
+          <div class="v">94.2<small>%</small></div>
+          <div class="lab">+1.8 pts</div>
+        </div>
+        <svg viewBox="0 0 280 60" preserveAspectRatio="none" width="100%" height="60" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#5B7148" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#5B7148" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,38 L40,32 L80,34 L120,22 L160,18 L200,24 L240,14 L280,10 L280,60 L0,60 Z" fill="url(#g1)"/>
+          <path d="M0,38 L40,32 L80,34 L120,22 L160,18 L200,24 L240,14 L280,10" stroke="#5B7148" stroke-width="1.5" fill="none"/>
+          <circle cx="280" cy="10" r="3" fill="#5B7148"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="rail-section">
+      <div class="quote">
+        「家訪不是把表填完，是讓對方相信隔週還有人來。」
+        <cite>— 內訓筆記 · 2024.06</cite>
+      </div>
+    </section>
+
+  </aside>
+
+</div>
+
+<nav class="demo-foot" aria-label="Demo pages">
+  <a href="./01_dashboard.html" aria-current="page">01 · 今日概況</a>
+  <a href="./02_list.html">02 · 訪視清單</a>
+  <a href="./03_detail.html">03 · 個案詳情</a>
+  <a href="./04_wayline_style.html">04 · Wayline 風格</a>
+</nav>
+
+</body>
+</html>
