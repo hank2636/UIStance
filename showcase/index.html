@@ -254,6 +254,20 @@ section:last-of-type { padding-bottom: 72px; }
 }
 .style-card .refs a:hover { background: var(--lav-tint); color: var(--lav-ink); }
 
+/* Dashboard category groups */
+.dash-group { margin-top: 36px; }
+.dash-group:first-of-type { margin-top: 28px; }
+.dash-group-head {
+  margin: 0 0 14px;
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: 18px; font-weight: 650; letter-spacing: -0.01em;
+}
+.dash-group-head .dg-letter {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+}
+.dash-group-head .dg-en { color: var(--muted); font-weight: 500; font-size: 14px; }
+
 /* Pull-quote */
 .pullquote {
   margin: 48px 0 0;
@@ -328,6 +342,45 @@ section:last-of-type { padding-bottom: 72px; }
 .card-sample--3d:hover { transform: perspective(600px) rotateX(-4deg) rotateY(4deg); box-shadow: var(--shadow-lg); }
 .card-sample--neu { background: #ECEEF5; box-shadow: 8px 8px 16px #C8CBD4, -8px -8px 16px #FFFFFF; border: 0; color: #4A5068; }
 .card-sample--brutal { background: #FFE24B; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 0 #000; color: #000; }
+
+/* Dropdown / Select samples */
+.select-samples { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 20px; }
+.select-stack { display: flex; flex-direction: column; gap: 8px; }
+.select-stack .ss-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.sel-trigger {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; height: 38px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--line-strong); background: #fff;
+  font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+  transition: border-color var(--t-micro) var(--ease-std), box-shadow var(--t-micro) var(--ease-std);
+}
+.sel-trigger:hover { border-color: var(--lav-ink); }
+.sel-trigger:focus-visible { outline: 2px solid var(--lav); outline-offset: 2px; }
+.sel-trigger .sel-chev { color: var(--muted); font-size: 11px; }
+.sel-trigger[data-variant="pill"] { border-radius: 999px; padding: 0 16px; }
+.sel-trigger[data-variant="ghost"] { border-color: transparent; background: var(--slate-tint); }
+.sel-trigger[data-variant="ghost"]:hover { background: var(--lav-tint); color: var(--lav-ink); }
+.sel-menu {
+  display: flex; flex-direction: column;
+  padding: 6px; border-radius: 12px;
+  background: #1F2230; color: #E9EBF2;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 12px 28px -8px rgb(0 0 0 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  min-width: 180px;
+}
+.sel-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px 8px 28px; border-radius: 8px;
+  font-size: 14px; position: relative; cursor: pointer;
+  transition: background-color 90ms var(--ease-std);
+}
+.sel-item:hover, .sel-item[data-state="focused"] { background: #4A6BFF; color: #fff; }
+.sel-item[data-state="selected"]::before { content: "✓"; position: absolute; left: 10px; font-size: 12px; }
+.sel-item[data-state="disabled"] { opacity: 0.4; cursor: not-allowed; }
+.sel-item[data-state="disabled"]:hover { background: transparent; color: inherit; }
+.sel-group-label { padding: 6px 10px 4px; font-size: 11px; color: rgb(255 255 255 / 0.5); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
+.sel-sep { height: 1px; background: rgb(255 255 255 / 0.08); margin: 4px 0; }
+.sel-states-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
 
 /* Tables */
 .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -601,6 +654,7 @@ footer a:hover { color: var(--lav-ink); }
     <a class="brand" href="#top"><span class="brand-mark">Ü</span> UI-Max</a>
     <div class="nav">
       <a href="#styles">風格</a>
+      <a href="#dashboards">儀表板</a>
       <a href="#components">元件</a>
       <a href="#colors">配色</a>
       <a href="#type">字型</a>
@@ -616,7 +670,7 @@ footer a:hover { color: var(--lav-ink); }
 <header class="hero" id="top">
   <div class="eyebrow">Working reference for coding agents</div>
   <h1>讓 AI 做出<em>更好的介面</em>。</h1>
-  <p class="lede">UI-Max 是給 Claude Code 和其他編碼代理人的參考資料庫 — 設計風格、元件、配色、字型、動效，和值得研究的創作者。</p>
+  <p class="lede">UI-Max 是給 Claude Code 和其他編碼代理人的參考資料庫 — 設計風格、儀表板樣貌、元件、配色、字型、動效，和值得研究的創作者。</p>
 </header>
 
 <div class="kpis">
@@ -625,8 +679,8 @@ footer a:hover { color: var(--lav-ink); }
     <div class="kpi-value">23<small>種</small></div>
   </div>
   <div class="kpi glass" data-accent="mint">
-    <div class="kpi-top"><span class="kpi-label">參考截圖</span><span class="kpi-icon">▦</span></div>
-    <div class="kpi-value">126<small>張</small></div>
+    <div class="kpi-top"><span class="kpi-label">儀表板樣貌</span><span class="kpi-icon">▦</span></div>
+    <div class="kpi-value">25<small>個</small></div>
   </div>
   <div class="kpi glass" data-accent="apri">
     <div class="kpi-top"><span class="kpi-label">IG 創作者</span><span class="kpi-icon">◎</span></div>
@@ -886,10 +940,330 @@ footer a:hover { color: var(--lav-ink); }
   </div>
 </section>
 
+<section id="dashboards">
+  <div class="sec-head">
+    <div>
+      <div class="sec-eyebrow">02 — Dashboards</div>
+      <h2>儀表板的八種樣貌</h2>
+    </div>
+    <p class="sec-lede">AI 寫後台、工具、分析頁時最需要的參考。每類收 2–4 個業界代表作，直接點進去看現役產品怎麼做。</p>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">A</span>產品分析<span class="dg-en">Product Analytics</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="lav" data-href="https://posthog.com/product-analytics">
+        <div class="sc-img"><div class="sc-img-fallback">PostHog</div><img src="../references/dashboards/posthog.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.01</span>
+          <h3>PostHog<span class="zh">開源產品分析</span></h3>
+          <p>開源的 Mixpanel 替代品。Funnel、留存、session replay、feature flag 一次給。資訊密度高，side nav + 大圖表為主軸。</p>
+          <div class="refs"><a href="https://posthog.com" target="_blank" rel="noopener">product</a><a href="https://posthog.com/docs" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="mint" data-href="https://mixpanel.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Mixpanel</div><img src="../references/dashboards/mixpanel.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.02</span>
+          <h3>Mixpanel<span class="zh">事件型行為分析</span></h3>
+          <p>分析類儀表板的教科書。Query builder 在右、圖表在左、Board 把常用報表釘上。配色極度克制。</p>
+          <div class="refs"><a href="https://mixpanel.com" target="_blank" rel="noopener">product</a><a href="https://mixpanel.com/blog/" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://amplitude.com/amplitude-analytics">
+        <div class="sc-img"><div class="sc-img-fallback">Amplitude</div><img src="../references/dashboards/amplitude.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.03</span>
+          <h3>Amplitude<span class="zh">產品成長分析</span></h3>
+          <p>北極星指標 + Cohort + Journey。多視圖拖拉組合、KPI tile 密集排列，典型的「資料人每天看」的 layout。</p>
+          <div class="refs"><a href="https://amplitude.com" target="_blank" rel="noopener">product</a><a href="https://amplitude.com/blog" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="slate" data-href="https://plausible.io/">
+        <div class="sc-img"><div class="sc-img-fallback">Plausible</div><img src="../references/dashboards/plausible.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.04</span>
+          <h3>Plausible<span class="zh">極簡網站分析</span></h3>
+          <p>GA 的反面。單頁、無分頁、全部在一屏。「少即是多」的 dashboard 寫法示範，資訊密度刻意壓低。</p>
+          <div class="refs"><a href="https://plausible.io" target="_blank" rel="noopener">product</a><a href="https://plausible.io/open-source-website-analytics" target="_blank" rel="noopener">github</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">B</span>可觀測性<span class="dg-en">Observability</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="lav" data-href="https://www.datadoghq.com/dg/apm/">
+        <div class="sc-img"><div class="sc-img-fallback">Datadog</div><img src="../references/dashboards/datadog.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.05</span>
+          <h3>Datadog<span class="zh">APM 監控</span></h3>
+          <p>Observability 的工業標準。深色背景 + 高密度小圖 + 時間軸刷選。dashboards、traces、logs、profiler 四大塔。</p>
+          <div class="refs"><a href="https://www.datadoghq.com" target="_blank" rel="noopener">product</a><a href="https://docs.datadoghq.com" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://grafana.com/grafana/">
+        <div class="sc-img"><div class="sc-img-fallback">Grafana</div><img src="../references/dashboards/grafana.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.06</span>
+          <h3>Grafana<span class="zh">開源監控儀表板</span></h3>
+          <p>模組化面板的祖師爺。Dashboard as code、JSON 可攜、panel plugin 生態。工程師的 lingua franca。</p>
+          <div class="refs"><a href="https://grafana.com" target="_blank" rel="noopener">product</a><a href="https://play.grafana.org" target="_blank" rel="noopener">live demo</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="slate" data-href="https://sentry.io/welcome/">
+        <div class="sc-img"><div class="sc-img-fallback">Sentry</div><img src="../references/dashboards/sentry.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.07</span>
+          <h3>Sentry<span class="zh">錯誤追蹤與效能</span></h3>
+          <p>Issue-first 的設計哲學。列表 = 錯誤分組、進去就是 stack trace + 環境 + 影響使用者。紫色品牌深入骨髓。</p>
+          <div class="refs"><a href="https://sentry.io" target="_blank" rel="noopener">product</a><a href="https://docs.sentry.io" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="mint" data-href="https://www.honeycomb.io/">
+        <div class="sc-img"><div class="sc-img-fallback">Honeycomb</div><img src="../references/dashboards/honeycomb.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.08</span>
+          <h3>Honeycomb<span class="zh">高基數可觀測性</span></h3>
+          <p>專打複雜分散式系統。BubbleUp 是標誌性互動——在圖上刷一塊，立刻跟你說什麼屬性在異常。</p>
+          <div class="refs"><a href="https://www.honeycomb.io" target="_blank" rel="noopener">product</a><a href="https://www.honeycomb.io/blog" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">C</span>開發者平台<span class="dg-en">Dev Platform</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="slate" data-href="https://vercel.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Vercel</div><img src="../references/dashboards/vercel.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.09</span>
+          <h3>Vercel<span class="zh">前端部署平台</span></h3>
+          <p>Geist 設計系統的樣板。黑白主色、mono 字型、極簡 card，工程師在 Dribbble 看到就想抄。</p>
+          <div class="refs"><a href="https://vercel.com" target="_blank" rel="noopener">product</a><a href="https://vercel.com/geist" target="_blank" rel="noopener">geist</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="lav" data-href="https://linear.app/">
+        <div class="sc-img"><div class="sc-img-fallback">Linear</div><img src="../references/dashboards/linear.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.10</span>
+          <h3>Linear<span class="zh">專案管理</span></h3>
+          <p>鍵盤優先、cmd+k 文化的集大成者。列表視覺重量壓到最低，讓內容說話。配色是 2020 年後 SaaS 的範本。</p>
+          <div class="refs"><a href="https://linear.app" target="_blank" rel="noopener">product</a><a href="https://linear.app/method" target="_blank" rel="noopener">method</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://railway.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Railway</div><img src="../references/dashboards/railway.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.11</span>
+          <h3>Railway<span class="zh">基礎建設 canvas</span></h3>
+          <p>整個專案是一張畫布——service、資料庫、網路連線都在 canvas 上拖拉連接。打破清單式後台的新寫法。</p>
+          <div class="refs"><a href="https://railway.com" target="_blank" rel="noopener">product</a><a href="https://docs.railway.com" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="mint" data-href="https://fly.io/">
+        <div class="sc-img"><div class="sc-img-fallback">Fly.io</div><img src="../references/dashboards/fly.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.12</span>
+          <h3>Fly.io<span class="zh">邊緣部署</span></h3>
+          <p>CLI first、Dashboard 是補位。但 Dashboard 做得仍然很有風格——地圖式 region 視覺化，清楚呈現「你的服務在哪」。</p>
+          <div class="refs"><a href="https://fly.io" target="_blank" rel="noopener">product</a><a href="https://fly.io/docs" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">D</span>SaaS 控制台<span class="dg-en">SaaS Console</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="lav" data-href="https://stripe.com/payments">
+        <div class="sc-img"><div class="sc-img-fallback">Stripe</div><img src="../references/dashboards/stripe-dash.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.13</span>
+          <h3>Stripe Dashboard<span class="zh">支付後台的標竿</span></h3>
+          <p>金流後台怎麼做的公認答案。Timeline、Payment detail、Logs 的三段式資訊架構被模仿無數次。</p>
+          <div class="refs"><a href="https://stripe.com" target="_blank" rel="noopener">stripe</a><a href="https://dashboard.stripe.com" target="_blank" rel="noopener">dashboard</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="slate" data-href="https://resend.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Resend</div><img src="../references/dashboards/resend.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.14</span>
+          <h3>Resend<span class="zh">郵件 API 後台</span></h3>
+          <p>Vercel 系設計的另一個代表。深灰背景、淡色高亮、mono 時間戳。Email log + deliverability 一頁搞定。</p>
+          <div class="refs"><a href="https://resend.com" target="_blank" rel="noopener">product</a><a href="https://resend.com/docs" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="mint" data-href="https://supabase.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Supabase</div><img src="../references/dashboards/supabase.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.15</span>
+          <h3>Supabase Studio<span class="zh">Postgres 瀏覽器後台</span></h3>
+          <p>Firebase 的開源對手。Table editor、SQL editor、auth、storage、realtime 塞在一個左欄下。綠色品牌識別極強。</p>
+          <div class="refs"><a href="https://supabase.com" target="_blank" rel="noopener">product</a><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">dashboard</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://clerk.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Clerk</div><img src="../references/dashboards/clerk.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.16</span>
+          <h3>Clerk<span class="zh">認證服務後台</span></h3>
+          <p>認證類後台的設計基準。User list、Organization、Session、JWT template 的分類乾淨到可以當 UX 教材。</p>
+          <div class="refs"><a href="https://clerk.com" target="_blank" rel="noopener">product</a><a href="https://clerk.com/docs" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">E</span>金融財務<span class="dg-en">Finance</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="mint" data-href="https://mercury.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Mercury</div><img src="../references/dashboards/mercury.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.17</span>
+          <h3>Mercury<span class="zh">新創銀行後台</span></h3>
+          <p>銀行後台少見的「優雅」。大數字、留白、淡藍主色，交易列表的 typography 處理優於幾乎所有同類。</p>
+          <div class="refs"><a href="https://mercury.com" target="_blank" rel="noopener">product</a><a href="https://mercury.com/blog" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="lav" data-href="https://ramp.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Ramp</div><img src="../references/dashboards/ramp.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.18</span>
+          <h3>Ramp<span class="zh">企業卡 + 費用管理</span></h3>
+          <p>費用類後台的新派代表。Table 密度大、filter 強、每筆交易可展開細節。深色模式做得特別穩。</p>
+          <div class="refs"><a href="https://ramp.com" target="_blank" rel="noopener">product</a><a href="https://ramp.com/blog" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://www.brex.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Brex</div><img src="../references/dashboards/brex.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.19</span>
+          <h3>Brex<span class="zh">企業卡 + 現金管理</span></h3>
+          <p>Ramp 的對手，走更「金融機構」感。卡片管理、月結、預算控制是強項，列表視覺層次處理很細。</p>
+          <div class="refs"><a href="https://www.brex.com" target="_blank" rel="noopener">product</a><a href="https://www.brex.com/journal" target="_blank" rel="noopener">journal</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">F</span>客戶關係<span class="dg-en">CRM</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="slate" data-href="https://attio.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Attio</div><img src="../references/dashboards/attio.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.20</span>
+          <h3>Attio<span class="zh">新派 CRM</span></h3>
+          <p>Notion × Airtable × Salesforce 三者合一。欄位可隨意拉、list 可切成 kanban / timeline / calendar。現代 CRM 的標竿。</p>
+          <div class="refs"><a href="https://attio.com" target="_blank" rel="noopener">product</a><a href="https://attio.com/blog" target="_blank" rel="noopener">blog</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="apri" data-href="https://www.hubspot.com/products/crm">
+        <div class="sc-img"><div class="sc-img-fallback">HubSpot</div><img src="../references/dashboards/hubspot.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.21</span>
+          <h3>HubSpot<span class="zh">傳統大型 CRM</span></h3>
+          <p>功能極多、介面要照顧非技術使用者。Contact / Company / Deal / Ticket 的四段式資訊架構是 B2B SaaS 的經典解法。</p>
+          <div class="refs"><a href="https://www.hubspot.com" target="_blank" rel="noopener">product</a><a href="https://www.hubspot.com/products/crm" target="_blank" rel="noopener">crm</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">G</span>AI 平台<span class="dg-en">AI / LLM Console</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="lav" data-href="https://www.anthropic.com/claude">
+        <div class="sc-img"><div class="sc-img-fallback">Anthropic Console</div><img src="../references/dashboards/anthropic-console.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.22</span>
+          <h3>Anthropic Console<span class="zh">Claude 開發者後台</span></h3>
+          <p>Workbench、prompt library、usage。配色極克制、以 Claude Orange 為單一強調色，是 2025 年新 LLM 後台的範本。</p>
+          <div class="refs"><a href="https://console.anthropic.com" target="_blank" rel="noopener">console</a><a href="https://docs.claude.com" target="_blank" rel="noopener">docs</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="mint" data-href="https://replicate.com/">
+        <div class="sc-img"><div class="sc-img-fallback">Replicate</div><img src="../references/dashboards/replicate.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.23</span>
+          <h3>Replicate<span class="zh">模型 host + playground</span></h3>
+          <p>每個模型都是一個 playground 頁。輸入右表單、輸出左側、API usage 拆 tab。模型 marketplace 的典型 layout。</p>
+          <div class="refs"><a href="https://replicate.com" target="_blank" rel="noopener">product</a><a href="https://replicate.com/explore" target="_blank" rel="noopener">explore</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dash-group">
+    <h3 class="dash-group-head"><span class="dg-letter">H</span>內部後台<span class="dg-en">Internal Admin</span></h3>
+    <div class="styles-grid">
+
+      <div class="style-card" data-fallback="slate" data-href="https://ui.shadcn.com/examples/dashboard">
+        <div class="sc-img"><div class="sc-img-fallback">shadcn/ui Dashboard</div><img src="../references/dashboards/shadcn-dash.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.24</span>
+          <h3>shadcn/ui Dashboard<span class="zh">複製貼上後台樣板</span></h3>
+          <p>2025 年最常被 AI 生成的 dashboard 樣貌。Sidebar + Card KPI + Table + Chart，是 Claude / v0 / Cursor 的預設長相。</p>
+          <div class="refs"><a href="https://ui.shadcn.com/examples/dashboard" target="_blank" rel="noopener">example</a><a href="https://ui.shadcn.com/blocks" target="_blank" rel="noopener">blocks</a></div>
+        </div>
+      </div>
+
+      <div class="style-card" data-fallback="lav" data-href="https://tremor.so/">
+        <div class="sc-img"><div class="sc-img-fallback">Tremor</div><img src="../references/dashboards/tremor.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="sc-body">
+          <span class="sc-num">02.25</span>
+          <h3>Tremor<span class="zh">Dashboard 專用 React 元件</span></h3>
+          <p>React dashboard 元件庫的首選。Card、KPI、Chart、Table 都調教到 pixel-perfect，是 shadcn/ui 的分析頁補位。</p>
+          <div class="refs"><a href="https://tremor.so" target="_blank" rel="noopener">product</a><a href="https://blocks.tremor.so" target="_blank" rel="noopener">blocks</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pullquote">
+    儀表板沒有唯一正解。Datadog 對、Plausible 也對——差在你的使用者每天要看幾分鐘。先問 <em>「給誰看、看多久」</em>，再選樣貌。
+  </div>
+</section>
+
 <section id="components">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">02 — Components</div>
+      <div class="sec-eyebrow">03 — Components</div>
       <h2>樣式，不是像素</h2>
     </div>
     <p class="sec-lede">每種常見元件列出它能長的形狀 + 一個即時參考。按鈕和卡片下方直接 render 範例。</p>
@@ -959,6 +1333,100 @@ footer a:hover { color: var(--lav-ink); }
     </table>
   </div>
 
+  <div class="comp-group" id="dropdowns">
+    <h3>下拉選單 Select / Dropdown <span style="font-size:11px; color:var(--apri-ink); background:var(--apri-tint); padding:3px 8px; border-radius:999px; vertical-align:middle; margin-left:6px; font-weight:500;">AI 最常忽略</span></h3>
+    <div class="cg-lede">Native select · Custom select · Combobox · Multi-select · Dropdown menu · Context menu · 手機 bottom sheet</div>
+    <p style="margin:0 0 16px; color:var(--ink-2); font-size:14px; line-height:1.6;">
+      AI 生成 UI 時，<strong>下拉選單</strong>幾乎都只處理「關閉」和「打開」兩個狀態就交卷。但真實的下拉需要 7+ 個互動狀態、鍵盤導覽、正確定位、深淺色各一套——忘了任何一項，使用者立刻發現。這張卡把下拉的 <strong>形狀</strong>、<strong>必要狀態</strong>、<strong>常犯的錯</strong>一次列完。
+    </p>
+
+    <div class="select-samples">
+      <div class="select-stack">
+        <div class="ss-label">Trigger · Default</div>
+        <button type="button" class="sel-trigger" aria-haspopup="listbox"><span>最新發文</span><span class="sel-chev">▾</span></button>
+      </div>
+      <div class="select-stack">
+        <div class="ss-label">Trigger · Pill</div>
+        <button type="button" class="sel-trigger" data-variant="pill" aria-haspopup="listbox"><span>依價格排序</span><span class="sel-chev">▾</span></button>
+      </div>
+      <div class="select-stack">
+        <div class="ss-label">Trigger · Ghost（表格內）</div>
+        <button type="button" class="sel-trigger" data-variant="ghost" aria-haspopup="listbox"><span>All status</span><span class="sel-chev">▾</span></button>
+      </div>
+      <div class="select-stack">
+        <div class="ss-label">Open · Menu（深色，macOS 風）</div>
+        <div class="sel-menu" role="listbox" aria-label="排序">
+          <div class="sel-item" data-state="selected" role="option" aria-selected="true">最新發文</div>
+          <div class="sel-item" data-state="focused" role="option">報價高到低</div>
+          <div class="sel-item" role="option">工時少到多</div>
+          <div class="sel-sep"></div>
+          <div class="sel-group-label">進階</div>
+          <div class="sel-item" role="option">依距離</div>
+          <div class="sel-item" data-state="disabled" role="option" aria-disabled="true">依評分（登入後可用）</div>
+        </div>
+      </div>
+    </div>
+
+    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">必要狀態 — AI 忘了就穿幫</h4>
+    <table class="tbl sel-states-table">
+      <thead><tr><th>狀態</th><th>視覺變化</th><th>為什麼重要</th></tr></thead>
+      <tbody>
+        <tr><td>idle / default</td><td>一般邊框、chevron 朝下</td><td>基礎樣式，別跳過。</td></tr>
+        <tr><td>hover</td><td>邊框變色或底色加深 (~6%)</td><td>游標 affordance，暗示可點擊。</td></tr>
+        <tr><td>focus-visible</td><td>2px outline + 2px offset（鍵盤專用）</td><td>Tab 進來的使用者看不到就失明。純 :focus 不夠，要用 :focus-visible。</td></tr>
+        <tr><td>open / expanded</td><td>chevron 翻轉 180°、trigger 底色加深、menu fade-in</td><td>chevron 不轉就像沒反應。</td></tr>
+        <tr><td>item hover / focused</td><td>整列底色高亮（參考 macOS 藍、Linear 灰、Shopify 綠）</td><td>游標和鍵盤要用「同一套」高亮，別做兩套。</td></tr>
+        <tr><td>item selected</td><td>前綴 ✓ 勾號 或 粗體 或 色點</td><td>打開選單時立刻知道「我現在選的是哪個」。</td></tr>
+        <tr><td>item disabled</td><td>opacity 40%、cursor not-allowed、tooltip 解釋為什麼</td><td>只變灰不解釋原因 = 爛體驗。</td></tr>
+        <tr><td>loading（遠端選項）</td><td>Skeleton 3 條 或 spinner</td><td>Async combobox 常見；空白等待 = 使用者以為當了。</td></tr>
+        <tr><td>empty（搜尋無結果）</td><td>「找不到〈keyword〉」+ 建議動作</td><td>別只顯示 "No results"。</td></tr>
+        <tr><td>error</td><td>trigger 紅色邊框、下方錯誤文字</td><td>必填漏選、網路失敗等。</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">鍵盤互動 — a11y 硬規則</h4>
+    <table class="tbl sel-states-table">
+      <thead><tr><th>按鍵</th><th>行為</th></tr></thead>
+      <tbody>
+        <tr><td>Space / Enter</td><td>關閉時：打開；開啟時：選中當下聚焦項</td></tr>
+        <tr><td>↓ / ↑</td><td>選單內移動 focus（不是游標）</td></tr>
+        <tr><td>Home / End</td><td>跳到第一 / 最後一項</td></tr>
+        <tr><td>Esc</td><td>關閉選單，focus 回 trigger</td></tr>
+        <tr><td>Tab</td><td>關閉選單，focus 離開</td></tr>
+        <tr><td>Type-to-select</td><td>打字跳到開頭匹配的項目（原生 select 的行為，Custom 常漏掉）</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">變體與參考函式庫</h4>
+    <table class="tbl">
+      <thead><tr><th>變體</th><th>情境</th><th>參考</th></tr></thead>
+      <tbody>
+        <tr><td>Native &lt;select&gt;</td><td>手機、無障礙要求極高的表單</td><td><a href="https://developer.mozilla.org/zh-TW/docs/Web/HTML/Element/select" target="_blank" rel="noopener">mdn</a></td></tr>
+        <tr><td>Custom Select（單選）</td><td>設計系統統一外觀</td><td><a href="https://ui.shadcn.com/docs/components/select" target="_blank" rel="noopener">shadcn</a>、<a href="https://www.radix-ui.com/primitives/docs/components/select" target="_blank" rel="noopener">radix</a></td></tr>
+        <tr><td>Combobox（可搜尋）</td><td>&gt;10 個選項、需要過濾</td><td><a href="https://ariakit.org/examples/combobox" target="_blank" rel="noopener">ariakit</a>、<a href="https://cmdk.paco.me" target="_blank" rel="noopener">cmdk</a></td></tr>
+        <tr><td>Multi-select / Tags</td><td>標籤、多類別選擇</td><td><a href="https://ui.shadcn.com/docs/components/combobox" target="_blank" rel="noopener">shadcn combobox</a>、<a href="https://react-select.com" target="_blank" rel="noopener">react-select</a></td></tr>
+        <tr><td>Dropdown Menu（動作）</td><td>⋯ 選單、kebab、使用者頭像選單</td><td><a href="https://ui.shadcn.com/docs/components/dropdown-menu" target="_blank" rel="noopener">shadcn</a>、<a href="https://www.radix-ui.com/primitives/docs/components/dropdown-menu" target="_blank" rel="noopener">radix</a></td></tr>
+        <tr><td>Context Menu（右鍵）</td><td>表格列、檔案瀏覽器</td><td><a href="https://www.radix-ui.com/primitives/docs/components/context-menu" target="_blank" rel="noopener">radix</a></td></tr>
+        <tr><td>手機 Bottom Sheet</td><td>手機取代 dropdown，避免點不到</td><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener">vaul</a>、<a href="https://ui.shadcn.com/docs/components/drawer" target="_blank" rel="noopener">shadcn drawer</a></td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">常見的 AI 翻車點</h4>
+    <table class="tbl">
+      <thead><tr><th>錯誤</th><th>正解</th></tr></thead>
+      <tbody>
+        <tr><td>深色模式忘了做，menu 變透明白底白字</td><td>定義 light / dark 兩套 token，menu 是獨立 surface 不繼承 page bg。</td></tr>
+        <tr><td>只有 :hover 沒有 :focus-visible</td><td>兩個都要，而且用「同一套」高亮樣式。</td></tr>
+        <tr><td>選單展開蓋住 trigger / 被 viewport 切掉</td><td>用 floating-ui / radix 的 collision detection，自動上下翻。</td></tr>
+        <tr><td>選完沒收回、不知道選了啥</td><td>trigger 顯示選中的 label；開啟時選中項要有 ✓ 或高亮。</td></tr>
+        <tr><td>可搜尋但沒有「清除」按鈕</td><td>有輸入時 trigger 右側顯示 ×，一鍵清空。</td></tr>
+        <tr><td>多選 chip 滿到破版</td><td>限制 3 個 chip + 「+N」 overflow，hover 展開所有。</td></tr>
+        <tr><td>手機點不準（高度 32px）</td><td>手機最小 44×44，或整個切換成 bottom sheet。</td></tr>
+        <tr><td>Menu 一打開就動畫跑 500ms</td><td>UI chrome 的動畫 100-180ms 就好，久了只是卡。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="comp-group">
     <h3>導覽 · 表格 · 覆蓋層 Navigation / Tables / Overlays</h3>
     <div class="cg-lede">Sidebar · Pill nav · ⌘K · Bottom sheet · Dense table · Sonner toast · Dialog · Popover</div>
@@ -983,7 +1451,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="colors">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">03 — Color</div>
+      <div class="sec-eyebrow">04 — Color</div>
       <h2>系統，不是色票</h2>
     </div>
     <p class="sec-lede">用 Radix 12 階 / Tailwind v4 OKLCH / Material 3 色調系統，不要臨時配色 hex。每一階都有它的職責。</p>
@@ -1048,7 +1516,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="type">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">04 — Typography</div>
+      <div class="sec-eyebrow">05 — Typography</div>
       <h2>15 支字型，7 種配對</h2>
     </div>
     <p class="sec-lede">用可變字體（variable font），帶 weight / slant / opt-size 軸。顯示字配內文字各挑一支，絕對不要三支。</p>
@@ -1102,7 +1570,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="motion">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">05 — Motion</div>
+      <div class="sec-eyebrow">06 — Motion</div>
       <h2>挑兩個函式庫，不要十三個</h2>
     </div>
     <p class="sec-lede">預設配方：Motion 做元件，GSAP + Lenis 做滾動編排 hero。其他看情況再加。</p>
@@ -1133,7 +1601,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="creators">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">06 — Creators</div>
+      <div class="sec-eyebrow">07 — Creators</div>
       <h2>IG 書架</h2>
     </div>
     <p class="sec-lede">四個帳號，每個抓了 10 張 reel 的 UI 第一幀。其中一個是轉貼者，箭頭指回原創。點圖片跳 IG 原 reel，點帳號跳個人頁。</p>
@@ -1237,7 +1705,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="studio">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">07 — Studio Deep-Dive</div>
+      <div class="sec-eyebrow">08 — Studio Deep-Dive</div>
       <h2>Felvra，近距離看</h2>
     </div>
     <p class="sec-lede">巴西工作室，用任務控制中心的敘事和六個 scroll-driven 上線案例。我們第一個會想抄的參考。</p>
@@ -1312,7 +1780,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="tools">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">08 — Open Source Tools</div>
+      <div class="sec-eyebrow">09 — Open Source Tools</div>
       <h2>裝了什麼。待裝什麼</h2>
     </div>
     <p class="sec-lede">參考用的 repo 放在 <code>tools/</code>。用 <code>scripts/clone-refs.sh</code> 一鍵重建。<code>INSTALL.md</code> 寫了手動 plugin 指令。</p>
@@ -1386,7 +1854,7 @@ footer a:hover { color: var(--lav-ink); }
 <section id="open">
   <div class="sec-head">
     <div>
-      <div class="sec-eyebrow">09 — Open Questions</div>
+      <div class="sec-eyebrow">10 — Open Questions</div>
       <h2>還要決定的事</h2>
     </div>
   </div>
@@ -1409,7 +1877,7 @@ footer a:hover { color: var(--lav-ink); }
   </div>
   <div style="text-align:right;">
     <div>維護者：hank2636</div>
-    <div class="mono">126 張參考截圖 · 23 種風格 · 4 位創作者</div>
+    <div class="mono">151 張參考截圖 · 23 風格 · 25 儀表板 · 4 位創作者</div>
   </div>
 </footer>
 

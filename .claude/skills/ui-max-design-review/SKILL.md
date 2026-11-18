@@ -42,6 +42,7 @@ Spots the tells that mark a UI as LLM-generated. Score each 0 (fail) or 1 (pass)
 | A8 | Color accent is one, not three | Gradient purple-blue + green CTA + red destructive + yellow "new" tag | One brand accent + semantic status colors only |
 | A9 | Headings follow a scale, not a spread | H1 42px, H2 28px, H3 26px, H4 24px (flat ladder) | Modular scale 1.25 or 1.333 — e.g. 48/32/24/18/14 |
 | A10 | Copy respects Taiwan Mandarin punctuation if zh-TW | 美式逗號 `,` 或空格分隔中文；中英文之間沒半形空白 | 用全形「，。！？」；中英文間加半形空白 |
+| A11 | Dropdowns have ≥7 states + keyboard support designed | 只做了「開」「關」；focus-visible、selected ✓、disabled、loading、empty、hover vs focused 任一缺席 | 清單見 showcase `#dropdowns`；至少補上 focus-visible、selected ✓、item-focused、disabled 四個 |
 
 ### Rubric B — Refactoring UI (10 heuristics)
 
