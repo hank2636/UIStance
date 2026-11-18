@@ -3,5 +3,5 @@ dist/
 build/
 .DS_Store
 *.log
-# Cloned reference repos keep their own .git — we don't commit their history
-tools/*/.git/
+# External reference repos — reproducible via scripts/clone-refs.sh
+tools/
