@@ -13,4 +13,5 @@ clone https://github.com/squizai/CC_skillz_marketplace.git squizai-skillz
 clone https://github.com/jnsahaj/tweakcn.git tweakcn
 clone https://github.com/abi/screenshot-to-code.git screenshot-to-code
 clone https://github.com/stackblitz/bolt.new.git bolt-new
+clone https://github.com/enesozturk/dimensional-drawing.git dimensional-drawing
 echo "done"

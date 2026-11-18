@@ -19,7 +19,8 @@ tools/
 ├── squizai-skillz/                UI 元件 / a11y / testing 多個 plugin
 ├── tweakcn/                       shadcn 主題視覺編輯器
 ├── screenshot-to-code/            截圖→code 的 prompt 庫（MIT）
-└── bolt-new/                      bolt.new 的 prompt 原始碼（MIT）
+├── bolt-new/                      bolt.new 的 prompt 原始碼（MIT）
+└── dimensional-drawing/           Apple 風格技術圖 skill（已自動 cp 進 ~/.claude/skills/）
 ```
 
 ### 2. npm 套件（`node_modules/`）
@@ -78,6 +79,11 @@ Figma API key 從 Figma Settings → Personal access tokens 取得（免費版�
 pnpm dlx shadcn@latest mcp init --client claude-code
 ```
 （在你的 Claude Code 設定目錄跑一次就好，後續所有專案通用）
+
+### G.0. ✅ 已幫你裝好 — dimensional-drawing (Enes Ozturk)
+已經 `cp` 到 `~/.claude/skills/dimensional-drawing/` 和 `~/.claude/skills/dimensional-drawing-motion/`。
+重啟 Claude Code 後就能用，觸發方式：跟 Claude 說「幫我畫這個元件的 anatomy / spec sheet / dimensional drawing」。
+產出：Apple 風格的黑白技術圖，變數化尺寸（S1、R2、H1 之類），一張 HTML sheet。Motion 版本另外跑可以做 10 秒動畫。
 
 ### G. 第二意見 — ui-craft + squizai 兩個都裝
 ```
