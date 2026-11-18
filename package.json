@@ -5,7 +5,7 @@
   "description": "A toolkit for AIs to build better UI/UX",
   "type": "module",
   "scripts": {
-    "showcase": "python3 -m http.server --directory showcase 8787"
+    "showcase": "python3 -m http.server --directory . 8787"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
