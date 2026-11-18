@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UI-Max</title>
-<meta name="description" content="A working reference for AI agents making UI/UX — design styles, components, color systems, typography, motion, and the creators worth studying.">
+<meta name="description" content="給 AI 寫 UI 用的工作參考庫 — 風格、元件、配色、字型、動效，以及值得學的創作者。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper: #FBFAF4;
@@ -22,13 +22,14 @@
   --radius: 4px;
   --max: 1200px;
   --measure: 72ch;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', 'Noto Serif TC', Georgia, serif;
+  --serif-tc: 'Noto Serif TC', 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
   color-scheme: light;
 }
-:root:not([data-theme="light"]) {
-  @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
     --paper: #16130F;
     --ink: #F4EFE6;
     --ink-soft: #CDC4B8;
@@ -58,22 +59,24 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .15s; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .15s, color .15s; }
 a:hover { border-color: var(--accent); color: var(--accent); }
 .serif { font-family: var(--serif); font-weight: 400; }
+.serif-tc { font-family: var(--serif-tc); font-weight: 400; }
 .mono { font-family: var(--mono); font-size: 0.85em; }
 .mute { color: var(--ink-mute); }
 code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 6px; border-radius: 3px; }
+em { font-style: italic; }
 
 /* Nav */
 .nav {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in oklab, var(--paper) 90%, transparent);
+  background: color-mix(in oklab, var(--paper) 92%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -102,16 +105,15 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); 
 .hero h1 {
   font-family: var(--serif);
   font-size: clamp(56px, 10vw, 128px);
-  line-height: 0.92;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   margin-bottom: 24px;
 }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero .lede {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(20px, 2.4vw, 28px);
-  line-height: 1.4;
+  font-family: var(--serif-tc);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.5;
   max-width: 44ch;
   color: var(--ink-soft);
 }
@@ -128,18 +130,19 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); 
 /* Section */
 section { max-width: var(--max); margin: 0 auto; padding: 72px 24px; border-bottom: 1px solid var(--line); }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 40px; gap: 24px; flex-wrap: wrap; }
-.sec-head h2 { font-family: var(--serif); font-size: clamp(32px, 5vw, 56px); line-height: 1; letter-spacing: -0.01em; }
+.sec-head h2 { font-family: var(--serif); font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
+.sec-head h2 .zh { font-family: var(--serif-tc); }
 .sec-head .sec-num { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; }
-.sec-head .sec-lede { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink-soft); max-width: 44ch; }
+.sec-head .sec-lede { font-family: var(--serif-tc); font-size: 18px; color: var(--ink-soft); max-width: 48ch; line-height: 1.55; }
 
 /* Styles grid */
 .styles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.style-card { background: var(--paper); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.style-card { background: var(--paper); padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: background .15s; }
 .style-card:hover { background: var(--line-soft); }
 .style-card .sc-num { font-family: var(--mono); font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.1em; }
 .style-card h3 { font-family: var(--serif); font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 4px; }
-.style-card h3 .zh { font-size: 15px; color: var(--ink-mute); display: block; font-family: var(--sans); font-style: normal; margin-top: 4px; }
-.style-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+.style-card h3 .zh { font-size: 15px; color: var(--ink-mute); display: block; font-family: var(--serif-tc); font-style: normal; margin-top: 4px; letter-spacing: 0; }
+.style-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
 .style-card .refs { margin-top: auto; padding-top: 12px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .style-card .refs a { border: none; color: var(--accent); font-family: var(--mono); font-size: 11px; }
 .style-card .refs a:hover { text-decoration: underline; }
@@ -164,7 +167,8 @@ section { max-width: var(--max); margin: 0 auto; padding: 72px 24px; border-bott
 
 /* Color swatches */
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s; }
+.swatch:hover { transform: translateY(-2px); }
 .swatch .chip { height: 72px; }
 .swatch .meta { padding: 10px 12px; font-size: 12px; }
 .swatch .meta .name { font-weight: 500; }
@@ -175,38 +179,59 @@ section { max-width: var(--max); margin: 0 auto; padding: 72px 24px; border-bott
 .creator:last-child { border-bottom: none; }
 .creator-head { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; margin-bottom: 24px; align-items: start; }
 @media (max-width: 760px) { .creator-head { grid-template-columns: 1fr; } }
-.creator-head h3 { font-family: var(--serif); font-size: 44px; line-height: 1; margin-bottom: 12px; letter-spacing: -0.01em; }
+.creator-head h3 { font-family: var(--serif); font-size: 44px; line-height: 1.05; margin-bottom: 12px; letter-spacing: -0.01em; }
+.creator-head h3 a { border: none; }
 .creator-head h3 .handle { font-family: var(--mono); font-size: 14px; display: block; color: var(--ink-mute); margin-top: 6px; letter-spacing: 0; font-style: normal; }
+.creator-head h3 .handle a { color: var(--ink-mute); border: none; }
+.creator-head h3 .handle a:hover { color: var(--accent); }
 .creator-head .meta-row { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
-.creator-head p { color: var(--ink-soft); max-width: 60ch; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.gallery figure { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line-soft); }
-.gallery figure img { display: block; width: 100%; height: auto; }
-.gallery figcaption { padding: 8px 12px; font-size: 11.5px; color: var(--ink-mute); font-family: var(--mono); border-top: 1px solid var(--line); background: var(--paper); }
-.gallery.wide figure img { max-height: 540px; object-fit: cover; object-position: top; }
+.creator-head p { color: var(--ink-soft); max-width: 60ch; line-height: 1.6; }
 
-/* Project cards for felvra */
+/* Gallery — hover zoom + click to open */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.gallery .frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line-soft); display: block; text-decoration: none; border-bottom: none; position: relative; }
+.gallery .frame .img-wrap { overflow: hidden; aspect-ratio: 4 / 3; background: var(--line-soft); }
+.gallery .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.gallery .frame:hover img { transform: scale(1.06); }
+.gallery .frame .caption { padding: 8px 12px; font-size: 11.5px; color: var(--ink-mute); font-family: var(--mono); border-top: 1px solid var(--line); background: var(--paper); display: flex; justify-content: space-between; gap: 8px; }
+.gallery .frame .caption .expand { color: var(--ink-mute); font-size: 10px; }
+.gallery .frame:hover .caption { color: var(--accent); }
+.gallery .frame:hover .caption .expand { color: var(--accent); }
+
+/* Felvra project cards — constrained height, same hover behavior */
 .proj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
 @media (max-width: 760px) { .proj-row { grid-template-columns: 1fr; } }
-.proj { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line-soft); }
-.proj img { display: block; width: 100%; height: auto; }
+.proj { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line-soft); text-decoration: none; display: block; border-bottom: none; }
+.proj .img-wrap { overflow: hidden; height: 300px; background: var(--line-soft); }
+.proj img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.proj:hover img { transform: scale(1.04); }
 .proj .proj-meta { padding: 16px 20px; background: var(--paper); border-top: 1px solid var(--line); }
-.proj .proj-meta h4 { font-family: var(--serif); font-size: 24px; margin-bottom: 4px; }
-.proj .proj-meta .tagline { color: var(--ink-mute); font-size: 13px; margin-bottom: 8px; }
-.proj .proj-meta a { font-family: var(--mono); font-size: 11px; color: var(--accent); border: none; }
+.proj .proj-meta h4 { font-family: var(--serif); font-size: 24px; margin-bottom: 4px; color: var(--ink); }
+.proj .proj-meta .tagline { color: var(--ink-mute); font-size: 13px; margin-bottom: 8px; line-height: 1.5; }
+.proj .proj-meta .visit { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+/* Felvra featured hero (single large) */
+.felvra-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+@media (max-width: 760px) { .felvra-hero { grid-template-columns: 1fr; } }
+.felvra-hero .text h3 { font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 16px; }
+.felvra-hero .text p { font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.felvra-hero .text .note { margin-top: 16px; font-size: 13.5px; color: var(--ink-mute); line-height: 1.6; }
+.felvra-hero .img-side .proj { margin: 0; }
+.felvra-hero .img-side .proj .img-wrap { height: 380px; }
 
 /* Pull-quote */
 .pullquote {
-  font-family: var(--serif);
+  font-family: var(--serif-tc);
   font-style: italic;
-  font-size: clamp(22px, 3vw, 36px);
-  line-height: 1.3;
-  max-width: 44ch;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.5;
+  max-width: 48ch;
   margin: 48px 0;
   padding-left: 20px;
   border-left: 2px solid var(--accent);
   color: var(--ink);
 }
+.pullquote em { color: var(--accent); }
 
 /* Footer */
 footer { max-width: var(--max); margin: 0 auto; padding: 48px 24px 80px; font-size: 12px; color: var(--ink-mute); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -214,24 +239,13 @@ footer .mono { font-family: var(--mono); font-size: 11px; text-transform: upperc
 footer a { color: var(--ink-mute); border: none; }
 footer a:hover { color: var(--accent); }
 
-/* Tags */
-.tag { display: inline-block; padding: 2px 8px; font-size: 10.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute); border: 1px solid var(--line); border-radius: 100px; margin-right: 6px; }
-
-/* TOC inline */
-.toc { font-size: 13.5px; }
-.toc ol { list-style: none; counter-reset: s; }
-.toc li { counter-increment: s; padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
-.toc li::before { content: counter(s, decimal-leading-zero) " "; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin-right: 10px; }
-.toc a { border: none; }
-
 /* Open Q */
-.open-q { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 24px; align-items: start; }
-.open-q .q-id { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); padding-top: 2px; }
-.open-q .q-text { font-size: 15px; }
-.open-q .q-state { font-family: var(--mono); font-size: 10.5px; padding: 2px 8px; border-radius: 100px; }
+.open-q { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 24px; align-items: start; }
+.open-q .q-id { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); padding-top: 3px; }
+.open-q .q-text { font-size: 15px; line-height: 1.5; }
+.open-q .q-state { font-family: var(--mono); font-size: 10.5px; padding: 2px 10px; border-radius: 100px; align-self: start; margin-top: 2px; white-space: nowrap; }
 .open-q .q-state.open { background: var(--accent-soft); color: var(--accent); }
 .open-q .q-state.done { background: transparent; color: var(--ink-mute); border: 1px solid var(--line); }
-
 </style>
 </head>
 <body>
@@ -249,373 +263,373 @@ footer a:hover { color: var(--accent); }
       <a href="#studio">Felvra</a>
       <a href="#tools">工具</a>
     </div>
-    <button class="nav-theme" onclick="document.documentElement.dataset.theme=(document.documentElement.dataset.theme==='dark'?'light':'dark')">Theme</button>
+    <button class="nav-theme" onclick="document.documentElement.dataset.theme=(document.documentElement.dataset.theme==='dark'?'light':'dark')">淺/深</button>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <h1>Making AI build <em>better UI</em>.</h1>
-  <p class="lede">A working reference for coding agents — styles, components, color systems, typography, motion, and the creators worth studying.</p>
+  <h1>讓 AI 做出<em>更好的介面</em>。</h1>
+  <p class="lede">一個給編碼代理人參考的工作型資料庫 — 設計風格、元件、配色系統、字型、動效，以及值得研究的創作者。</p>
   <div class="meta">
-    <span>Phase 0 · 研究</span>
+    <span>Phase 0 · 研究階段</span>
     <span>2026-11-18</span>
-    <span>86 reference captures</span>
-    <span>23 styles catalogued</span>
+    <span>86 張參考截圖</span>
+    <span>23 種風格整理</span>
   </div>
 </header>
 
 <section id="styles">
   <div class="sec-head">
     <div>
-      <div class="sec-num">01 — Design Styles</div>
-      <h2>23 ways a screen can look.</h2>
+      <div class="sec-num">01 — 設計風格</div>
+      <h2><span class="zh">23 種介面的樣貌</span></h2>
     </div>
-    <p class="sec-lede">An agent picking a visual direction should name the style first. The vocabulary below is what we hand it.</p>
+    <p class="sec-lede">代理人在挑視覺方向時，先把風格命名出來。這組語彙就是我們遞給它的字典。</p>
   </div>
 
   <div class="styles-grid">
 
     <article class="style-card">
       <span class="sc-num">01.01</span>
-      <h3>Flat Design 2.0<span class="zh">扁平設計 2.0</span></h3>
-      <p>Solid fills, 1–2px borders, subtle shadow only to signal "clickable". Current SaaS default.</p>
+      <h3>Flat 2.0<span class="zh">扁平設計 2.0</span></h3>
+      <p>實色填充、1–2px 邊框、只在表達「可點擊」時用微陰影。目前 SaaS 的預設長相。</p>
       <div class="refs">
-        <a href="https://stripe.com" target="_blank">stripe</a>
-        <a href="https://notion.so" target="_blank">notion</a>
-        <a href="https://slack.com" target="_blank">slack</a>
+        <a href="https://stripe.com" target="_blank" rel="noopener">stripe</a>
+        <a href="https://notion.so" target="_blank" rel="noopener">notion</a>
+        <a href="https://slack.com" target="_blank" rel="noopener">slack</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.02</span>
       <h3>Neumorphism<span class="zh">新擬態 / 柔性 UI</span></h3>
-      <p>Monochrome surfaces embossed via paired inner + outer shadows. Peaked 2020; contrast problems kept it niche.</p>
+      <p>單色表面，用內外陰影搭配做出浮雕感。2020 年達到高峰；對比度問題讓它一直是小眾選項。</p>
       <div class="refs">
-        <a href="https://neumorphism.io" target="_blank">generator</a>
-        <a href="https://uiverse.io/elements?tag=neumorphism" target="_blank">uiverse</a>
+        <a href="https://neumorphism.io" target="_blank" rel="noopener">generator</a>
+        <a href="https://uiverse.io/elements?tag=neumorphism" target="_blank" rel="noopener">uiverse</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.03</span>
       <h3>Glassmorphism<span class="zh">玻璃擬態</span></h3>
-      <p>Frosted translucent panels, backdrop-blur. 2025 revival is restrained — nav bars and CTAs only, with solid text panels.</p>
+      <p>半透明毛玻璃面板，backdrop-blur。2025 年的復興版比較收斂 — 只用在導覽列和 CTA，文字維持實色底板。</p>
       <div class="refs">
-        <a href="https://ui.glass/generator/" target="_blank">generator</a>
-        <a href="https://css.glass" target="_blank">css.glass</a>
+        <a href="https://ui.glass/generator/" target="_blank" rel="noopener">generator</a>
+        <a href="https://css.glass" target="_blank" rel="noopener">css.glass</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.04</span>
       <h3>Claymorphism<span class="zh">黏土擬態</span></h3>
-      <p>Soft 3D "clay" shapes, two inner shadows + large drop shadow, pastel canvas. Friendly fintech, kids apps, onboarding.</p>
+      <p>軟 3D「黏土」造型，兩層內陰影 + 大外陰影，粉嫩畫布。友善的金融科技、兒童 app、onboarding 愛用。</p>
       <div class="refs">
-        <a href="https://clay.supply" target="_blank">clay.supply</a>
-        <a href="https://www.setproduct.com/blog/claymorphism-design-guide" target="_blank">guide</a>
+        <a href="https://clay.supply" target="_blank" rel="noopener">clay.supply</a>
+        <a href="https://www.setproduct.com/blog/claymorphism-design-guide" target="_blank" rel="noopener">guide</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.05</span>
       <h3>Neo-Brutalism<span class="zh">新粗野主義</span></h3>
-      <p>2–4px black borders, hard-offset shadows (no blur), unmodulated colors, grid-breaking layouts. Indie SaaS and portfolios.</p>
+      <p>2–4px 黑邊、無模糊的硬偏移陰影、未調過的原色、破格版型。獨立 SaaS 和作品集的愛用風格。</p>
       <div class="refs">
-        <a href="https://neobrutalism.dev" target="_blank">kit</a>
-        <a href="https://retroui.shadcn.io" target="_blank">retroui</a>
-        <a href="https://brutalistwebsites.com" target="_blank">gallery</a>
+        <a href="https://neobrutalism.dev" target="_blank" rel="noopener">kit</a>
+        <a href="https://retroui.shadcn.io" target="_blank" rel="noopener">retroui</a>
+        <a href="https://brutalistwebsites.com" target="_blank" rel="noopener">gallery</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.06</span>
       <h3>Bento Grid<span class="zh">便當盒網格</span></h3>
-      <p>Asymmetric tile layout, 16–24px radius, feature-per-tile narrative, mixed media. The dominant layout trend of 2024–2026.</p>
+      <p>不對稱磚塊佈局、16–24px 圓角、一磚一特色、混合媒材。2024–2026 年最主流的版型趨勢。</p>
       <div class="refs">
-        <a href="https://bentogrids.com" target="_blank">bentogrids</a>
-        <a href="https://www.lapa.ninja/category/bento-grid/" target="_blank">lapa</a>
-        <a href="https://apple.com" target="_blank">apple</a>
+        <a href="https://bentogrids.com" target="_blank" rel="noopener">bentogrids</a>
+        <a href="https://www.lapa.ninja/category/bento-grid/" target="_blank" rel="noopener">lapa</a>
+        <a href="https://apple.com" target="_blank" rel="noopener">apple</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.07</span>
       <h3>Swiss<span class="zh">瑞士 / 國際主義排版</span></h3>
-      <p>Strict 12-column grid, flush-left Helvetica/Univers, oversized section numbers, one accent. The granddaddy of modern product design.</p>
+      <p>嚴格的 12 欄網格、靠左 Helvetica/Univers、超大章節編號、一個強調色。現代產品設計的祖師爺。</p>
       <div class="refs">
-        <a href="https://swiss-in-css.vercel.app" target="_blank">swiss-in-css</a>
-        <a href="https://www.vitsoe.com" target="_blank">vitsoe</a>
+        <a href="https://swiss-in-css.vercel.app" target="_blank" rel="noopener">swiss-in-css</a>
+        <a href="https://www.vitsoe.com" target="_blank" rel="noopener">vitsoe</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.08</span>
       <h3>Editorial<span class="zh">編輯 / 雜誌風</span></h3>
-      <p>Display serif headlines, drop caps, pull quotes, multi-column, generous line-height. Current for AI brands and agencies.</p>
+      <p>Serif 顯示字標題、首字放大、引言、多欄排版、寬鬆行距。AI 品牌和創意公司當前最愛。</p>
       <div class="refs">
-        <a href="https://www.cereal-magazine.com" target="_blank">cereal</a>
-        <a href="https://www.newyorker.com" target="_blank">newyorker</a>
-        <a href="https://www.theatlantic.com" target="_blank">atlantic</a>
+        <a href="https://www.cereal-magazine.com" target="_blank" rel="noopener">cereal</a>
+        <a href="https://www.newyorker.com" target="_blank" rel="noopener">newyorker</a>
+        <a href="https://www.theatlantic.com" target="_blank" rel="noopener">atlantic</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.09</span>
       <h3>Minimalism / Nothing<span class="zh">極簡 / Nothing 風</span></h3>
-      <p>Monochrome, dot-matrix type, extreme whitespace, hidden nav. Black/white + one tiny accent (red or orange).</p>
+      <p>單色調、點陣字型、極端留白、隱藏式導覽。黑白加一個極小的強調色（紅或橘）。</p>
       <div class="refs">
-        <a href="https://nothing.tech" target="_blank">nothing</a>
-        <a href="https://www.teenage.engineering" target="_blank">teenage.eng</a>
-        <a href="https://a24films.com" target="_blank">a24</a>
+        <a href="https://nothing.tech" target="_blank" rel="noopener">nothing</a>
+        <a href="https://www.teenage.engineering" target="_blank" rel="noopener">teenage.eng</a>
+        <a href="https://a24films.com" target="_blank" rel="noopener">a24</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.10</span>
       <h3>Y2K / Vaporwave<span class="zh">Y2K / 蒸氣波</span></h3>
-      <p>Chrome type, lens flares, pastel-purple + cyan + magenta gradients, scanlines. Fashion and music microsites.</p>
+      <p>鍍鉻字型、光斑、粉紫 + 青 + 洋紅漸層、掃描線。時尚和音樂微型網站的最愛。</p>
       <div class="refs">
-        <a href="https://webflow.com/blog/y2k-aesthetic" target="_blank">webflow</a>
+        <a href="https://webflow.com/blog/y2k-aesthetic" target="_blank" rel="noopener">webflow</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.11</span>
       <h3>Skeuomorphism Revival<span class="zh">擬物化現代版</span></h3>
-      <p>Not 2008 leather — the 2024+ revival uses physically-modeled materials in micro-interactions. Apple's Liquid Glass is one flavor.</p>
+      <p>不是 2008 年的皮革 — 2024+ 的復興版用物理材質做微互動。Apple 的 Liquid Glass 是其中一味。</p>
       <div class="refs">
-        <a href="https://basement.studio" target="_blank">basement</a>
-        <a href="https://www.apple.com/ios/ios-26-preview/" target="_blank">ios 26</a>
+        <a href="https://basement.studio" target="_blank" rel="noopener">basement</a>
+        <a href="https://www.apple.com/ios/ios-26-preview/" target="_blank" rel="noopener">ios 26</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.12</span>
       <h3>Dark Mode / OLED-first<span class="zh">深色 / OLED 優先</span></h3>
-      <p>Near-black canvas (#0a0a0a, not pure black), 1px light-opacity borders, reduced saturation. Linear, Vercel, Supabase all default dark.</p>
+      <p>接近黑的畫布（#0a0a0a，不是純黑）、1px 低不透明度邊框、降飽和。Linear、Vercel、Supabase 都預設深色。</p>
       <div class="refs">
-        <a href="https://linear.app" target="_blank">linear</a>
-        <a href="https://vercel.com" target="_blank">vercel</a>
-        <a href="https://supabase.com" target="_blank">supabase</a>
-        <a href="https://arc.net" target="_blank">arc</a>
+        <a href="https://linear.app" target="_blank" rel="noopener">linear</a>
+        <a href="https://vercel.com" target="_blank" rel="noopener">vercel</a>
+        <a href="https://supabase.com" target="_blank" rel="noopener">supabase</a>
+        <a href="https://arc.net" target="_blank" rel="noopener">arc</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.13</span>
       <h3>Cyber / HUD<span class="zh">賽博 / 未來 / HUD 風</span></h3>
-      <p>Monospace labels, corner brackets, scanlines, ASCII diagrams, green/cyan/amber on near-black. Web3 and AI infra brands.</p>
+      <p>Monospace 標籤、角落括號、掃描線、ASCII 圖、綠/青/琥珀色在接近黑的底上。Web3 和 AI 基建品牌的主要調性。</p>
       <div class="refs">
-        <a href="https://cursor.com" target="_blank">cursor</a>
-        <a href="https://e2b.dev" target="_blank">e2b</a>
+        <a href="https://cursor.com" target="_blank" rel="noopener">cursor</a>
+        <a href="https://e2b.dev" target="_blank" rel="noopener">e2b</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.14</span>
       <h3>Hand-Drawn<span class="zh">手繪 / 塗鴉風</span></h3>
-      <p>SVG stroke squiggles, handwriting fonts, paper-grain. Education, creative tools, friendly onboarding.</p>
+      <p>SVG 筆觸、手寫字型、紙紋底。教育、創意工具、友善的 onboarding。</p>
       <div class="refs">
-        <a href="https://excalidraw.com" target="_blank">excalidraw</a>
-        <a href="https://www.tldraw.com" target="_blank">tldraw</a>
-        <a href="https://roughnotation.com" target="_blank">roughnotation</a>
+        <a href="https://excalidraw.com" target="_blank" rel="noopener">excalidraw</a>
+        <a href="https://www.tldraw.com" target="_blank" rel="noopener">tldraw</a>
+        <a href="https://roughnotation.com" target="_blank" rel="noopener">roughnotation</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.15</span>
       <h3>Organic / Blobby<span class="zh">有機 / 泡泡風</span></h3>
-      <p>SVG blobs, pastel mesh gradients, soft serif display (Fraunces/Recoleta). Wellness, beauty, food.</p>
+      <p>SVG 不規則形狀、粉嫩網狀漸層、柔性 serif（Fraunces/Recoleta）。健康、美容、食品品牌。</p>
       <div class="refs">
-        <a href="https://www.blobmaker.app" target="_blank">blobmaker</a>
-        <a href="https://haikei.app" target="_blank">haikei</a>
+        <a href="https://www.blobmaker.app" target="_blank" rel="noopener">blobmaker</a>
+        <a href="https://haikei.app" target="_blank" rel="noopener">haikei</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.16</span>
       <h3>3D / Spatial UI<span class="zh">3D / 空間 UI / visionOS 風</span></h3>
-      <p>Depth, layered glass, z-axis separation, WebGL hero sections. Pioneered by visionOS; percolating into web as floating cards.</p>
+      <p>景深、分層玻璃、z 軸分離、WebGL hero 區塊。visionOS 先發；滲透到網站變成浮動卡片風。</p>
       <div class="refs">
-        <a href="https://spline.design" target="_blank">spline</a>
-        <a href="https://igloo.inc" target="_blank">igloo</a>
-        <a href="https://basement.studio" target="_blank">basement</a>
+        <a href="https://spline.design" target="_blank" rel="noopener">spline</a>
+        <a href="https://igloo.inc" target="_blank" rel="noopener">igloo</a>
+        <a href="https://basement.studio" target="_blank" rel="noopener">basement</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.17</span>
       <h3>Dashboard / Linear-style<span class="zh">儀表板 / 密集資料風</span></h3>
-      <p>13–14px base, tabular-nums, muted gridlines, dark-first, keyboard shortcuts visible. The quiet-chrome look of dev tools.</p>
+      <p>13–14px 基礎字級、tabular-nums、淡色格線、深色優先、鍵盤快捷鍵可見。開發者工具的「安靜底盤」風。</p>
       <div class="refs">
-        <a href="https://linear.app" target="_blank">linear</a>
-        <a href="https://posthog.com" target="_blank">posthog</a>
-        <a href="https://plausible.io" target="_blank">plausible</a>
+        <a href="https://linear.app" target="_blank" rel="noopener">linear</a>
+        <a href="https://posthog.com" target="_blank" rel="noopener">posthog</a>
+        <a href="https://plausible.io" target="_blank" rel="noopener">plausible</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.18</span>
       <h3>AI-Native<span class="zh">AI 原生風 (Anthropic 系)</span></h3>
-      <p>Warm cream canvas, editorial serif display + humanist sans body, muted accent, content-first. The convergence across Anthropic / Claude / Perplexity / Runway.</p>
+      <p>暖米白畫布、編輯 serif 顯示字 + 人文 sans 內文、低調強調色、內容至上。Anthropic / Claude / Perplexity / Runway 的共同風格收斂。</p>
       <div class="refs">
-        <a href="https://www.anthropic.com" target="_blank">anthropic</a>
-        <a href="https://claude.ai" target="_blank">claude</a>
-        <a href="https://www.perplexity.ai" target="_blank">perplexity</a>
+        <a href="https://www.anthropic.com" target="_blank" rel="noopener">anthropic</a>
+        <a href="https://claude.ai" target="_blank" rel="noopener">claude</a>
+        <a href="https://www.perplexity.ai" target="_blank" rel="noopener">perplexity</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.19</span>
       <h3>Awwwards Motion-Heavy<span class="zh">獎項級互動動態</span></h3>
-      <p>Full-page WebGL, GSAP ScrollTrigger + Lenis, custom cursor, delayed reveals, horizontal sections. Agency/portfolio territory.</p>
+      <p>整頁 WebGL、GSAP ScrollTrigger + Lenis、自訂游標、延遲揭露、橫向捲軸。工作室/作品集的領域。</p>
       <div class="refs">
-        <a href="https://www.awwwards.com/sites_of_the_day/" target="_blank">sotd</a>
-        <a href="https://lusion.co" target="_blank">lusion</a>
-        <a href="https://exoape.com" target="_blank">exoape</a>
+        <a href="https://www.awwwards.com/sites_of_the_day/" target="_blank" rel="noopener">sotd</a>
+        <a href="https://lusion.co" target="_blank" rel="noopener">lusion</a>
+        <a href="https://exoape.com" target="_blank" rel="noopener">exoape</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.20</span>
       <h3>Apple Liquid Glass<span class="zh">蘋果液態玻璃</span></h3>
-      <p>WWDC 2025. A "digital material" that refracts background, picks up light, morphs on scroll. Tab bars shrink; glass adapts light/dark.</p>
+      <p>WWDC 2025 發表。一種「數位材質」會折射背景、捕捉光線、隨滾動變形。Tab bar 會縮；玻璃自動適應明/暗。</p>
       <div class="refs">
-        <a href="https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/" target="_blank">newsroom</a>
-        <a href="https://developer.apple.com/design/human-interface-guidelines" target="_blank">hig</a>
+        <a href="https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/" target="_blank" rel="noopener">newsroom</a>
+        <a href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener">hig</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.21</span>
       <h3>Material 3 Expressive<span class="zh">材料設計 3 表現力版</span></h3>
-      <p>Google I/O 2025. Richer tones, bolder shapes, more motion variety. Default on Android 16 + Wear OS 6.</p>
+      <p>Google I/O 2025 發表。更濃郁的色調、更大膽的造型、更多樣的動效。Android 16 + Wear OS 6 的預設。</p>
       <div class="refs">
-        <a href="https://m3.material.io" target="_blank">m3</a>
-        <a href="https://blog.google/products/android/material-3-expressive-android-wearos-launch/" target="_blank">launch</a>
+        <a href="https://m3.material.io" target="_blank" rel="noopener">m3</a>
+        <a href="https://blog.google/products/android/material-3-expressive-android-wearos-launch/" target="_blank" rel="noopener">launch</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.22</span>
       <h3>Fluent 2 (Microsoft)<span class="zh">Fluent 2 微軟設計系統</span></h3>
-      <p>Windows 11 / M365 / Teams / Xbox unified. Mica (background sampling), Acrylic (frosted glass), reveal highlight.</p>
+      <p>Windows 11 / M365 / Teams / Xbox 的統一語言。Mica（背景取樣）、Acrylic（毛玻璃）、reveal highlight。</p>
       <div class="refs">
-        <a href="https://fluent2.microsoft.design" target="_blank">fluent2</a>
-        <a href="https://react.fluentui.dev" target="_blank">react.fluentui</a>
+        <a href="https://fluent2.microsoft.design" target="_blank" rel="noopener">fluent2</a>
+        <a href="https://react.fluentui.dev" target="_blank" rel="noopener">react.fluentui</a>
       </div>
     </article>
 
     <article class="style-card">
       <span class="sc-num">01.23</span>
-      <h3>Emerging — Watch 2026<span class="zh">新興趨勢</span></h3>
-      <p>Generative UI (Claude Artifacts, v0.dev), zero-chrome content-is-UI, warm neutrals replacing pure gray, physical textures returning.</p>
+      <h3>新興趨勢 — 2026 Watch<span class="zh">值得盯著看</span></h3>
+      <p>Generative UI（Claude Artifacts、v0.dev）、零底盤「內容即介面」、暖灰取代純灰、物理質感回歸。</p>
       <div class="refs">
-        <a href="https://v0.dev" target="_blank">v0</a>
-        <a href="https://vercel.com/ai" target="_blank">vercel ai</a>
+        <a href="https://v0.dev" target="_blank" rel="noopener">v0</a>
+        <a href="https://vercel.com/ai" target="_blank" rel="noopener">vercel ai</a>
       </div>
     </article>
 
   </div>
 
   <blockquote class="pullquote">
-    An agent that "picks a style" produces noise. An agent that says <em>"this is Editorial with a Bento hero and Dashboard body"</em> can defend every decision.
+    「挑一個風格」的代理人會產生噪音。能說出 <em>「這是編輯風搭配 Bento hero 加儀表板主體」</em> 的代理人，每個決定都能辯護。
   </blockquote>
 </section>
 
 <section id="components">
   <div class="sec-head">
     <div>
-      <div class="sec-num">02 — Component Variations</div>
-      <h2>Patterns, not pixels.</h2>
+      <div class="sec-num">02 — 元件變體</div>
+      <h2><span class="zh">樣式，不是像素</span></h2>
     </div>
-    <p class="sec-lede">For each common component, the shapes it can take and a live reference for each shape.</p>
+    <p class="sec-lede">每種常見元件列出它能長的形狀，以及一個對應的即時參考。</p>
   </div>
 
   <div class="comp-group">
-    <h3>Buttons</h3>
+    <h3>按鈕 Buttons</h3>
     <div class="cg-lede">Filled · Outline · Ghost · Soft · Gradient · 3D · Neumorphic · Brutalist · Shiny · Icon · Pill</div>
     <table class="tbl">
-      <thead><tr><th>Variant</th><th>Where</th></tr></thead>
+      <thead><tr><th>變體</th><th>範例</th></tr></thead>
       <tbody>
-        <tr><td>Filled / Outline / Ghost</td><td><a href="https://ui.shadcn.com/docs/components/button" target="_blank">shadcn</a></td></tr>
-        <tr><td>Soft / Tonal (Material 3)</td><td><a href="https://m3.material.io/components/buttons" target="_blank">m3</a></td></tr>
-        <tr><td>3D / Pressed brutalist</td><td><a href="https://neobrutalism.dev/components/button" target="_blank">neobrutalism</a></td></tr>
-        <tr><td>Shiny / Gradient border</td><td><a href="https://magicui.design/docs/components/shiny-button" target="_blank">magic ui</a></td></tr>
-        <tr><td>Pill / iOS style</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/buttons" target="_blank">apple hig</a></td></tr>
+        <tr><td>Filled / Outline / Ghost</td><td><a href="https://ui.shadcn.com/docs/components/button" target="_blank" rel="noopener">shadcn</a></td></tr>
+        <tr><td>Soft / Tonal (Material 3)</td><td><a href="https://m3.material.io/components/buttons" target="_blank" rel="noopener">m3</a></td></tr>
+        <tr><td>3D / Pressed brutalist</td><td><a href="https://neobrutalism.dev/components/button" target="_blank" rel="noopener">neobrutalism</a></td></tr>
+        <tr><td>Shiny / Gradient border</td><td><a href="https://magicui.design/docs/components/shiny-button" target="_blank" rel="noopener">magic ui</a></td></tr>
+        <tr><td>Pill / iOS 風</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/buttons" target="_blank" rel="noopener">apple hig</a></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="comp-group">
-    <h3>Cards</h3>
+    <h3>卡片 Cards</h3>
     <div class="cg-lede">Bordered · Elevated · Glass · Bento · 3D-tilt · Neumorphic · Brutalist · Skeleton · Hover-reveal</div>
     <table class="tbl">
-      <thead><tr><th>Variant</th><th>Where</th></tr></thead>
+      <thead><tr><th>變體</th><th>範例</th></tr></thead>
       <tbody>
-        <tr><td>Bordered flat (shadcn default)</td><td><a href="https://ui.shadcn.com/docs/components/card" target="_blank">shadcn</a></td></tr>
-        <tr><td>Elevated (Material)</td><td><a href="https://m3.material.io/components/cards" target="_blank">m3</a></td></tr>
-        <tr><td>Bento tile</td><td><a href="https://bentogrids.com" target="_blank">bentogrids</a></td></tr>
-        <tr><td>3D tilt on mousemove</td><td><a href="https://ui.aceternity.com/components/3d-card" target="_blank">aceternity</a></td></tr>
-        <tr><td>Interactive hover-reveal</td><td><a href="https://magicui.design/docs/components/magic-card" target="_blank">magic ui</a></td></tr>
+        <tr><td>Bordered flat（shadcn 預設）</td><td><a href="https://ui.shadcn.com/docs/components/card" target="_blank" rel="noopener">shadcn</a></td></tr>
+        <tr><td>Elevated（Material）</td><td><a href="https://m3.material.io/components/cards" target="_blank" rel="noopener">m3</a></td></tr>
+        <tr><td>Bento tile</td><td><a href="https://bentogrids.com" target="_blank" rel="noopener">bentogrids</a></td></tr>
+        <tr><td>3D tilt on mousemove</td><td><a href="https://ui.aceternity.com/components/3d-card" target="_blank" rel="noopener">aceternity</a></td></tr>
+        <tr><td>Interactive hover-reveal</td><td><a href="https://magicui.design/docs/components/magic-card" target="_blank" rel="noopener">magic ui</a></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="comp-group">
-    <h3>Inputs</h3>
+    <h3>輸入欄位 Inputs</h3>
     <div class="cg-lede">Outlined · Underlined · Floating-label · Pill · Filled · cmdk · Combobox · OTP</div>
     <table class="tbl">
-      <thead><tr><th>Variant</th><th>Where</th></tr></thead>
+      <thead><tr><th>變體</th><th>範例</th></tr></thead>
       <tbody>
-        <tr><td>Floating label (Material)</td><td><a href="https://m3.material.io/components/text-fields" target="_blank">m3</a></td></tr>
-        <tr><td>Pill search</td><td><a href="https://heroui.com/docs/components/input" target="_blank">heroui</a></td></tr>
-        <tr><td>Command palette ⌘K</td><td><a href="https://cmdk.paco.me" target="_blank">cmdk</a></td></tr>
-        <tr><td>Combobox / autocomplete</td><td><a href="https://ariakit.org/examples/combobox" target="_blank">ariakit</a></td></tr>
-        <tr><td>OTP (separated digits)</td><td><a href="https://input-otp.rodz.dev" target="_blank">input-otp</a></td></tr>
+        <tr><td>Floating label（Material）</td><td><a href="https://m3.material.io/components/text-fields" target="_blank" rel="noopener">m3</a></td></tr>
+        <tr><td>Pill 搜尋</td><td><a href="https://heroui.com/docs/components/input" target="_blank" rel="noopener">heroui</a></td></tr>
+        <tr><td>Command palette ⌘K</td><td><a href="https://cmdk.paco.me" target="_blank" rel="noopener">cmdk</a></td></tr>
+        <tr><td>Combobox / autocomplete</td><td><a href="https://ariakit.org/examples/combobox" target="_blank" rel="noopener">ariakit</a></td></tr>
+        <tr><td>OTP（分格數字欄）</td><td><a href="https://input-otp.rodz.dev" target="_blank" rel="noopener">input-otp</a></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="comp-group">
-    <h3>Navigation</h3>
+    <h3>導覽 Navigation</h3>
     <div class="cg-lede">Top · Sidebar · Tab bar · Hamburger · ⌘K palette · Bottom sheet · Floating pill · Mega menu · Breadcrumb</div>
     <table class="tbl">
-      <thead><tr><th>Variant</th><th>Where</th></tr></thead>
+      <thead><tr><th>變體</th><th>範例</th></tr></thead>
       <tbody>
-        <tr><td>Sidebar (collapsible)</td><td><a href="https://ui.shadcn.com/docs/components/sidebar" target="_blank">shadcn sidebar</a></td></tr>
-        <tr><td>Floating / pill nav</td><td><a href="https://linear.app" target="_blank">linear</a></td></tr>
-        <tr><td>Mega menu (multi-column)</td><td><a href="https://stripe.com" target="_blank">stripe</a></td></tr>
-        <tr><td>Bottom sheet (mobile)</td><td><a href="https://vaul.emilkowal.ski" target="_blank">vaul</a></td></tr>
+        <tr><td>Sidebar（可收合）</td><td><a href="https://ui.shadcn.com/docs/components/sidebar" target="_blank" rel="noopener">shadcn sidebar</a></td></tr>
+        <tr><td>浮動藥丸型</td><td><a href="https://linear.app" target="_blank" rel="noopener">linear</a></td></tr>
+        <tr><td>Mega menu（多欄）</td><td><a href="https://stripe.com" target="_blank" rel="noopener">stripe</a></td></tr>
+        <tr><td>Bottom sheet（手機）</td><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener">vaul</a></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="comp-group">
-    <h3>Tables &amp; Charts</h3>
+    <h3>表格與圖表 Tables &amp; Charts</h3>
     <div class="cg-lede">Dense · Card grid · Zebra · Virtualized · Expandable · Stripe-financial — Recharts · Tremor · Nivo · visx · ECharts · Observable Plot</div>
     <table class="tbl">
-      <thead><tr><th>Lib</th><th>Where</th><th>Note</th></tr></thead>
+      <thead><tr><th>函式庫</th><th>連結</th><th>備註</th></tr></thead>
       <tbody>
-        <tr><td>TanStack Table</td><td class="mono"><a href="https://tanstack.com/table/latest" target="_blank">tanstack.com/table</a></td><td>Headless, works in React/Vue/Svelte/Solid.</td></tr>
-        <tr><td>Recharts</td><td class="mono"><a href="https://recharts.org" target="_blank">recharts.org</a></td><td>React dashboard default.</td></tr>
-        <tr><td>Tremor</td><td class="mono"><a href="https://www.tremor.so" target="_blank">tremor.so</a></td><td>Opinionated dashboard components on Recharts.</td></tr>
-        <tr><td>visx</td><td class="mono"><a href="https://airbnb.io/visx/" target="_blank">airbnb.io/visx</a></td><td>Low-level D3 primitives for React.</td></tr>
-        <tr><td>Apache ECharts</td><td class="mono"><a href="https://echarts.apache.org" target="_blank">echarts.apache.org</a></td><td>Canvas, scales to 100k+ points.</td></tr>
-        <tr><td>Observable Plot</td><td class="mono"><a href="https://observablehq.com/plot/" target="_blank">observablehq/plot</a></td><td>Grammar of graphics; weak React SSR.</td></tr>
+        <tr><td>TanStack Table</td><td class="mono"><a href="https://tanstack.com/table/latest" target="_blank" rel="noopener">tanstack.com/table</a></td><td>Headless，四大框架都能用。</td></tr>
+        <tr><td>Recharts</td><td class="mono"><a href="https://recharts.org" target="_blank" rel="noopener">recharts.org</a></td><td>React 儀表板的預設選項。</td></tr>
+        <tr><td>Tremor</td><td class="mono"><a href="https://www.tremor.so" target="_blank" rel="noopener">tremor.so</a></td><td>基於 Recharts 的 opinionated 儀表板元件。</td></tr>
+        <tr><td>visx</td><td class="mono"><a href="https://airbnb.io/visx/" target="_blank" rel="noopener">airbnb.io/visx</a></td><td>給 React 用的底層 D3 primitives。</td></tr>
+        <tr><td>Apache ECharts</td><td class="mono"><a href="https://echarts.apache.org" target="_blank" rel="noopener">echarts.apache.org</a></td><td>Canvas，可擴展到 10 萬+ 資料點。</td></tr>
+        <tr><td>Observable Plot</td><td class="mono"><a href="https://observablehq.com/plot/" target="_blank" rel="noopener">observablehq/plot</a></td><td>Grammar of graphics；React SSR 支援弱。</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="comp-group">
-    <h3>Overlays &amp; Feedback</h3>
+    <h3>覆蓋層與回饋 Overlays &amp; Feedback</h3>
     <div class="cg-lede">Dialog · Sheet · Bottom sheet · Popover · Tooltip · Alert · Sonner toast · Banner · Snackbar</div>
     <table class="tbl">
-      <thead><tr><th>Variant</th><th>Where</th></tr></thead>
+      <thead><tr><th>變體</th><th>範例</th></tr></thead>
       <tbody>
-        <tr><td>Center dialog / side drawer</td><td><a href="https://ui.shadcn.com/docs/components/dialog" target="_blank">shadcn</a></td></tr>
-        <tr><td>Bottom sheet (mobile)</td><td><a href="https://vaul.emilkowal.ski" target="_blank">vaul</a></td></tr>
-        <tr><td>Sonner-style stacked toast</td><td><a href="https://sonner.emilkowal.ski" target="_blank">sonner</a></td></tr>
+        <tr><td>置中 dialog / 側拉抽屜</td><td><a href="https://ui.shadcn.com/docs/components/dialog" target="_blank" rel="noopener">shadcn</a></td></tr>
+        <tr><td>Bottom sheet（手機）</td><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener">vaul</a></td></tr>
+        <tr><td>Sonner 式堆疊 toast</td><td><a href="https://sonner.emilkowal.ski" target="_blank" rel="noopener">sonner</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -624,44 +638,44 @@ footer a:hover { color: var(--accent); }
 <section id="colors">
   <div class="sec-head">
     <div>
-      <div class="sec-num">03 — Color</div>
-      <h2>Systems, not swatches.</h2>
+      <div class="sec-num">03 — 配色</div>
+      <h2><span class="zh">系統，不是色票</span></h2>
     </div>
-    <p class="sec-lede">Prefer Radix 12-step / Tailwind v4 OKLCH / Material 3 tonal palettes over ad-hoc hex. Each has a job per step.</p>
+    <p class="sec-lede">用 Radix 12 階 / Tailwind v4 OKLCH / Material 3 色調系統，不要臨時配色 hex。每一階都有它的職責。</p>
   </div>
 
   <div class="two-col">
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Modern palette libraries</h3>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">現代配色函式庫</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Tailwind v4</td><td><a href="https://tailwindcss.com/docs/colors" target="_blank">OKLCH 50–950</a></td></tr>
-          <tr><td>Radix Colors</td><td><a href="https://www.radix-ui.com/colors" target="_blank">12-step semantic</a></td></tr>
-          <tr><td>shadcn themes</td><td><a href="https://ui.shadcn.com/themes" target="_blank">zinc / stone / slate</a></td></tr>
-          <tr><td>Open Color</td><td><a href="https://yeun.github.io/open-color/" target="_blank">13 hues × 10 steps</a></td></tr>
-          <tr><td>Material 3</td><td><a href="https://m3.material.io/styles/color/system/overview" target="_blank">dynamic tonal</a></td></tr>
-          <tr><td>Apple System Colors</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/color" target="_blank">semantic</a></td></tr>
-          <tr><td>Fluent 2</td><td><a href="https://fluent2.microsoft.design/color" target="_blank">brand + neutrals</a></td></tr>
+          <tr><td>Tailwind v4</td><td><a href="https://tailwindcss.com/docs/colors" target="_blank" rel="noopener">OKLCH 50–950</a></td></tr>
+          <tr><td>Radix Colors</td><td><a href="https://www.radix-ui.com/colors" target="_blank" rel="noopener">12 階語意</a></td></tr>
+          <tr><td>shadcn themes</td><td><a href="https://ui.shadcn.com/themes" target="_blank" rel="noopener">zinc / stone / slate</a></td></tr>
+          <tr><td>Open Color</td><td><a href="https://yeun.github.io/open-color/" target="_blank" rel="noopener">13 色相 × 10 階</a></td></tr>
+          <tr><td>Material 3</td><td><a href="https://m3.material.io/styles/color/system/overview" target="_blank" rel="noopener">動態色調</a></td></tr>
+          <tr><td>Apple System Colors</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/color" target="_blank" rel="noopener">語意色</a></td></tr>
+          <tr><td>Fluent 2</td><td><a href="https://fluent2.microsoft.design/color" target="_blank" rel="noopener">品牌 + 中性色</a></td></tr>
         </tbody>
       </table>
 
-      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">Curation / generators</h3>
+      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">生成與策展工具</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Coolors</td><td><a href="https://coolors.co" target="_blank">coolors.co</a></td></tr>
-          <tr><td>Huemint</td><td><a href="https://huemint.com" target="_blank">AI palette for brand/UI</a></td></tr>
-          <tr><td>Realtime Colors</td><td><a href="https://realtimecolors.com" target="_blank">live-preview UI mock</a></td></tr>
-          <tr><td>UI Colors</td><td><a href="https://uicolors.app" target="_blank">Tailwind generator</a></td></tr>
-          <tr><td>OKLCH generator</td><td><a href="https://oklch.com" target="_blank">oklch.com</a></td></tr>
-          <tr><td>Leonardo</td><td><a href="https://leonardocolor.io" target="_blank">contrast-driven</a></td></tr>
-          <tr><td>Harmonizer</td><td><a href="https://harmonizer.evilmartians.io" target="_blank">OKLCH + APCA</a></td></tr>
+          <tr><td>Coolors</td><td><a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a></td></tr>
+          <tr><td>Huemint</td><td><a href="https://huemint.com" target="_blank" rel="noopener">AI 配色 for 品牌/UI</a></td></tr>
+          <tr><td>Realtime Colors</td><td><a href="https://realtimecolors.com" target="_blank" rel="noopener">配色即時套 UI 預覽</a></td></tr>
+          <tr><td>UI Colors</td><td><a href="https://uicolors.app" target="_blank" rel="noopener">Tailwind 配色產生器</a></td></tr>
+          <tr><td>OKLCH generator</td><td><a href="https://oklch.com" target="_blank" rel="noopener">oklch.com</a></td></tr>
+          <tr><td>Leonardo</td><td><a href="https://leonardocolor.io" target="_blank" rel="noopener">對比驅動</a></td></tr>
+          <tr><td>Harmonizer</td><td><a href="https://harmonizer.evilmartians.io" target="_blank" rel="noopener">OKLCH + APCA</a></td></tr>
         </tbody>
       </table>
     </div>
 
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Trending brand palettes (2025–2026)</h3>
-      <p class="mute" style="font-size:13px; margin-bottom:16px;">Reverse-engineered; verify against official brand kits before shipping.</p>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">熱門品牌配色（2025–2026）</h3>
+      <p class="mute" style="font-size:13px; margin-bottom:16px;">反向還原推算，上線前要對照官方 brand kit 驗證。</p>
 
       <div class="swatches">
         <div class="swatch"><div class="chip" style="background:#5E6AD2"></div><div class="meta"><div class="name">Linear</div><div class="hex">#5E6AD2 / #222326</div></div></div>
@@ -671,16 +685,16 @@ footer a:hover { color: var(--accent); }
         <div class="swatch"><div class="chip" style="background:#3ECF8E"></div><div class="meta"><div class="name">Supabase</div><div class="hex">#3ECF8E / #1C1C1C</div></div></div>
         <div class="swatch"><div class="chip" style="background:#FF6363"></div><div class="meta"><div class="name">Raycast</div><div class="hex">#FF6363 / #171717</div></div></div>
         <div class="swatch"><div class="chip" style="background:#1DB954"></div><div class="meta"><div class="name">Spotify</div><div class="hex">#1DB954 / #191414</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#0075DE"></div><div class="meta"><div class="name">Notion</div><div class="hex">#0075DE on off-white</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#0075DE"></div><div class="meta"><div class="name">Notion</div><div class="hex">#0075DE on 米白</div></div></div>
       </div>
 
-      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">Accessibility</h3>
+      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">無障礙 Accessibility</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>WCAG 2.1 AA/AAA</td><td><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank">4.5:1 body / 3:1 large</a></td></tr>
-          <tr><td>APCA (WCAG 3 draft)</td><td><a href="https://www.myndex.com/APCA/" target="_blank">perceptually accurate</a></td></tr>
-          <tr><td>Contrast Grid</td><td><a href="https://contrast-grid.eightshapes.com" target="_blank">pair matrix</a></td></tr>
-          <tr><td>colorjs.io / culori</td><td><a href="https://colorjs.io" target="_blank">OKLCH math</a></td></tr>
+          <tr><td>WCAG 2.1 AA/AAA</td><td><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener">內文 4.5:1 / 大字 3:1</a></td></tr>
+          <tr><td>APCA（WCAG 3 草案）</td><td><a href="https://www.myndex.com/APCA/" target="_blank" rel="noopener">更貼近視覺</a></td></tr>
+          <tr><td>Contrast Grid</td><td><a href="https://contrast-grid.eightshapes.com" target="_blank" rel="noopener">配對矩陣</a></td></tr>
+          <tr><td>colorjs.io / culori</td><td><a href="https://colorjs.io" target="_blank" rel="noopener">OKLCH 色彩運算</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -690,51 +704,51 @@ footer a:hover { color: var(--accent); }
 <section id="type">
   <div class="sec-head">
     <div>
-      <div class="sec-num">04 — Typography</div>
-      <h2>Fifteen fonts, seven pairings.</h2>
+      <div class="sec-num">04 — 字型</div>
+      <h2><span class="zh">15 支字型，7 種配對</span></h2>
     </div>
-    <p class="sec-lede">Variable fonts, with weight / slant / opt-size axes. Pair one display with one text font; never three.</p>
+    <p class="sec-lede">用可變字體（variable font），帶 weight / slant / opt-size 軸。顯示字配內文字各挑一支，絕對不要三支。</p>
   </div>
 
   <div class="two-col">
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Variable fonts worth installing</h3>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">值得裝起來的可變字體</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Inter</td><td class="mute">UI sans default</td><td><a href="https://rsms.me/inter/" target="_blank">rsms.me</a></td></tr>
-          <tr><td>Geist</td><td class="mute">Vercel sans + mono</td><td><a href="https://vercel.com/font" target="_blank">vercel</a></td></tr>
-          <tr><td>IBM Plex</td><td class="mute">Sans + Serif + Mono family</td><td><a href="https://www.ibm.com/plex/" target="_blank">ibm.com</a></td></tr>
-          <tr><td>JetBrains Mono</td><td class="mute">Dev mono</td><td><a href="https://www.jetbrains.com/mono/" target="_blank">jetbrains</a></td></tr>
-          <tr><td>Satoshi</td><td class="mute">Free geometric sans</td><td><a href="https://www.fontshare.com/fonts/satoshi" target="_blank">fontshare</a></td></tr>
-          <tr><td>Instrument Serif</td><td class="mute">Free display serif (used on this page)</td><td><a href="https://fonts.google.com/specimen/Instrument+Serif" target="_blank">google</a></td></tr>
-          <tr><td>Fraunces</td><td class="mute">Expressive variable serif</td><td><a href="https://fonts.google.com/specimen/Fraunces" target="_blank">google</a></td></tr>
-          <tr><td>Berkeley Mono</td><td class="mute">AI/dev mono (paid)</td><td><a href="https://berkeleygraphics.com/typefaces/berkeley-mono/" target="_blank">berkeleygraphics</a></td></tr>
-          <tr><td>Söhne / Tiempos</td><td class="mute">AI-brand pair (Klim, paid)</td><td><a href="https://klim.co.nz" target="_blank">klim.co.nz</a></td></tr>
-          <tr><td>PP Editorial New</td><td class="mute">Pangram editorial classic</td><td><a href="https://pangrampangram.com" target="_blank">pangram</a></td></tr>
+          <tr><td>Inter</td><td class="mute">UI sans 預設</td><td><a href="https://rsms.me/inter/" target="_blank" rel="noopener">rsms.me</a></td></tr>
+          <tr><td>Geist</td><td class="mute">Vercel sans + mono</td><td><a href="https://vercel.com/font" target="_blank" rel="noopener">vercel</a></td></tr>
+          <tr><td>IBM Plex</td><td class="mute">Sans + Serif + Mono 家族</td><td><a href="https://www.ibm.com/plex/" target="_blank" rel="noopener">ibm.com</a></td></tr>
+          <tr><td>JetBrains Mono</td><td class="mute">開發者 mono</td><td><a href="https://www.jetbrains.com/mono/" target="_blank" rel="noopener">jetbrains</a></td></tr>
+          <tr><td>Satoshi</td><td class="mute">免費幾何 sans</td><td><a href="https://www.fontshare.com/fonts/satoshi" target="_blank" rel="noopener">fontshare</a></td></tr>
+          <tr><td>Instrument Serif</td><td class="mute">免費顯示 serif（本頁用）</td><td><a href="https://fonts.google.com/specimen/Instrument+Serif" target="_blank" rel="noopener">google</a></td></tr>
+          <tr><td>Fraunces</td><td class="mute">表現力強的可變 serif</td><td><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">google</a></td></tr>
+          <tr><td>Berkeley Mono</td><td class="mute">AI/dev 愛用 mono（付費）</td><td><a href="https://berkeleygraphics.com/typefaces/berkeley-mono/" target="_blank" rel="noopener">berkeleygraphics</a></td></tr>
+          <tr><td>Söhne / Tiempos</td><td class="mute">AI 品牌 pair（Klim，付費）</td><td><a href="https://klim.co.nz" target="_blank" rel="noopener">klim.co.nz</a></td></tr>
+          <tr><td>PP Editorial New</td><td class="mute">Pangram 的編輯經典</td><td><a href="https://pangrampangram.com" target="_blank" rel="noopener">pangram</a></td></tr>
         </tbody>
       </table>
     </div>
 
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Pairing patterns</h3>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">配對模式</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Serif display + Sans body</td><td class="mute">PP Editorial + Inter — editorial sites, Anthropic</td></tr>
-          <tr><td>All-caps mono labels + Sans body</td><td class="mute">JetBrains Mono + Inter — Linear, Vercel</td></tr>
-          <tr><td>Mono everything</td><td class="mute">Berkeley Mono — Cursor, E2B</td></tr>
-          <tr><td>Sans display + Serif body</td><td class="mute">Geist + Charter — developer blogs</td></tr>
-          <tr><td>Variable grotesque only</td><td class="mute">Inter display + Inter body (different weights) — SaaS default</td></tr>
-          <tr><td>Humanist sans + Serif display</td><td class="mute">Figtree + Fraunces — DTC wellness</td></tr>
-          <tr><td>Numeric-first tabular</td><td class="mute">Inter + <code>tnum</code> + mono IDs — Linear, Stripe</td></tr>
+          <tr><td>Serif 顯示字 + Sans 內文</td><td class="mute">PP Editorial + Inter — 編輯類網站，Anthropic</td></tr>
+          <tr><td>全大寫 mono 標籤 + Sans 內文</td><td class="mute">JetBrains Mono + Inter — Linear、Vercel</td></tr>
+          <tr><td>全 Mono</td><td class="mute">Berkeley Mono — Cursor、E2B</td></tr>
+          <tr><td>Sans 顯示字 + Serif 內文</td><td class="mute">Geist + Charter — 開發者部落格</td></tr>
+          <tr><td>只用可變 grotesque</td><td class="mute">Inter 顯示 + Inter 內文（不同字重）— SaaS 預設</td></tr>
+          <tr><td>人文 sans + Serif 顯示字</td><td class="mute">Figtree + Fraunces — DTC 健康品牌</td></tr>
+          <tr><td>以數字為先（tabular）</td><td class="mute">Inter + <code>tnum</code> + mono ID — Linear、Stripe</td></tr>
         </tbody>
       </table>
 
-      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">Fluid scale</h3>
+      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">流體字級</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Utopia type calc</td><td><a href="https://utopia.fyi/type/calculator/" target="_blank">utopia.fyi/type</a></td></tr>
-          <tr><td>Fluid Typescale</td><td><a href="https://fluid-typescale.com" target="_blank">fluid-typescale.com</a></td></tr>
-          <tr><td>Modular Scale</td><td><a href="https://www.modularscale.com" target="_blank">modularscale.com</a></td></tr>
+          <tr><td>Utopia type calc</td><td><a href="https://utopia.fyi/type/calculator/" target="_blank" rel="noopener">utopia.fyi/type</a></td></tr>
+          <tr><td>Fluid Typescale</td><td><a href="https://fluid-typescale.com" target="_blank" rel="noopener">fluid-typescale.com</a></td></tr>
+          <tr><td>Modular Scale</td><td><a href="https://www.modularscale.com" target="_blank" rel="noopener">modularscale.com</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -744,109 +758,176 @@ footer a:hover { color: var(--accent); }
 <section id="motion">
   <div class="sec-head">
     <div>
-      <div class="sec-num">05 — Motion</div>
-      <h2>Pick two libraries, not thirteen.</h2>
+      <div class="sec-num">05 — 動效</div>
+      <h2><span class="zh">挑兩個函式庫，不要十三個</span></h2>
     </div>
-    <p class="sec-lede">Default recipe: Motion (ex-Framer Motion) for components, GSAP + Lenis for scroll-choreographed heroes. Everything else is situational.</p>
+    <p class="sec-lede">預設配方：Motion（前 Framer Motion）做元件，GSAP + Lenis 做滾動編排 hero。其他看情況再加。</p>
   </div>
 
   <table class="tbl">
-    <thead><tr><th>Library</th><th>Role</th><th>Where</th></tr></thead>
+    <thead><tr><th>函式庫</th><th>角色</th><th>連結</th></tr></thead>
     <tbody>
-      <tr><td>Motion</td><td>React declarative; gestures, layout. <code>npm i motion</code></td><td><a href="https://motion.dev" target="_blank">motion.dev</a></td></tr>
-      <tr><td>GSAP</td><td>Timelines + ScrollTrigger. MIT-free since Webflow acquisition (Nov 2024).</td><td><a href="https://gsap.com" target="_blank">gsap.com</a></td></tr>
-      <tr><td>Lenis</td><td>Smooth scroll; pairs with GSAP ScrollTrigger.</td><td><a href="https://github.com/darkroomengineering/lenis" target="_blank">github</a></td></tr>
-      <tr><td>Theatre.js</td><td>Timeline editor for choreographed sequences.</td><td><a href="https://www.theatrejs.com" target="_blank">theatrejs</a></td></tr>
-      <tr><td>View Transitions API</td><td>Native browser transitions.</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API" target="_blank">mdn</a></td></tr>
-      <tr><td>AutoAnimate</td><td>Zero-config layout animation.</td><td><a href="https://auto-animate.formkit.com" target="_blank">formkit</a></td></tr>
-      <tr><td>React Spring</td><td>Physics-based springs.</td><td><a href="https://www.react-spring.dev" target="_blank">react-spring</a></td></tr>
-      <tr><td>Rive</td><td>Interactive state-machine animation.</td><td><a href="https://rive.app" target="_blank">rive.app</a></td></tr>
-      <tr><td>Lottie</td><td>After Effects → JSON vector animation.</td><td><a href="https://airbnb.io/lottie" target="_blank">airbnb.io/lottie</a></td></tr>
-      <tr><td>Three.js / R3F</td><td>WebGL; React Three Fiber for React.</td><td><a href="https://r3f.docs.pmnd.rs" target="_blank">r3f</a></td></tr>
-      <tr><td>Spline</td><td>3D design tool with React runtime.</td><td><a href="https://spline.design" target="_blank">spline</a></td></tr>
+      <tr><td>Motion</td><td>React 宣告式；手勢、佈局。<code>npm i motion</code></td><td><a href="https://motion.dev" target="_blank" rel="noopener">motion.dev</a></td></tr>
+      <tr><td>GSAP</td><td>時間軸 + ScrollTrigger。Webflow 收購後 2024 年 11 月起免費 MIT。</td><td><a href="https://gsap.com" target="_blank" rel="noopener">gsap.com</a></td></tr>
+      <tr><td>Lenis</td><td>平滑滾動；搭 GSAP ScrollTrigger。</td><td><a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">github</a></td></tr>
+      <tr><td>Theatre.js</td><td>時間軸編輯器，做複雜編排。</td><td><a href="https://www.theatrejs.com" target="_blank" rel="noopener">theatrejs</a></td></tr>
+      <tr><td>View Transitions API</td><td>瀏覽器原生頁面轉場。</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API" target="_blank" rel="noopener">mdn</a></td></tr>
+      <tr><td>AutoAnimate</td><td>零設定的佈局動畫。</td><td><a href="https://auto-animate.formkit.com" target="_blank" rel="noopener">formkit</a></td></tr>
+      <tr><td>React Spring</td><td>物理彈簧。</td><td><a href="https://www.react-spring.dev" target="_blank" rel="noopener">react-spring</a></td></tr>
+      <tr><td>Rive</td><td>互動式 state-machine 動畫。</td><td><a href="https://rive.app" target="_blank" rel="noopener">rive.app</a></td></tr>
+      <tr><td>Lottie</td><td>After Effects → JSON 向量動畫。</td><td><a href="https://airbnb.io/lottie" target="_blank" rel="noopener">airbnb.io/lottie</a></td></tr>
+      <tr><td>Three.js / R3F</td><td>WebGL；React 用 React Three Fiber。</td><td><a href="https://r3f.docs.pmnd.rs" target="_blank" rel="noopener">r3f</a></td></tr>
+      <tr><td>Spline</td><td>3D 設計工具 + React runtime。</td><td><a href="https://spline.design" target="_blank" rel="noopener">spline</a></td></tr>
     </tbody>
   </table>
 
   <blockquote class="pullquote">
-    UI micro: 100–200 ms. Transitions: 250–350 ms. Choreographed: 500–800 ms. Hero / scroll: 1–4 s. Stagger 40–80 ms between items. Always respect <code>prefers-reduced-motion</code>.
+    UI 微互動：100–200 ms。轉場：250–350 ms。編排：500–800 ms。Hero / 滾動：1–4 秒。項目之間 stagger 40–80 ms。永遠尊重 <code>prefers-reduced-motion</code>。
   </blockquote>
 </section>
 
 <section id="creators">
   <div class="sec-head">
     <div>
-      <div class="sec-num">06 — Creators</div>
-      <h2>The IG shelf.</h2>
+      <div class="sec-num">06 — 創作者</div>
+      <h2><span class="zh">IG 書架</span></h2>
     </div>
-    <p class="sec-lede">Four accounts we captured. One is a reposter — the arrow traces back to the original.</p>
+    <p class="sec-lede">我們抓了四個帳號。其中一個是轉貼者，箭頭指回原創。點圖片看原圖，點 IG 帳號連到個人頁。</p>
   </div>
 
   <article class="creator">
     <div class="creator-head">
       <div>
-        <h3>Felvra <span class="handle">@felvrabr · instagram.com/felvrabr</span></h3>
-        <div class="meta-row"><span>4,154 followers</span><span>37 posts</span><span>São Paulo, BR</span></div>
+        <h3><a href="https://www.instagram.com/felvrabr/" target="_blank" rel="noopener">Felvra</a><span class="handle"><a href="https://www.instagram.com/felvrabr/" target="_blank" rel="noopener">@felvrabr</a> · instagram.com/felvrabr</span></h3>
+        <div class="meta-row"><span>4,154 粉絲</span><span>37 則貼文</span><span>巴西 São Paulo</span></div>
       </div>
-      <p>Brazilian studio with an aerospace-themed brand concept. Instagram grid is the public face; the real portfolio lives on <a href="https://felvra.com.br" target="_blank">felvra.com.br</a> (deep-dive below). Style: dark/earthy palette, editorial italic serif brand names, iPad-mockup framing with oversized tracked-out wordmarks behind.</p>
+      <p>巴西工作室，用「航太任務控制」的品牌概念包裝。IG grid 是對外招牌；真正的作品集在 <a href="https://felvra.com.br" target="_blank" rel="noopener">felvra.com.br</a>（本頁下方有深度展示）。風格：暗色土系調、編輯義式斜體 serif 品牌字、iPad mockup 配大型 letter-spaced 字樣背景。</p>
     </div>
     <div class="gallery">
-      <figure><img src="../references/felvrabr/01_profile.png" alt="Felvra profile grid"><figcaption>01 · profile grid</figcaption></figure>
-      <figure><img src="../references/felvrabr/03_post_vinora_vineyard_os.png" alt="Vinora Vineyard OS"><figcaption>03 · Vinora Vineyard OS</figcaption></figure>
-      <figure><img src="../references/felvrabr/04_post_bruto_burger.png" alt="Bruto Burger"><figcaption>04 · Bruto Burger site</figcaption></figure>
-      <figure><img src="../references/felvrabr/12_reel_Dfui4V5BMbz_verdan_farm_map.jpg" alt="Verdan Farm Map"><figcaption>12 · Verdan Farm</figcaption></figure>
-      <figure><img src="../references/felvrabr/14_reel_Dfr9S5yhlvX_maren_resort.jpg" alt="Maren resort"><figcaption>14 · Maren Resort</figcaption></figure>
-      <figure><img src="../references/felvrabr/16_reel_DfpCOjIB1Rb_helion_solar.jpg" alt="Helion Solar"><figcaption>16 · Helion Solar</figcaption></figure>
+      <a class="frame" href="../references/felvrabr/03_post_vinora_vineyard_os.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/03_post_vinora_vineyard_os.png" alt="Vinora Vineyard OS"></div>
+        <div class="caption"><span>Vinora 酒莊 OS</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/04_post_bruto_burger.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/04_post_bruto_burger.png" alt="Bruto Burger"></div>
+        <div class="caption"><span>Bruto 漢堡網站</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/12_reel_Dfui4V5BMbz_verdan_farm_map.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/12_reel_Dfui4V5BMbz_verdan_farm_map.jpg" alt="Verdan Farm"></div>
+        <div class="caption"><span>Verdan 農場地圖</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/14_reel_Dfr9S5yhlvX_maren_resort.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/14_reel_Dfr9S5yhlvX_maren_resort.jpg" alt="Maren Resort"></div>
+        <div class="caption"><span>Maren 度假村</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/16_reel_DfpCOjIB1Rb_helion_solar.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/16_reel_DfpCOjIB1Rb_helion_solar.jpg" alt="Helion Solar"></div>
+        <div class="caption"><span>Helion 太陽能</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/08_post_Df11OjZFT5G_vinora_vineyard.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/08_post_Df11OjZFT5G_vinora_vineyard.jpg" alt="Vinora Vineyard 2"></div>
+        <div class="caption"><span>Vinora 第二版</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/15_post_Dfr4RMBlaPH_maren_resort_dash.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/15_post_Dfr4RMBlaPH_maren_resort_dash.jpg" alt="Maren Resort Dashboard"></div>
+        <div class="caption"><span>Maren 儀表板</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/13_post_DfuhN08lTWN_verdan_farm_dash.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/13_post_DfuhN08lTWN_verdan_farm_dash.jpg" alt="Verdan Farm Dashboard"></div>
+        <div class="caption"><span>Verdan 農場儀表板</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/07_reel_Df11SNlBqyY_mega_capotaria.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/07_reel_Df11SNlBqyY_mega_capotaria.jpg" alt="Mega Capotaria"></div>
+        <div class="caption"><span>Mega 船舶包覆</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/felvrabr/11_post_DfxuCOvmTJw_bruto_burger.jpg" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvrabr/11_post_DfxuCOvmTJw_bruto_burger.jpg" alt="Bruto Burger 2"></div>
+        <div class="caption"><span>Bruto 第二版</span><span class="expand">↗ 看原圖</span></div>
+      </a>
     </div>
   </article>
 
   <article class="creator">
     <div class="creator-head">
       <div>
-        <h3>code.xr <span class="handle">@code.xr · instagram.com/code.xr</span></h3>
-        <div class="meta-row"><span>124k followers</span><span>Kashmir, IN</span><span class="mute" style="color:var(--accent)">▲ reposts Felvra content</span></div>
+        <h3><a href="https://www.instagram.com/code.xr/" target="_blank" rel="noopener">code.xr</a><span class="handle"><a href="https://www.instagram.com/code.xr/" target="_blank" rel="noopener">@code.xr</a> · instagram.com/code.xr</span></h3>
+        <div class="meta-row"><span>124K 粉絲</span><span>Kashmir, IN</span><span style="color:var(--accent)">▲ 轉貼 Felvra 作品</span></div>
       </div>
-      <p>Arastoo's account. Sells source code on Topmate. Reposts Felvra's reels — verified by IG auto-redirect behavior (<code>code.xr/reel/DfpIqThzbYt</code> → <code>felvrabr/reel/DfXkf0FhMo8</code>). Still useful as a condensed thumbnail poster of UI-poster aesthetics (bold black bg + large wordmarks + React/Framer tags).</p>
+      <p>Arastoo 的帳號。在 Topmate 賣 source code。轉貼 Felvra 的 reel — 用 IG 的自動跳轉行為驗證（<code>code.xr/reel/DfpIqThzbYt</code> 會跳到 <code>felvrabr/reel/DfXkf0FhMo8</code>）。還是有用當作「海報式 UI 縮圖」的濃縮版參考（粗黑底 + 大字 wordmark + React/Framer 標籤）。</p>
     </div>
     <div class="gallery">
-      <figure><img src="../references/code.xr/03_profile_grid_fullpage.png" alt="code.xr profile grid"><figcaption>03 · full profile grid (12 tiles)</figcaption></figure>
-      <figure><img src="../references/code.xr/16_embed_DbGJsr5TFxN_plus_grid.png" alt="code.xr OTP + grid"><figcaption>16 · OTP V5 + bonus grid</figcaption></figure>
-      <figure><img src="../references/code.xr/11_reel_DfuS2Jbzsjt_skeuomorphism.png" alt="Skeuomorphism Dashboard"><figcaption>11 · Skeuomorphism Dashboard</figcaption></figure>
-      <figure><img src="../references/code.xr/06_reel_Dac7xfXzudX.png" alt="Payment Checkout"><figcaption>06 · Payment Checkout</figcaption></figure>
+      <a class="frame" href="../references/code.xr/16_embed_DbGJsr5TFxN_plus_grid.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/code.xr/16_embed_DbGJsr5TFxN_plus_grid.png" alt="OTP V5 + 網格"></div>
+        <div class="caption"><span>OTP V5 + 作品網格</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/code.xr/11_reel_DfuS2Jbzsjt_skeuomorphism.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/code.xr/11_reel_DfuS2Jbzsjt_skeuomorphism.png" alt="Skeuomorphism Dashboard"></div>
+        <div class="caption"><span>擬物化儀表板</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/code.xr/06_reel_Dac7xfXzudX.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/code.xr/06_reel_Dac7xfXzudX.png" alt="Payment Checkout"></div>
+        <div class="caption"><span>支付結帳動畫</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/code.xr/08_reel_Df2Dqhlz2Xv.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/code.xr/08_reel_Df2Dqhlz2Xv.png" alt="Finance Dashboard"></div>
+        <div class="caption"><span>財務儀表板</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/code.xr/17_embed_DY9pE1qzMhv_OTP_V2_caption.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/code.xr/17_embed_DY9pE1qzMhv_OTP_V2_caption.png" alt="OTP Verification V2"></div>
+        <div class="caption"><span>OTP 驗證 V2</span><span class="expand">↗ 看原圖</span></div>
+      </a>
     </div>
+    <p class="mute" style="font-size:12px; margin-top:16px;">※ 新一批 reel UI 截圖正在抓取中，完成後會補上。</p>
   </article>
 
   <article class="creator">
     <div class="creator-head">
       <div>
-        <h3>thearseniodev <span class="handle">@thearseniodev · instagram.com/thearseniodev</span></h3>
-        <div class="meta-row"><span>5,252 followers</span><span>19 following</span><span>textura.us</span></div>
+        <h3><a href="https://www.instagram.com/thearseniodev/" target="_blank" rel="noopener">thearseniodev</a><span class="handle"><a href="https://www.instagram.com/thearseniodev/" target="_blank" rel="noopener">@thearseniodev</a> · instagram.com/thearseniodev</span></h3>
+        <div class="meta-row"><span>5,252 粉絲</span><span>追蹤 19</span><span>textura.us</span></div>
       </div>
-      <p>Arsenio's dev account. Content: AI + Claude Opus 5.5 + MCP premium web design — editorial typography, 3D cinematic hero sections, heavy whitespace thesis. Captions are growth-hack DMs ("comment X for the DM") pointing to his <code>textura.agency/arsenio</code> and his MCP tool "LAYERS". Marketing for a paid product, but the content is genuine and on-topic for UI-Max.</p>
+      <p>Arsenio 的開發者帳號。內容：AI + Claude Opus 5.5 + MCP 高端網頁設計 — 編輯字型、3D 電影感 hero、大量留白。每則貼文的 caption 都是「留言 X 我 DM 你」的行銷漏斗，導流到 <code>textura.agency/arsenio</code> 和他的 MCP 工具「LAYERS」。雖然在賣東西，內容本身很到位。</p>
     </div>
     <div class="gallery">
-      <figure><img src="../references/thearseniodev/arseniodev_01_profile_fullpage.png" alt="thearseniodev profile"><figcaption>01 · profile</figcaption></figure>
-      <figure><img src="../references/thearseniodev/arseniodev_03_grid.png" alt="thearseniodev grid"><figcaption>03 · grid</figcaption></figure>
-      <figure><img src="../references/thearseniodev/arseniodev_04_reel1_Dd9nhiOyrZU.png" alt="reel 1"><figcaption>04 · reel 1</figcaption></figure>
-      <figure><img src="../references/thearseniodev/arseniodev_05_reel2_DchCTyCiNOH.png" alt="reel 2"><figcaption>05 · reel 2</figcaption></figure>
-      <figure><img src="../references/thearseniodev/arseniodev_06_reel3_Dfpt4GoKDRG.png" alt="reel 3"><figcaption>06 · reel 3</figcaption></figure>
+      <a class="frame" href="../references/thearseniodev/arseniodev_04_reel1_Dd9nhiOyrZU.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/thearseniodev/arseniodev_04_reel1_Dd9nhiOyrZU.png" alt="Reel 1"></div>
+        <div class="caption"><span>Reel 1</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/thearseniodev/arseniodev_05_reel2_DchCTyCiNOH.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/thearseniodev/arseniodev_05_reel2_DchCTyCiNOH.png" alt="Reel 2"></div>
+        <div class="caption"><span>Reel 2</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/thearseniodev/arseniodev_06_reel3_Dfpt4GoKDRG.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/thearseniodev/arseniodev_06_reel3_Dfpt4GoKDRG.png" alt="Reel 3"></div>
+        <div class="caption"><span>Reel 3</span><span class="expand">↗ 看原圖</span></div>
+      </a>
     </div>
+    <p class="mute" style="font-size:12px; margin-top:16px;">※ 新一批 reel UI 截圖正在抓取中（每則 reel 內的實際 UI 畫面），完成後會補上。</p>
   </article>
 
   <article class="creator">
     <div class="creator-head">
       <div>
-        <h3>ui.iliasmiah000 <span class="handle">@ui.iliasmiah000 · instagram.com/ui.iliasmiah000</span></h3>
-        <div class="meta-row"><span>8,193 followers</span><span>Founder @helloconfidency</span></div>
+        <h3><a href="https://www.instagram.com/ui.iliasmiah000/" target="_blank" rel="noopener">ui.iliasmiah000</a><span class="handle"><a href="https://www.instagram.com/ui.iliasmiah000/" target="_blank" rel="noopener">@ui.iliasmiah000</a> · instagram.com/ui.iliasmiah000</span></h3>
+        <div class="meta-row"><span>8,193 粉絲</span><span>Founder @helloconfidency</span></div>
       </div>
-      <p>Original SaaS product mocks: dashboards, weekly report emails, revenue/margin tables. No reposts, no watermarks. Useful secondary reference for <em>inside-the-app</em> SaaS UI (admin, reports, tables), as opposed to the landing-page aesthetic Felvra and thearseniodev lead with.</p>
+      <p>原創 SaaS 產品 mock — 儀表板、週報 email、營收/利潤表。無轉貼無浮水印。當作 <em>app 內部</em> SaaS UI（admin 介面、報表、表格）的次要參考很好，跟 Felvra 和 thearseniodev 主打的 landing page 美學互補。</p>
     </div>
     <div class="gallery">
-      <figure><img src="../references/ui.iliasmiah000/iliasmiah_01_profile_fullpage.png" alt="iliasmiah profile"><figcaption>01 · profile</figcaption></figure>
-      <figure><img src="../references/ui.iliasmiah000/iliasmiah_03_grid.png" alt="iliasmiah grid"><figcaption>03 · grid</figcaption></figure>
-      <figure><img src="../references/ui.iliasmiah000/iliasmiah_04_reel1_Df4IlpFhXCF.png" alt="reel 1"><figcaption>04 · reel 1</figcaption></figure>
-      <figure><img src="../references/ui.iliasmiah000/iliasmiah_05_reel2_Df365W6BoUF.png" alt="reel 2"><figcaption>05 · reel 2</figcaption></figure>
-      <figure><img src="../references/ui.iliasmiah000/iliasmiah_06_reel3_Df3tG82BMVl.png" alt="reel 3"><figcaption>06 · reel 3</figcaption></figure>
+      <a class="frame" href="../references/ui.iliasmiah000/iliasmiah_04_reel1_Df4IlpFhXCF.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/ui.iliasmiah000/iliasmiah_04_reel1_Df4IlpFhXCF.png" alt="Reel 1"></div>
+        <div class="caption"><span>Reel 1</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/ui.iliasmiah000/iliasmiah_05_reel2_Df365W6BoUF.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/ui.iliasmiah000/iliasmiah_05_reel2_Df365W6BoUF.png" alt="Reel 2"></div>
+        <div class="caption"><span>Reel 2</span><span class="expand">↗ 看原圖</span></div>
+      </a>
+      <a class="frame" href="../references/ui.iliasmiah000/iliasmiah_06_reel3_Df3tG82BMVl.png" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/ui.iliasmiah000/iliasmiah_06_reel3_Df3tG82BMVl.png" alt="Reel 3"></div>
+        <div class="caption"><span>Reel 3</span><span class="expand">↗ 看原圖</span></div>
+      </a>
     </div>
+    <p class="mute" style="font-size:12px; margin-top:16px;">※ 新一批 reel UI 截圖正在抓取中，完成後會補上。</p>
   </article>
 
 </section>
@@ -854,82 +935,82 @@ footer a:hover { color: var(--accent); }
 <section id="studio">
   <div class="sec-head">
     <div>
-      <div class="sec-num">07 — Studio Deep-Dive</div>
-      <h2>Felvra, up close.</h2>
+      <div class="sec-num">07 — 工作室深度展示</div>
+      <h2><span class="zh">Felvra，近距離看</span></h2>
     </div>
-    <p class="sec-lede">Brazilian studio with a mission-control metaphor and six scroll-driven shipped sites. The reference we'd steal first.</p>
+    <p class="sec-lede">巴西工作室，用任務控制中心的敘事和六個 scroll-driven 上線案例。我們第一個會想抄的參考。</p>
   </div>
 
-  <div class="two-col" style="margin-bottom: 48px;">
-    <div>
-      <h3 class="serif" style="font-size:36px; line-height:1.1; margin-bottom:16px;">"Built to be trusted."</h3>
-      <p style="font-size:15.5px; line-height:1.65;">
-        Homepage hero is the ISS cupola looking down at Earth. Portfolio hero is the NASA Perseverance photo of Jezero Crater, Mars — captioned <em>"Base Felvra · Diário de bordo"</em>. Scroll-locked sections literally descend in altitude: <code>ALTITUDE 408 km</code>, <code>349 km</code>, down until the viewer lands at the contact form over clouds. Numbered steps read <code>01 / IDEIA → 02 / FORMA → 03 / CÓDIGO → 04 / NO AR → 05 / O QUE FAZEMOS</code> like a mission checklist.
+  <div class="felvra-hero">
+    <div class="text">
+      <h3>「Built to be trusted.」</h3>
+      <p>
+        首頁 hero 是國際太空站的 cupola 俯視地球。作品集頁 hero 是 NASA 毅力號拍的 Jezero 隕石坑，標題<em>「Base Felvra · Diário de bordo」</em>（基地 · 航行日誌）。滾動鎖定的區塊字面意義地在「下降高度」：<code>ALTITUDE 408 km</code>、<code>349 km</code>，一路到觀眾「著陸」在雲朵上方的聯絡表單。編號步驟寫著 <code>01 / IDEIA → 02 / FORMA → 03 / CÓDIGO → 04 / NO AR → 05 / O QUE FAZEMOS</code>，像任務清單。
       </p>
-      <p class="mute" style="margin-top: 16px; font-size:13.5px;">
-        The metaphor — <em>build software like launching a mission, land it like a rover</em> — is the single most distinctive thing about the brand. Worth stealing wholesale.
+      <p class="note">
+        這個比喻 — <em>把做軟體當作發射任務，上線像登陸</em> — 是這個品牌最獨特的地方。值得整套偷過來。
       </p>
     </div>
-    <div>
-      <figure class="proj" style="margin: 0;">
-        <img src="../references/felvra-site/01_home_fullpage.png" alt="Felvra homepage full-page">
+    <div class="img-side">
+      <a class="proj" href="https://felvra.com.br" target="_blank" rel="noopener">
+        <div class="img-wrap"><img src="../references/felvra-site/01c_home_hero.png" alt="Felvra 首頁 hero"></div>
         <div class="proj-meta">
           <h4>felvra.com.br</h4>
-          <div class="tagline mute">Homepage · five-step scroll narrative</div>
-          <a href="https://felvra.com.br" target="_blank">Visit ↗</a>
+          <div class="tagline">首頁 hero · ISS cupola 俯視地球</div>
+          <div class="visit">造訪網站 ↗</div>
         </div>
-      </figure>
+      </a>
     </div>
   </div>
 
-  <h3 class="serif" style="font-size:32px; margin-bottom:8px;">Portfolio: IG-feed as portfolio</h3>
-  <p class="mute" style="font-size:13.5px; margin-bottom:20px;"><code>/portfolio</code> is a mirror of their Instagram rendered as native cards — auto-ingests carousels and reels, "Visitar o site" CTA where a live site exists. This is a reusable architecture pattern on its own.</p>
+  <h3 class="serif" style="font-size:32px; margin-bottom:8px;">作品集：IG feed 當作品集</h3>
+  <p class="mute" style="font-size:13.5px; margin-bottom:20px;"><code>/portfolio</code> 是把他們的 Instagram 當作原生卡片渲染出來 — 自動吸入輪播和 reel，有上線網站就配「Visitar o site」CTA。這個架構本身就是個可重用的模式。</p>
 
   <div class="proj-row" style="margin-bottom: 48px;">
-    <figure class="proj" style="margin:0;">
-      <img src="../references/felvra-site/02_portfolio_hero.png" alt="Felvra portfolio hero">
-      <div class="proj-meta"><h4>Base Felvra · Diário de bordo</h4><div class="tagline mute">Portfolio hero on Jezero Crater</div></div>
-    </figure>
-    <figure class="proj" style="margin:0;">
-      <img src="../references/felvra-site/02c_portfolio_feed_mid.png" alt="Felvra portfolio feed">
-      <div class="proj-meta"><h4>Posts novos entram sozinhos</h4><div class="tagline mute">IG-mirror feed with inline carousels + reels</div></div>
-    </figure>
+    <a class="proj" href="../references/felvra-site/02_portfolio_hero.png" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/02_portfolio_hero.png" alt="Felvra portfolio hero"></div>
+      <div class="proj-meta"><h4>Base Felvra · Diário de bordo</h4><div class="tagline">作品集 hero 用 Jezero 隕石坑</div></div>
+    </a>
+    <a class="proj" href="../references/felvra-site/02c_portfolio_feed_mid.png" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/02c_portfolio_feed_mid.png" alt="Felvra portfolio feed"></div>
+      <div class="proj-meta"><h4>Posts novos entram sozinhos</h4><div class="tagline">IG-mirror feed 含輪播 + reel</div></div>
+    </a>
   </div>
 
-  <h3 class="serif" style="font-size:32px; margin-bottom:8px;">Six shipped sites, six scroll set-pieces</h3>
-  <p class="mute" style="font-size:13.5px; margin-bottom:20px;">Every one of their live deployments hangs on a bespoke scroll-driven cinematic moment. Not mockups — production proofs.</p>
+  <h3 class="serif" style="font-size:32px; margin-bottom:8px;">六個上線案例，六個 scroll 戲碼</h3>
+  <p class="mute" style="font-size:13.5px; margin-bottom:20px;">每個上線案例都掛在一個量身訂做的 scroll-driven 電影感時刻。不是 mockup — 是上線正式運作的網站。</p>
 
   <div class="proj-row">
-    <figure class="proj">
-      <img src="../references/felvra-site/05_project_bruto_hero.png" alt="Bruto hamburgueria">
-      <div class="proj-meta"><h4>Bruto</h4><div class="tagline">Hamburgueria de autor — "burger falls onto plate" scroll sequence, horizontal menu rail, jet-black bg + cream serif + vermilion accent</div><a href="https://bruto-burger-nu.vercel.app" target="_blank">bruto-burger-nu.vercel.app ↗</a></div>
-    </figure>
-    <figure class="proj">
-      <img src="../references/felvra-site/06_project_stoflex_hero.png" alt="Stoflex 3D configurator">
-      <div class="proj-meta"><h4>Stoflex</h4><div class="tagline">Fábrica de estofados — 3D sofa configurator, cream/sand canvas + hand-drawn italic serif wordmark, "Entrar na sala" entry gate</div><a href="https://stoflex.vercel.app" target="_blank">stoflex.vercel.app ↗</a></div>
-    </figure>
-  </div>
-
-  <div class="proj-row">
-    <figure class="proj">
-      <img src="../references/felvra-site/07_project_fulordekju_hero.png" alt="Fulor de Kjú restaurante">
-      <div class="proj-meta"><h4>Fulor de Kjú</h4><div class="tagline">Restaurante amazônico ilustrado — forest green + bone cream + vermilion CTA, western/circus-style display serif, illustrated dinner scene</div><a href="https://fulordekju.vercel.app" target="_blank">fulordekju.vercel.app ↗</a></div>
-    </figure>
-    <figure class="proj">
-      <img src="../references/felvra-site/08_project_megacapotaria_hero.png" alt="Mega Capotaria Náutica">
-      <div class="proj-meta"><h4>Mega Capotaria Náutica</h4><div class="tagline">Capotaria náutica — hero video of a 3D lancha arriving at pier, marine palette</div><a href="https://megacapotarianautica.vercel.app" target="_blank">megacapotarianautica.vercel.app ↗</a></div>
-    </figure>
+    <a class="proj" href="https://bruto-burger-nu.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/05_project_bruto_hero.png" alt="Bruto 漢堡"></div>
+      <div class="proj-meta"><h4>Bruto</h4><div class="tagline">作者漢堡店 — 「漢堡掉落到盤子裡」的 scroll 動畫、橫向菜單條、純黑底 + 米白 serif + 朱砂紅</div><div class="visit">bruto-burger-nu.vercel.app ↗</div></div>
+    </a>
+    <a class="proj" href="https://stoflex.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/06_project_stoflex_hero.png" alt="Stoflex 3D"></div>
+      <div class="proj-meta"><h4>Stoflex</h4><div class="tagline">沙發工廠 — 3D 沙發配置器，米沙底 + 手繪義式斜體 serif、「Entrar na sala」入場門</div><div class="visit">stoflex.vercel.app ↗</div></div>
+    </a>
   </div>
 
   <div class="proj-row">
-    <figure class="proj">
-      <img src="../references/felvra-site/09_project_amparra_hero.png" alt="Amparra SaaS for clinics">
-      <div class="proj-meta"><h4>Amparra</h4><div class="tagline">SaaS para clínicas — deep navy + warm yellow window lights + teal, 3D isometric clinic that scrolls through a working day</div><a href="https://amparra.vercel.app" target="_blank">amparra.vercel.app ↗</a></div>
-    </figure>
-    <figure class="proj">
-      <img src="../references/felvra-site/10_project_esquadrifacio_hero.png" alt="Esquadrifácio institutional">
-      <div class="proj-meta"><h4>Esquadrifácio</h4><div class="tagline">Site institucional alumínio/esquadrias — midnight navy + teal + cream, "F" with ruler ticks, GPS coord <code>[21° 03' S 49° 41' O]</code> as decorative micro-copy</div><a href="https://esquadrifacio.vercel.app" target="_blank">esquadrifacio.vercel.app ↗</a></div>
-    </figure>
+    <a class="proj" href="https://fulordekju.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/07_project_fulordekju_hero.png" alt="Fulor de Kjú"></div>
+      <div class="proj-meta"><h4>Fulor de Kjú</h4><div class="tagline">亞馬遜餐廳插畫風 — 森林綠 + 骨白 + 朱砂紅 CTA，西部/馬戲團風顯示 serif，插畫晚餐場景</div><div class="visit">fulordekju.vercel.app ↗</div></div>
+    </a>
+    <a class="proj" href="https://megacapotarianautica.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/08_project_megacapotaria_hero.png" alt="Mega Capotaria Náutica"></div>
+      <div class="proj-meta"><h4>Mega Capotaria Náutica</h4><div class="tagline">船舶包覆業者 — hero 影片是 3D 遊艇抵達碼頭，海洋配色</div><div class="visit">megacapotarianautica.vercel.app ↗</div></div>
+    </a>
+  </div>
+
+  <div class="proj-row">
+    <a class="proj" href="https://amparra.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/09_project_amparra_hero.png" alt="Amparra 診所 SaaS"></div>
+      <div class="proj-meta"><h4>Amparra</h4><div class="tagline">診所管理 SaaS — 深海軍藍 + 暖黃窗燈 + 青色，3D 等距診所隨工作日平移</div><div class="visit">amparra.vercel.app ↗</div></div>
+    </a>
+    <a class="proj" href="https://esquadrifacio.vercel.app" target="_blank" rel="noopener">
+      <div class="img-wrap"><img src="../references/felvra-site/10_project_esquadrifacio_hero.png" alt="Esquadrifácio"></div>
+      <div class="proj-meta"><h4>Esquadrifácio</h4><div class="tagline">鋁窗建材官網 — 午夜藍 + 青 + 米白，有尺規刻度的「F」logo，GPS 座標 <code>[21° 03' S 49° 41' O]</code> 當裝飾微文字</div><div class="visit">esquadrifacio.vercel.app ↗</div></div>
+    </a>
   </div>
 
 </section>
@@ -937,46 +1018,46 @@ footer a:hover { color: var(--accent); }
 <section id="tools">
   <div class="sec-head">
     <div>
-      <div class="sec-num">08 — Open Source Tools</div>
-      <h2>What we installed. What's pending.</h2>
+      <div class="sec-num">08 — 開源工具</div>
+      <h2><span class="zh">裝了什麼。待裝什麼</span></h2>
     </div>
-    <p class="sec-lede">The reference repos sit in <code>tools/</code>. Reproduce with <code>scripts/clone-refs.sh</code>. See <code>INSTALL.md</code> for the plugin commands you need to run manually.</p>
+    <p class="sec-lede">參考用的 repo 放在 <code>tools/</code>。用 <code>scripts/clone-refs.sh</code> 一鍵重建。<code>INSTALL.md</code> 寫了你要手動跑的 plugin 指令。</p>
   </div>
 
   <div class="two-col">
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Installed</h3>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">已裝</h3>
       <table class="tbl">
-        <thead><tr><th>Name</th><th>What it does</th></tr></thead>
+        <thead><tr><th>名稱</th><th>功能</th></tr></thead>
         <tbody>
-          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank">dimensional-drawing</a></td><td>Apple-style monochrome technical drawing of any UI component. Already copied to <code>~/.claude/skills/</code>.</td></tr>
-          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank">dimensional-drawing-motion</a></td><td>Turns a finished sheet into a ~10 s motion film.</td></tr>
-          <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank">anthropic/design-critique</a></td><td>First-party structured design feedback (usability / hierarchy / consistency / a11y). Clone + see INSTALL.md.</td></tr>
-          <tr><td><a href="https://github.com/superdesigndev/superdesign" target="_blank">superdesign</a></td><td>Current best-in-class "AI product designer" skill. Baseline to beat.</td></tr>
-          <tr><td><a href="https://github.com/gnurio/refactoring-ui-plugin" target="_blank">refactoring-ui-plugin</a></td><td>Score a design against the 10 Refactoring UI heuristics.</td></tr>
-          <tr><td><a href="https://github.com/educlopez/ui-craft" target="_blank">ui-craft</a></td><td>Anti-slop design quality system (spec-driven + review agents + MCP quality gates).</td></tr>
-          <tr><td><a href="https://github.com/squizai/CC_skillz_marketplace" target="_blank">squizai CC_skillz</a></td><td>UI components / a11y / testing / design — multi-plugin marketplace.</td></tr>
-          <tr><td><a href="https://github.com/jnsahaj/tweakcn" target="_blank">tweakcn</a></td><td>shadcn theme visual editor; exports CSS vars.</td></tr>
-          <tr><td><a href="https://github.com/abi/screenshot-to-code" target="_blank">screenshot-to-code</a></td><td>Reference prompts for vision → UI.</td></tr>
-          <tr><td><a href="https://github.com/stackblitz/bolt.new" target="_blank">bolt.new</a></td><td>Reference prompts for running agent UI generation.</td></tr>
+          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener">dimensional-drawing</a></td><td>把任何 UI 元件變成 Apple 風格的黑白技術圖。已 cp 到 <code>~/.claude/skills/</code>。</td></tr>
+          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener">dimensional-drawing-motion</a></td><td>把完成的技術圖變成約 10 秒的動畫。</td></tr>
+          <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropic/design-critique</a></td><td>第一方結構化設計回饋（可用性 / 層級 / 一致性 / a11y）。已 clone，詳見 INSTALL.md。</td></tr>
+          <tr><td><a href="https://github.com/superdesigndev/superdesign" target="_blank" rel="noopener">superdesign</a></td><td>目前最接近「AI 產品設計師」的 skill。我們要超越的 baseline。</td></tr>
+          <tr><td><a href="https://github.com/gnurio/refactoring-ui-plugin" target="_blank" rel="noopener">refactoring-ui-plugin</a></td><td>對照 Refactoring UI 十條啟發式評分。</td></tr>
+          <tr><td><a href="https://github.com/educlopez/ui-craft" target="_blank" rel="noopener">ui-craft</a></td><td>Anti-slop 設計品質系統（spec-driven + review agent + MCP quality gates）。</td></tr>
+          <tr><td><a href="https://github.com/squizai/CC_skillz_marketplace" target="_blank" rel="noopener">squizai CC_skillz</a></td><td>UI 元件 / a11y / testing / 設計 — 多 plugin marketplace。</td></tr>
+          <tr><td><a href="https://github.com/jnsahaj/tweakcn" target="_blank" rel="noopener">tweakcn</a></td><td>shadcn 主題視覺編輯器，匯出 CSS 變數。</td></tr>
+          <tr><td><a href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">screenshot-to-code</a></td><td>截圖 → UI 的 prompt 參考。</td></tr>
+          <tr><td><a href="https://github.com/stackblitz/bolt.new" target="_blank" rel="noopener">bolt.new</a></td><td>可執行代理人做 UI 的 prompt 參考。</td></tr>
         </tbody>
       </table>
 
-      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">npm packages</h3>
+      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">npm 套件</h3>
       <table class="tbl">
         <tbody>
-          <tr><td><a href="https://styledictionary.com" target="_blank">style-dictionary</a></td><td class="mute">Design-token transformer (W3C DTCG 2025.10)</td></tr>
-          <tr><td><a href="https://github.com/dequelabs/axe-core" target="_blank">@axe-core/playwright</a></td><td class="mute">Accessibility self-check</td></tr>
-          <tr><td><a href="https://cva.style" target="_blank">class-variance-authority</a></td><td class="mute">Component variant API</td></tr>
-          <tr><td><a href="https://github.com/dcastil/tailwind-merge" target="_blank">tailwind-merge</a></td><td class="mute">Tailwind className conflict merge</td></tr>
-          <tr><td><a href="https://github.com/lukeed/clsx" target="_blank">clsx</a></td><td class="mute">Conditional className composition</td></tr>
+          <tr><td><a href="https://styledictionary.com" target="_blank" rel="noopener">style-dictionary</a></td><td class="mute">設計 token 轉換（W3C DTCG 2025.10）</td></tr>
+          <tr><td><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">@axe-core/playwright</a></td><td class="mute">無障礙自檢</td></tr>
+          <tr><td><a href="https://cva.style" target="_blank" rel="noopener">class-variance-authority</a></td><td class="mute">元件變體 API</td></tr>
+          <tr><td><a href="https://github.com/dcastil/tailwind-merge" target="_blank" rel="noopener">tailwind-merge</a></td><td class="mute">Tailwind className 衝突合併</td></tr>
+          <tr><td><a href="https://github.com/lukeed/clsx" target="_blank" rel="noopener">clsx</a></td><td class="mute">條件式 className 組合</td></tr>
         </tbody>
       </table>
     </div>
 
     <div>
-      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">Pending (manual)</h3>
-      <p class="mute" style="font-size:13.5px; margin-bottom:12px;">Need to be installed from inside Claude Code TUI — see <code>INSTALL.md</code>.</p>
+      <h3 class="serif" style="font-size:28px; margin-bottom:12px;">待裝（需手動）</h3>
+      <p class="mute" style="font-size:13.5px; margin-bottom:12px;">要在 Claude Code TUI 內安裝 — 詳見 <code>INSTALL.md</code>。</p>
       <table class="tbl">
         <tbody>
           <tr><td>design-critique</td><td>/plugin install</td></tr>
@@ -985,23 +1066,23 @@ footer a:hover { color: var(--accent); }
           <tr><td>ui-craft</td><td>/plugin install</td></tr>
           <tr><td>squizai suite</td><td>/plugin install</td></tr>
           <tr><td>shadcn MCP</td><td><code>pnpm dlx shadcn@latest mcp init</code></td></tr>
-          <tr><td>Framelink Figma MCP</td><td>edit <code>~/.claude/mcp.json</code> — needs free Figma API token</td></tr>
-          <tr><td>Deque Axe MCP</td><td>request access at deque.com/axe/mcp</td></tr>
+          <tr><td>Framelink Figma MCP</td><td>編輯 <code>~/.claude/mcp.json</code> — 需免費 Figma API token</td></tr>
+          <tr><td>Deque Axe MCP</td><td>申請 deque.com/axe/mcp</td></tr>
         </tbody>
       </table>
 
-      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">Reference galleries</h3>
+      <h3 class="serif" style="font-size:28px; margin:36px 0 12px;">參考靈感 gallery</h3>
       <table class="tbl">
         <tbody>
-          <tr><td>Awwwards SOTD</td><td><a href="https://www.awwwards.com/sites_of_the_day/" target="_blank">awwwards.com</a></td></tr>
-          <tr><td>Mobbin</td><td><a href="https://mobbin.com" target="_blank">mobbin.com</a></td></tr>
-          <tr><td>Lapa Ninja</td><td><a href="https://www.lapa.ninja" target="_blank">lapa.ninja</a></td></tr>
-          <tr><td>Godly</td><td><a href="https://godly.website" target="_blank">godly.website</a></td></tr>
-          <tr><td>SiteInspire</td><td><a href="https://www.siteinspire.com" target="_blank">siteinspire.com</a></td></tr>
-          <tr><td>SaaS Frame</td><td><a href="https://www.saasframe.io" target="_blank">saasframe.io</a></td></tr>
-          <tr><td>Landbook</td><td><a href="https://land-book.com" target="_blank">land-book.com</a></td></tr>
-          <tr><td>Httpster</td><td><a href="https://httpster.net" target="_blank">httpster.net</a></td></tr>
-          <tr><td>Refero</td><td><a href="https://refero.design" target="_blank">refero.design</a></td></tr>
+          <tr><td>Awwwards SOTD</td><td><a href="https://www.awwwards.com/sites_of_the_day/" target="_blank" rel="noopener">awwwards.com</a></td></tr>
+          <tr><td>Mobbin</td><td><a href="https://mobbin.com" target="_blank" rel="noopener">mobbin.com</a></td></tr>
+          <tr><td>Lapa Ninja</td><td><a href="https://www.lapa.ninja" target="_blank" rel="noopener">lapa.ninja</a></td></tr>
+          <tr><td>Godly</td><td><a href="https://godly.website" target="_blank" rel="noopener">godly.website</a></td></tr>
+          <tr><td>SiteInspire</td><td><a href="https://www.siteinspire.com" target="_blank" rel="noopener">siteinspire.com</a></td></tr>
+          <tr><td>SaaS Frame</td><td><a href="https://www.saasframe.io" target="_blank" rel="noopener">saasframe.io</a></td></tr>
+          <tr><td>Landbook</td><td><a href="https://land-book.com" target="_blank" rel="noopener">land-book.com</a></td></tr>
+          <tr><td>Httpster</td><td><a href="https://httpster.net" target="_blank" rel="noopener">httpster.net</a></td></tr>
+          <tr><td>Refero</td><td><a href="https://refero.design" target="_blank" rel="noopener">refero.design</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -1011,19 +1092,19 @@ footer a:hover { color: var(--accent); }
 <section id="open">
   <div class="sec-head">
     <div>
-      <div class="sec-num">09 — Open Questions</div>
-      <h2>What we still need to decide.</h2>
+      <div class="sec-num">09 — 開放問題</div>
+      <h2><span class="zh">還要決定的事</span></h2>
     </div>
   </div>
 
   <div class="open-q">
-    <span class="q-id">Q1</span><span class="q-text">授權採用哪個（MIT / Apache 2.0 / 專案內部用）？</span><span class="q-state open">OPEN</span>
-    <span class="q-id">Q2</span><span class="q-text">要不要公開到 GitHub？</span><span class="q-state open">OPEN</span>
+    <span class="q-id">Q1</span><span class="q-text">授權採用哪個（MIT / Apache 2.0 / 專案內部用）？</span><span class="q-state open">待定</span>
+    <span class="q-id">Q2</span><span class="q-text">要不要公開到 GitHub？</span><span class="q-state open">待定</span>
     <span class="q-id">Q3</span><span class="q-text">Figma Dev seat 要付費開？</span><span class="q-state done">✓ 不開，用 Framelink</span>
     <span class="q-id">Q4</span><span class="q-text">目標框架：只做 React 系，還是 Vue/Svelte/Solid 也做？</span><span class="q-state done">✓ 四個都做</span>
     <span class="q-id">Q5</span><span class="q-text">持續改善 eval：每次生成都跑？</span><span class="q-state done">✓ on-demand 才跑</span>
-    <span class="q-id">Q6</span><span class="q-text">設計 token source of truth：Figma-first vs code-first？</span><span class="q-state done">✓ code-first</span>
-    <span class="q-id">Q7</span><span class="q-text">UI-Max 範例：中性色 vs 全部搜集？</span><span class="q-state done">✓ 全部搜集</span>
+    <span class="q-id">Q6</span><span class="q-text">設計 token 唯一真實來源：Figma-first 或 code-first？</span><span class="q-state done">✓ code-first</span>
+    <span class="q-id">Q7</span><span class="q-text">UI-Max 範例：中性色或全部蒐集？</span><span class="q-state done">✓ 全部蒐集</span>
   </div>
 </section>
 
@@ -1033,8 +1114,8 @@ footer a:hover { color: var(--accent); }
     <div class="mono" style="margin-top:4px;">Phase 0 · 研究 · 2026-11-18</div>
   </div>
   <div style="text-align:right;">
-    <div>Maintainer: hank2636</div>
-    <div class="mono">86 reference captures · 23 styles · 4 creators</div>
+    <div>維護者：hank2636</div>
+    <div class="mono">86 張參考截圖 · 23 種風格 · 4 位創作者</div>
   </div>
 </footer>
 
