@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI-Max 型錄</title>
 <meta name="description" content="版型、元件、字型、動畫的設計型錄。點選想要的項目，組成給 AI 的提示詞。">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Noto+Sans+TC:wght@400..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -116,7 +120,16 @@ button { font: inherit; color: inherit; }
 .app { margin-left: 96px; padding: 0 24px 160px 0; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 16px 0 12px; background: var(--surface); }
 .topbar h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; white-space: nowrap; }
-.topbar h1 b { font-weight: 800; color: var(--primary); }
+.topbar h1 b { font-weight: 800; color: var(--on-surface); letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { display: block; height: 32px; width: auto; }
+.brand-mark--on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark--on-light { display: none; }
+  :root:not([data-theme="light"]) .brand-mark--on-dark { display: block; }
+}
+:root[data-theme="dark"] .brand-mark--on-light { display: none; }
+:root[data-theme="dark"] .brand-mark--on-dark { display: block; }
 .searchbar {
   flex: 1; max-width: 720px; height: 56px; margin-left: auto;
   display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px;
@@ -336,9 +349,10 @@ input[type="range"] { accent-color: var(--primary); }
   .rail-nav { flex-direction: row; width: 100%; justify-content: space-around; }
   .rail-ind { width: 64px; }
   .app { margin-left: 0; padding: 0 12px 200px; }
-  .topbar { padding: 12px 0 8px; gap: 12px; }
-  .topbar h1 { font-size: 18px; }
-  .searchbar { height: 48px; }
+  .topbar { flex-wrap: wrap; padding: 12px 0 8px; gap: 10px 12px; }
+  .topbar h1 { font-size: 18px; white-space: normal; }
+  .brand-mark { height: 28px; }
+  .searchbar { flex-basis: 100%; height: 48px; }
   .searchbar kbd { display: none; }
   .sec { padding: 20px 16px 20px; border-radius: var(--shape-xl); }
   .sec-shape { width: 56px; height: 56px; }
@@ -379,7 +393,11 @@ input[type="range"] { accent-color: var(--primary); }
 
 <div class="app">
   <header class="topbar">
-    <h1><b>UI-Max</b> 型錄</h1>
+    <h1 class="brand">
+      <img class="brand-mark brand-mark--on-light" src="assets/logo-mark.png" alt="" width="49" height="32">
+      <img class="brand-mark brand-mark--on-dark" src="assets/logo-mark-light.png" alt="" width="49" height="32">
+      <span><b>UI-Max</b> 讓你的 AI 懂你要的設計</span>
+    </h1>
     <label class="searchbar">
       <span class="ms">search</span>
       <input id="q" type="search" placeholder="搜尋版型、元件、字型、動畫" aria-label="搜尋型錄">
