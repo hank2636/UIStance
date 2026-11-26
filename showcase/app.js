@@ -1,6 +1,5 @@
 (() => {
   const DATA = window.UIMAX;
-  const REPO = '/home/hank/UI-Max';
   const STORE_KEY = 'uimax-catalog-v1';
 
   const KINDS = {
@@ -35,7 +34,6 @@
   };
   const icon = (name, fill) => el('span', { class: `ms${fill ? ' fill' : ''}`, 'aria-hidden': 'true' }, name);
 
-  // ---------- M3 Expressive 造型形狀 ----------
   const SHAPES = {
     cookie:   { n: 9,  a: 0.075 },
     cookie12: { n: 12, a: 0.06 },
@@ -68,7 +66,6 @@
   }
   const COOKIE = shapePath('cookie');
 
-  // ---------- 狀態 ----------
   const store = {
     read() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } },
     write(state) { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} },
@@ -84,7 +81,6 @@
   }
   document.head.append(el('style', { id: 'catalog-css' }, [...DATA.components, ...DATA.motions].map(x => x.css).join('\n')));
 
-  // ---------- 卡片 ----------
   const searchText = (...parts) => parts.filter(Boolean).join(' ').toLowerCase();
 
   const body = (id, { name, zh, desc, spec = [] }) => el('div', {
@@ -187,7 +183,6 @@
   }
   for (const node of $$('[data-count]')) node.textContent = KINDS[node.dataset.count].items.length;
 
-  // ---------- 篩選 ----------
   const active = {};
   for (const box of $$('[data-chips]')) {
     const kind = box.dataset.chips;
@@ -239,7 +234,6 @@
   }, { rootMargin: '-30% 0px -65% 0px' });
   ['templates', 'components', 'fonts', 'motions'].forEach(id => io.observe(document.getElementById(id)));
 
-  // ---------- 深淺色 ----------
   const themeBtn = $('#theme');
   const isDark = () => document.documentElement.dataset.theme
     ? document.documentElement.dataset.theme === 'dark'
@@ -253,7 +247,6 @@
   });
   syncThemeIcon();
 
-  // ---------- 字型試排 ----------
   $('#font-text').addEventListener('input', e => {
     typeText = e.target.value.trim() ? e.target.value : '';
     for (const n of $$('.specimen .line')) n.textContent = sampleFor(!!n.dataset.cjk);
@@ -266,7 +259,6 @@
   sizeIn.addEventListener('input', applySize);
   applySize();
 
-  // ---------- 大圖與規格 ----------
   const dlg = $('#lightbox');
   const openDialog = t => {
     $('img', dlg).src = t.image;
@@ -290,7 +282,6 @@
     if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
   });
 
-  // ---------- 選取 ----------
   const toggle = id => {
     const i = selected.indexOf(id);
     if (i === -1) selected.push(id); else selected.splice(i, 1);
@@ -322,7 +313,6 @@
     if (node && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(node.dataset.pick); }
   });
 
-  // ---------- 提示詞 ----------
   const repoPath = p => (p.startsWith('../') ? p.slice(3) : `showcase/${p}`);
   const PROMPT = [
     {
@@ -357,7 +347,7 @@
     const lines = [
       `我要做：${need.trim() || 'xx 管理系統的網頁，桌機、手機、平板都要'}`,
       '',
-      `請用 UI-Max 設計庫裡我挑好的項目來做。UI-Max 在 ${REPO}，每個項目的完整資料（說明、設計規格、參考圖、HTML/CSS 程式碼）都在 showcase/catalog.js，用下面的 id 查；做之前先打開參考圖看過。`,
+      `請用 UIStance 設計庫（專案資料夾 UI-Max）裡我挑好的項目來做。每個項目的完整資料（說明、設計規格、參考圖、HTML/CSS 程式碼）都在 UIStance 的 showcase/catalog.js，用下面的 id 查；做之前先打開參考圖看過。`,
     ];
     for (const sec of PROMPT) {
       const items = selected.map(id => byId.get(id)).filter(x => sec.kinds.includes(x.kind)).map(x => x.item);
@@ -408,7 +398,6 @@
     notify(msg);
   }
 
-  // ---------- 元件互動（對應 catalog 的 behavior） ----------
   const setSingle = (group, target, attr) => { for (const b of group) b.setAttribute(attr, String(b === target)); };
   document.addEventListener('click', e => {
     const t = e.target;
