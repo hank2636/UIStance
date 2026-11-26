@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="UIStance" width="150">
+  <img src="assets/logo-card.png" alt="UIStance" width="150">
 </p>
 
 <h1 align="center">UIStance</h1>
