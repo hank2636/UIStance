@@ -1,1901 +1,425 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UI-Max</title>
-<meta name="description" content="給 AI 寫 UI 用的工作參考庫 — 風格、元件、配色、字型、動效，以及值得研究的創作者。">
+<title>UI-Max 型錄</title>
+<meta name="description" content="版型、元件、字型、動畫的設計型錄。勾選想要的項目，組成給 AI 的提示詞。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+TC:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
-  --bg: #FBFBFA;
-  --ink: #1C1F2A;
-  --ink-2: #3B4050;
-  --muted: #5F6575;
-  --line: rgb(28 31 42 / 0.07);
-  --line-strong: rgb(28 31 42 / 0.12);
-
-  --lav: #8B7CF6;
-  --lav-ink: #5644C9;
-  --lav-tint: #F2EFFE;
-  --mint: #3CB98F;
-  --mint-ink: #19734F;
-  --mint-tint: #E5F6EE;
-  --apri: #F49A64;
-  --apri-ink: #A84B1C;
-  --apri-tint: #FEEFE4;
-  --slate-tint: #F0F1F4;
-
-  --glass: rgb(255 255 255 / 0.62);
-  --glass-strong: rgb(255 255 255 / 0.78);
-  --glass-edge: rgb(255 255 255 / 0.85);
-  --blur: blur(18px) saturate(150%);
-
-  --shadow-sm: 0 1px 2px rgb(28 31 42 / 0.04), 0 2px 8px rgb(28 31 42 / 0.03);
-  --shadow-md: 0 1px 2px rgb(28 31 42 / 0.04), 0 8px 24px -6px rgb(28 31 42 / 0.08), 0 24px 48px -24px rgb(28 31 42 / 0.10);
-  --shadow-lg: 0 2px 4px rgb(28 31 42 / 0.04), 0 14px 32px -8px rgb(28 31 42 / 0.12), 0 32px 64px -28px rgb(28 31 42 / 0.16);
-
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
-  --r-xl: 22px;
-
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
-  --t-micro: 160ms;
-  --t-trans: 280ms;
-
-  --font: "Inter", "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
-
-  --max: 1280px;
+  --bg: #F6F6F4;
+  --surface: #FFFFFF;
+  --surface-2: #F0F0EE;
+  --ink: #18181B;
+  --ink-2: #3F3F46;
+  --muted: #6B6B73;
+  --line: #E4E4E2;
+  --line-strong: #D0D0CC;
+  --accent: #3D5AFE;
+  --accent-ink: #2A3FD0;
+  --accent-tint: #ECEFFF;
+  --sel: #3D5AFE;
+  --stage: #FAFAF9;
+  --shadow: 0 1px 2px rgb(0 0 0/.04), 0 8px 24px -12px rgb(0 0 0/.12);
+  --shadow-lg: 0 2px 6px rgb(0 0 0/.06), 0 24px 60px -20px rgb(0 0 0/.28);
+  --radius: 14px;
+  --sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111113;
+    --surface: #1A1A1D;
+    --surface-2: #232327;
+    --ink: #F4F4F5;
+    --ink-2: #D4D4D8;
+    --muted: #A1A1AA;
+    --line: #2C2C31;
+    --line-strong: #3A3A40;
+    --accent: #7B8CFF;
+    --accent-ink: #A8B3FF;
+    --accent-tint: #23264A;
+    --sel: #7B8CFF;
+    --stage: #F4F4F2;
+    --shadow: 0 1px 2px rgb(0 0 0/.3), 0 8px 24px -12px rgb(0 0 0/.6);
+    --shadow-lg: 0 2px 6px rgb(0 0 0/.4), 0 24px 60px -20px rgb(0 0 0/.8);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111113;
+  --surface: #1A1A1D;
+  --surface-2: #232327;
+  --ink: #F4F4F5;
+  --ink-2: #D4D4D8;
+  --muted: #A1A1AA;
+  --line: #2C2C31;
+  --line-strong: #3A3A40;
+  --accent: #7B8CFF;
+  --accent-ink: #A8B3FF;
+  --accent-tint: #23264A;
+  --sel: #7B8CFF;
+  --stage: #F4F4F2;
+  --shadow: 0 1px 2px rgb(0 0 0/.3), 0 8px 24px -12px rgb(0 0 0/.6);
+  --shadow-lg: 0 2px 6px rgb(0 0 0/.4), 0 24px 60px -20px rgb(0 0 0/.8);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
 body {
   margin: 0;
-  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.6;
+  font: 15px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv11","ss01";
 }
-a { color: inherit; text-decoration: none; transition: color var(--t-micro) var(--ease-std); }
-a:hover { color: var(--lav-ink); }
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-:where(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--lav-ink);
-  outline-offset: 2px;
-  border-radius: 4px;
+/* ---------- 頂列 ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 20px;
+  height: 60px; padding: 0 24px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--line);
 }
+.brand { display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; text-decoration: none; }
+.brand small { font-weight: 500; font-size: 13px; color: var(--muted); }
+.secnav { display: flex; gap: 2px; }
+.secnav a {
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+}
+.secnav a:hover { background: var(--surface-2); }
+.secnav a span { margin-left: 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.search {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  width: min(300px, 32vw); padding: 7px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted);
+}
+.search:focus-within { border-color: var(--line-strong); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 14px var(--sans); color: var(--ink); }
+.search kbd { font: 11px var(--mono); padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); }
 
-code { font-family: var(--mono); font-size: 0.88em; background: var(--slate-tint); padding: 1px 6px; border-radius: 4px; color: var(--ink-2); }
+/* ---------- 區塊 ---------- */
+main { max-width: 1440px; margin: 0 auto; padding: 8px 24px 160px; }
+.sec { padding-top: 40px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.sec-head h2 span { margin-left: 8px; font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sec-head p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filters button {
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); font-size: 13px; color: var(--ink-2); cursor: pointer;
+}
+.filters button:hover { border-color: var(--line-strong); }
+.filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.empty-note { padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 
-/* Ambient background orbs — the signature of this design */
-.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.ambient span {
-  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55;
-}
-.ambient .a1 { width: 520px; height: 520px; left: -140px; top: -160px; background: #E6E0FF; }
-.ambient .a2 { width: 460px; height: 460px; right: -120px; top: 180px; background: #D9F3E7; }
-.ambient .a3 { width: 420px; height: 420px; left: 32%; bottom: -220px; background: #FFE6D4; }
-.ambient .a4 { width: 380px; height: 380px; right: 10%; top: 1200px; background: #F2EFFE; }
+.grid { display: grid; gap: 14px; }
+.grid--tpl { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid--cmp { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid--font { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.grid--mo { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 
-.glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgb(255 255 255 / 0.94); }
-}
-
-/* Topbar */
-.topbar { position: sticky; top: 0; z-index: 40; }
-.topbar-inner {
-  max-width: var(--max); margin: 0 auto;
-  display: flex; align-items: center; gap: 24px;
-  padding: 12px 28px;
-}
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; flex: none; }
-.brand-mark {
-  display: grid; place-items: center;
-  width: 32px; height: 32px; border-radius: 10px;
-  background: var(--lav-tint); color: var(--lav-ink); font-size: 15px; font-weight: 700;
-}
-.nav { display: flex; gap: 2px; flex-wrap: wrap; }
-.nav a {
-  padding: 7px 12px; border-radius: 999px;
-  color: var(--muted); font-size: 14px; font-weight: 500;
-  transition: background-color var(--t-micro) var(--ease-std), color var(--t-micro) var(--ease-std);
-}
-.nav a:hover { background: rgb(28 31 42 / 0.04); color: var(--ink); }
-.topbar-meta { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
-.live-dot {
-  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--mint); box-shadow: 0 0 0 3px var(--mint-tint);
-  margin-right: 6px; vertical-align: 1px;
-}
-
-/* Hero */
-.hero {
-  max-width: var(--max); margin: 0 auto;
-  padding: 72px 28px 56px;
-}
-.eyebrow { font-size: 13px; color: var(--muted); margin: 0 0 12px; display: inline-flex; align-items: center; gap: 8px; }
-.hero h1 {
-  margin: 0 0 20px;
-  font-size: clamp(42px, 7vw, 76px);
-  line-height: 1.05;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-}
-.hero h1 em { font-style: normal; color: var(--lav-ink); }
-.hero .lede {
-  margin: 0;
-  font-size: clamp(17px, 2vw, 20px); line-height: 1.55; color: var(--ink-2);
-  max-width: 56ch;
-}
-
-/* KPI row */
-.kpis {
-  max-width: var(--max); margin: 36px auto 0; padding: 0 28px;
-  display: grid; gap: 18px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.kpi {
-  position: relative; overflow: hidden; isolation: isolate;
-  border-radius: var(--r-xl);
-  padding: 20px 22px 18px;
-  display: flex; flex-direction: column; gap: 10px;
-  min-height: 130px;
-}
-.kpi::before {
-  content: ""; position: absolute; width: 180px; height: 180px; right: -70px; top: -90px;
-  border-radius: 50%; background: var(--accent-tint); opacity: 0.9; z-index: -1;
-}
-.kpi[data-accent="lav"]  { --accent: var(--lav);  --accent-ink: var(--lav-ink);  --accent-tint: var(--lav-tint); }
-.kpi[data-accent="mint"] { --accent: var(--mint); --accent-ink: var(--mint-ink); --accent-tint: var(--mint-tint); }
-.kpi[data-accent="apri"] { --accent: var(--apri); --accent-ink: var(--apri-ink); --accent-tint: var(--apri-tint); }
-.kpi[data-accent="slate"] { --accent: #8A90A0; --accent-ink: var(--ink-2); --accent-tint: var(--slate-tint); }
-.kpi-top { display: flex; align-items: center; justify-content: space-between; }
-.kpi-label { font-size: 13.5px; color: var(--muted); font-weight: 500; }
-.kpi-icon {
-  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
-  background: var(--accent-tint); color: var(--accent-ink); font-size: 16px; font-weight: 700;
-}
-.kpi-value {
-  font-size: 34px; line-height: 1; font-weight: 650; letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums; color: var(--ink);
-}
-.kpi-value small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
-
-/* Section */
-section { max-width: var(--max); margin: 72px auto 0; padding: 0 28px; scroll-margin-top: 72px; }
-section:last-of-type { padding-bottom: 72px; }
-.sec-head {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-.sec-head .sec-eyebrow { font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
-.sec-head h2 {
-  margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1;
-  font-weight: 650; letter-spacing: -0.02em;
-}
-.sec-head .sec-lede {
-  font-size: 15px; line-height: 1.6; color: var(--ink-2);
-  max-width: 48ch; margin: 0;
-}
-
-/* Style cards — with image */
-.styles-grid {
-  display: grid; gap: 18px;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-.style-card {
+/* ---------- 卡片 ---------- */
+.item {
   position: relative; display: flex; flex-direction: column;
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
-  transition: translate var(--t-micro) var(--ease-out), box-shadow var(--t-trans) var(--ease-out);
-  color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; transition: border-color .15s, box-shadow .15s;
 }
-.style-card:hover { translate: 0 -3px; box-shadow: var(--shadow-md); }
-.style-card .sc-img {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--sc-fallback-1, var(--lav-tint)), var(--sc-fallback-2, var(--mint-tint)));
-  display: flex; align-items: center; justify-content: center;
+.item:hover { box-shadow: var(--shadow); }
+.item.is-selected { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel), var(--shadow); }
+.item-meta { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; padding: 12px 14px 14px; }
+.item-meta > div:first-child { flex: 1 1 170px; min-width: 0; }
+.item-name { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.item-name small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.item-desc { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.item-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font: 11px/1.6 var(--mono); padding: 1px 7px; border-radius: 5px; background: var(--surface-2); color: var(--muted); }
+
+.pick {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  height: 30px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--surface); font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
 }
-.style-card .sc-img img {
-  width: 100%; height: 100%; object-fit: cover; object-position: top;
-  transition: scale var(--t-trans) var(--ease-out);
+.pick:hover { border-color: var(--ink-2); }
+.pick::before { content: "+"; font-weight: 500; font-size: 15px; line-height: 1; }
+.pick[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #fff; }
+.pick[aria-pressed="true"]::before { content: "✓"; font-size: 12px; }
+
+/* 版型 */
+.tpl-thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0;
+  background: var(--surface-2); overflow: hidden; cursor: zoom-in;
 }
-.style-card:hover .sc-img img { scale: 1.04; }
-.style-card .sc-img-fallback {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-family: var(--mono); color: var(--muted);
-  letter-spacing: 0.1em; text-transform: uppercase;
+.tpl-thumb img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.tpl-thumb:hover img { transform: scale(1.03); }
+.tpl-thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 600; color: var(--muted); }
+.tpl-group { z-index: 2; position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgb(255 255 255/.92); color: #3F3F46; }
+
+/* 元件 / 動畫舞台 */
+.stage {
+  position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+  min-height: 190px; padding: 28px 20px;
+  background-color: var(--stage);
+  background-image: radial-gradient(rgb(0 0 0/.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border-bottom: 1px solid var(--line);
+  color: #18181B;
+  isolation: isolate;
 }
-.style-card[data-fallback="lav"]  { --sc-fallback-1: var(--lav-tint); --sc-fallback-2: #E6E0FF; }
-.style-card[data-fallback="mint"] { --sc-fallback-1: var(--mint-tint); --sc-fallback-2: #D9F3E7; }
-.style-card[data-fallback="apri"] { --sc-fallback-1: var(--apri-tint); --sc-fallback-2: #FFE6D4; }
-.style-card[data-fallback="slate"]{ --sc-fallback-1: var(--slate-tint); --sc-fallback-2: #E4E6EB; }
-.style-card .sc-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.style-card .sc-num {
-  font-family: var(--mono); font-size: 10.5px; color: var(--muted);
-  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+.stage--gradient { background: linear-gradient(135deg, #7C3AED 0%, #DB2777 50%, #F59E0B 100%); }
+.stage--neu { background: #E6E9EF; }
+.stage--dark { background: #0F0F14; }
+.stage-hint { position: absolute; right: 10px; bottom: 8px; font: 11px var(--mono); color: rgb(0 0 0/.4); pointer-events: none; }
+.stage--dark .stage-hint, .stage--gradient .stage-hint { color: rgb(255 255 255/.6); }
+.replay {
+  position: absolute; right: 10px; top: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border: 1px solid rgb(0 0 0/.1); border-radius: 7px;
+  background: rgb(255 255 255/.9); font-size: 12px; font-weight: 600; color: #3F3F46; cursor: pointer;
 }
-.style-card h3 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; }
-.style-card h3 .zh { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 3px; letter-spacing: 0; }
-.style-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
-.style-card .refs { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.style-card .refs a {
-  display: inline-flex; align-items: center; height: 24px; padding: 0 9px;
-  border-radius: 999px; background: var(--slate-tint); color: var(--ink-2);
-  font-size: 11.5px; font-family: var(--mono); font-weight: 500;
-  transition: background-color var(--t-micro) var(--ease-std), color var(--t-micro) var(--ease-std);
+.replay:hover { background: #fff; }
+.item-actions { display: flex; gap: 6px; flex: none; }
+.ghost-btn {
+  white-space: nowrap; height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: transparent;
+  font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer;
 }
-.style-card .refs a:hover { background: var(--lav-tint); color: var(--lav-ink); }
+.ghost-btn:hover { background: var(--surface-2); color: var(--ink); }
+.ghost-btn[aria-expanded="true"] { background: var(--surface-2); color: var(--ink); }
+.code { display: none; border-top: 1px solid var(--line); background: var(--surface-2); }
+.code.is-open { display: block; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px 0; font: 600 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
+.code-head button { border: 0; background: transparent; font: 600 12px var(--sans); color: var(--accent-ink); cursor: pointer; padding: 2px 4px; }
+.code pre { margin: 0; padding: 8px 14px 14px; max-height: 240px; overflow: auto; font: 12px/1.6 var(--mono); color: var(--ink-2); white-space: pre-wrap; word-break: break-all; }
 
-/* Dashboard category groups */
-.dash-group { margin-top: 36px; }
-.dash-group:first-of-type { margin-top: 28px; }
-.dash-group-head {
-  margin: 0 0 14px;
-  display: flex; align-items: baseline; gap: 12px;
-  font-size: 18px; font-weight: 650; letter-spacing: -0.01em;
+/* 字型 */
+.font-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  margin-bottom: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
-.dash-group-head .dg-letter {
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+.font-tools label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.font-tools input[type="text"] {
+  width: min(420px, 70vw); padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: 14px var(--sans); color: var(--ink);
 }
-.dash-group-head .dg-en { color: var(--muted); font-weight: 500; font-size: 14px; }
-
-/* Pull-quote */
-.pullquote {
-  margin: 48px 0 0;
-  padding: 24px 28px;
-  border-radius: var(--r-xl);
-  background: linear-gradient(135deg, var(--lav-tint), var(--mint-tint));
-  font-size: clamp(18px, 2.4vw, 24px); line-height: 1.5; font-weight: 500;
-  color: var(--ink);
-  letter-spacing: -0.01em;
+.font-tools output { font: 12px var(--mono); color: var(--ink-2); min-width: 40px; }
+input[type="range"] { accent-color: var(--accent); }
+.font-sample {
+  min-height: 150px; padding: 22px 18px 18px; border-bottom: 1px solid var(--line);
+  font-size: var(--fs, 34px); line-height: 1.25; color: var(--ink);
+  overflow-wrap: anywhere; outline: 0;
 }
-.pullquote em { font-style: normal; color: var(--lav-ink); font-weight: 600; }
+.font-sample .fs-big { display: block; font-size: 1.6em; line-height: 1.05; margin-bottom: 8px; }
+.font-weight { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.font-weight input { flex: 1; }
+.font-weight output { font: 12px var(--mono); width: 32px; text-align: right; color: var(--ink-2); }
+.sub-head { margin: 32px 0 12px; font-size: 16px; }
+.pair-sample { padding: 22px 18px; border-bottom: 1px solid var(--line); }
+.pair-sample h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; font-weight: 600; }
+.pair-sample h3.upper { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+.pair-sample p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
 
-/* Component groups */
-.comp-group { margin-top: 36px; padding: 28px; border-radius: var(--r-xl); background: rgb(255 255 255 / 0.72); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
-.comp-group:first-of-type { margin-top: 28px; }
-.comp-group h3 { margin: 0 0 4px; font-size: 22px; font-weight: 650; letter-spacing: -0.015em; }
-.comp-group .cg-lede {
-  color: var(--muted); font-size: 12px; margin-bottom: 20px;
-  font-family: var(--mono); letter-spacing: 0.06em;
+/* ---------- 燈箱 ---------- */
+.lightbox {
+  width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 16px;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden;
 }
+.lightbox::backdrop { background: rgb(10 10 12/.6); backdrop-filter: blur(3px); }
+.lightbox[open] { display: grid; grid-template-columns: minmax(0, 1fr) 300px; animation: lb-in .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes lb-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.lb-img { background: var(--surface-2); overflow: auto; max-height: 92vh; }
+.lb-img img { display: block; width: 100%; }
+.lb-side { display: flex; flex-direction: column; gap: 12px; padding: 20px; overflow: auto; max-height: 92vh; }
+.lb-group { align-self: flex-start; margin-right: 36px; }
+.lb-side h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+.lb-side h3 small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.lb-side p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+.lb-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.lb-links a { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 7px; text-decoration: none; color: var(--ink-2); }
+.lb-links a:hover { border-color: var(--line-strong); color: var(--ink); }
+.lb-actions { margin-top: auto; display: flex; gap: 8px; }
+.lb-actions .pick { height: 36px; flex: 1; justify-content: center; }
+.lb-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: rgb(0 0 0/.55); color: #fff; font-size: 18px; cursor: pointer; z-index: 2; }
 
-/* Live button samples */
-.btn-samples { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 38px; padding: 0 16px;
-  border-radius: 12px; border: 1px solid var(--line-strong);
-  background: rgb(255 255 255 / 0.9); color: var(--ink);
-  font-size: 14px; font-weight: 500; white-space: nowrap;
-  transition: background-color var(--t-micro) var(--ease-std), border-color var(--t-micro) var(--ease-std), box-shadow var(--t-micro) var(--ease-std), scale var(--t-micro) var(--ease-std);
+/* ---------- 提示詞面板 ---------- */
+.tray {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  width: min(420px, calc(100vw - 32px));
+  display: flex; flex-direction: column; max-height: min(78vh, 720px);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow-lg);
+  transform: translateY(20px); opacity: 0; pointer-events: none;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s;
 }
-.btn:hover { background: #fff; border-color: rgb(28 31 42 / 0.2); box-shadow: var(--shadow-sm); }
-.btn:active { scale: 0.97; }
-.btn--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-.btn--dark:hover { background: #2A2E3C; border-color: #2A2E3C; }
-.btn--lav { background: var(--lav); color: #fff; border-color: var(--lav); }
-.btn--lav:hover { background: var(--lav-ink); border-color: var(--lav-ink); }
-.btn--ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
-.btn--ghost:hover { background: var(--slate-tint); color: var(--ink); border-color: transparent; }
-.btn--outline { background: transparent; }
-.btn--soft { background: var(--lav-tint); color: var(--lav-ink); border-color: transparent; }
-.btn--soft:hover { background: #E8E2FD; }
-.btn--gradient { background: linear-gradient(90deg, var(--lav), var(--apri)); color: #fff; border: 0; }
-.btn--gradient:hover { filter: brightness(1.05); }
-.btn--brutal { background: #FFE24B; color: #000; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 0 #000; }
-.btn--brutal:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 0 #000; background: #FFE24B; border-color: #000; }
-.btn--pill { border-radius: 999px; }
-.btn--shiny { position: relative; background: var(--ink); color: #fff; border: 0; overflow: hidden; }
-.btn--shiny::before {
-  content: ""; position: absolute; inset: 0;
-  background: conic-gradient(from var(--angle,0deg), transparent 0%, rgb(255 255 255 / 0.3) 10%, transparent 20%);
-  animation: spin 3s linear infinite;
+.tray.is-visible { transform: none; opacity: 1; pointer-events: auto; }
+.tray-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; }
+.tray-head b { font-size: 14px; }
+.tray-count { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: var(--sel); color: #fff; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tray-head .spacer { flex: 1; }
+.tray-toggle { width: 28px; height: 28px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; color: var(--muted); transition: transform .2s; }
+.tray.is-collapsed .tray-toggle { transform: rotate(180deg); }
+.tray.is-collapsed .tray-body { display: none; }
+.tray.is-collapsed .tray-head { border-bottom: 0; }
+.tray-body { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 14px; overflow: auto; }
+.tray-need { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.tray-need textarea { resize: vertical; min-height: 54px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: 13px/1.5 var(--sans); color: var(--ink); }
+.tray-groups { display: grid; gap: 10px; }
+.tray-group h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.tray-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; border-radius: 7px; background: var(--accent-tint); color: var(--accent-ink); font-size: 12px; font-weight: 600; }
+.chip button { width: 18px; height: 18px; border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer; font-size: 13px; line-height: 1; }
+.chip button:hover { background: rgb(0 0 0/.08); }
+.tray-prompt { display: grid; gap: 6px; }
+.tray-prompt summary { font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tray-prompt pre { margin: 6px 0 0; max-height: 220px; overflow: auto; padding: 10px; border-radius: 8px; background: var(--surface-2); font: 11.5px/1.6 var(--mono); color: var(--ink-2); white-space: pre-wrap; }
+.tray-actions { display: flex; gap: 8px; }
+.tray-copy { flex: 1; height: 40px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; cursor: pointer; }
+.tray-copy:hover { opacity: .9; }
+.tray-clear { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 14px; cursor: pointer; color: var(--ink-2); }
+.tray-clear:hover { border-color: var(--line-strong); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60;
+  padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: transform .2s, opacity .2s;
 }
-.btn--shiny span { position: relative; z-index: 1; }
-@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-@keyframes spin { to { --angle: 360deg; } }
-.btn--icon { padding: 0; width: 38px; }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }
 
-/* Card samples */
-.card-samples { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px; }
-.card-sample {
-  padding: 14px 16px; border-radius: var(--r-md);
-  font-size: 12px; color: var(--muted);
-  min-height: 80px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.card-sample .cs-label { font-weight: 600; color: var(--ink); font-size: 13px; }
-.card-sample--border { border: 1px solid var(--line-strong); background: #fff; }
-.card-sample--elev { background: #fff; border: 0; box-shadow: var(--shadow-md); }
-.card-sample--glass { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--glass-edge); }
-.card-sample--bento { background: linear-gradient(135deg, var(--lav-tint), var(--mint-tint)); border-radius: var(--r-xl); border: 0; }
-.card-sample--3d { background: #fff; border: 1px solid var(--line-strong); transition: transform var(--t-micro) var(--ease-std); }
-.card-sample--3d:hover { transform: perspective(600px) rotateX(-4deg) rotateY(4deg); box-shadow: var(--shadow-lg); }
-.card-sample--neu { background: #ECEEF5; box-shadow: 8px 8px 16px #C8CBD4, -8px -8px 16px #FFFFFF; border: 0; color: #4A5068; }
-.card-sample--brutal { background: #FFE24B; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 0 #000; color: #000; }
+[hidden] { display: none !important; }
 
-/* Dropdown / Select samples */
-.select-samples { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 20px; }
-.select-stack { display: flex; flex-direction: column; gap: 8px; }
-.select-stack .ss-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-.sel-trigger {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; height: 38px; padding: 0 12px;
-  border-radius: 10px; border: 1px solid var(--line-strong); background: #fff;
-  font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
-  transition: border-color var(--t-micro) var(--ease-std), box-shadow var(--t-micro) var(--ease-std);
-}
-.sel-trigger:hover { border-color: var(--lav-ink); }
-.sel-trigger:focus-visible { outline: 2px solid var(--lav); outline-offset: 2px; }
-.sel-trigger .sel-chev { color: var(--muted); font-size: 11px; }
-.sel-trigger[data-variant="pill"] { border-radius: 999px; padding: 0 16px; }
-.sel-trigger[data-variant="ghost"] { border-color: transparent; background: var(--slate-tint); }
-.sel-trigger[data-variant="ghost"]:hover { background: var(--lav-tint); color: var(--lav-ink); }
-.sel-menu {
-  display: flex; flex-direction: column;
-  padding: 6px; border-radius: 12px;
-  background: #1F2230; color: #E9EBF2;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 12px 28px -8px rgb(0 0 0 / 0.5);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  min-width: 180px;
-}
-.sel-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px 8px 28px; border-radius: 8px;
-  font-size: 14px; position: relative; cursor: pointer;
-  transition: background-color 90ms var(--ease-std);
-}
-.sel-item:hover, .sel-item[data-state="focused"] { background: #4A6BFF; color: #fff; }
-.sel-item[data-state="selected"]::before { content: "✓"; position: absolute; left: 10px; font-size: 12px; }
-.sel-item[data-state="disabled"] { opacity: 0.4; cursor: not-allowed; }
-.sel-item[data-state="disabled"]:hover { background: transparent; color: inherit; }
-.sel-group-label { padding: 6px 10px 4px; font-size: 11px; color: rgb(255 255 255 / 0.5); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--mono); }
-.sel-sep { height: 1px; background: rgb(255 255 255 / 0.08); margin: 4px 0; }
-.sel-states-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
-
-/* Tables */
-.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.tbl th, .tbl td { padding: 10px 12px; text-align: left; vertical-align: top; }
-.tbl th {
-  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--muted); font-weight: 500;
-  border-bottom: 1px solid var(--line-strong);
-}
-.tbl td { border-bottom: 1px solid var(--line); }
-.tbl tr:last-child td { border-bottom: 0; }
-.tbl td:first-child { font-weight: 500; color: var(--ink); }
-.tbl td.mono { font-family: var(--mono); font-size: 12px; }
-.tbl a { color: var(--lav-ink); }
-
-/* Two-col */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
-.col-head { margin: 0 0 12px; font-size: 20px; font-weight: 650; letter-spacing: -0.015em; }
-.col-head + .mute-note { color: var(--muted); font-size: 13px; margin: -8px 0 16px; }
-
-/* Color swatches */
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-.swatch {
-  border-radius: var(--r-md); overflow: hidden; background: #fff;
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: translate var(--t-micro) var(--ease-std), box-shadow var(--t-micro) var(--ease-std);
-}
-.swatch:hover { translate: 0 -2px; box-shadow: var(--shadow-md); }
-.swatch .chip { height: 64px; }
-.swatch .meta { padding: 10px 12px; font-size: 12px; }
-.swatch .meta .name { font-weight: 600; color: var(--ink); }
-.swatch .meta .hex { font-family: var(--mono); color: var(--muted); font-size: 11px; margin-top: 2px; }
-
-/* Creator */
-.creator { padding: 32px 0; border-bottom: 1px dashed var(--line-strong); }
-.creator:last-child { border-bottom: 0; }
-.creator-head { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; margin-bottom: 20px; align-items: start; }
-@media (max-width: 760px) { .creator-head { grid-template-columns: 1fr; } }
-.creator-head h3 { margin: 0 0 8px; font-size: 32px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
-.creator-head h3 a { color: var(--ink); }
-.creator-head h3 a:hover { color: var(--lav-ink); }
-.creator-handle {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 10px; border-radius: 999px; background: var(--slate-tint);
-  font-family: var(--mono); font-size: 12px; color: var(--ink-2);
-  margin-top: 6px;
-}
-.creator-handle a { color: inherit; }
-.creator-handle a:hover { color: var(--lav-ink); }
-.creator-meta { font-size: 12.5px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0 8px; }
-.creator-meta .pill-warn { background: var(--apri-tint); color: var(--apri-ink); padding: 2px 10px; border-radius: 999px; font-weight: 600; }
-.creator-head p { margin: 0; color: var(--ink-2); max-width: 64ch; }
-
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.gallery .frame {
-  display: block; border-radius: var(--r-md); overflow: hidden;
-  background: var(--slate-tint); border: 1px solid var(--line);
-  transition: translate var(--t-micro) var(--ease-std), box-shadow var(--t-trans) var(--ease-std);
-  color: inherit;
-}
-.gallery .frame:hover { translate: 0 -2px; box-shadow: var(--shadow-md); }
-.gallery .frame .img-wrap { overflow: hidden; aspect-ratio: 9 / 16; background: var(--slate-tint); }
-.gallery .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale var(--t-trans) var(--ease-out); }
-.gallery .frame:hover img { scale: 1.06; }
-.gallery .frame .caption {
-  padding: 8px 12px; font-size: 11.5px; color: var(--muted); font-family: var(--mono);
-  border-top: 1px solid var(--line); background: #fff;
-  display: flex; justify-content: space-between; gap: 8px;
-}
-.gallery .frame:hover .caption { color: var(--lav-ink); }
-
-.cohort-note { margin-top: 14px; padding: 12px 16px; border-radius: var(--r-md); background: var(--lav-tint); color: var(--lav-ink); font-size: 13px; }
-.cohort-note strong { color: var(--lav-ink); }
-
-/* Felvra featured */
-.felvra-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 36px; }
-@media (max-width: 760px) { .felvra-hero { grid-template-columns: 1fr; } }
-.felvra-hero .text h3 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
-.felvra-hero .text p { margin: 0 0 12px; color: var(--ink-2); line-height: 1.7; }
-.felvra-hero .text .note { color: var(--muted); font-size: 13.5px; }
-
-.proj {
-  display: block; border-radius: var(--r-xl); overflow: hidden;
-  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  color: inherit;
-  transition: translate var(--t-micro) var(--ease-std), box-shadow var(--t-trans) var(--ease-std);
-}
-.proj:hover { translate: 0 -3px; box-shadow: var(--shadow-md); }
-.proj .img-wrap { overflow: hidden; height: 300px; background: var(--slate-tint); }
-.proj img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale var(--t-trans) var(--ease-out); }
-.proj:hover img { scale: 1.04; }
-.proj .proj-meta { padding: 16px 20px; }
-.proj .proj-meta h4 { margin: 0 0 4px; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
-.proj .proj-meta .tagline { color: var(--muted); font-size: 13px; margin-bottom: 8px; line-height: 1.55; }
-.proj .proj-meta .visit { font-family: var(--mono); font-size: 11px; color: var(--lav-ink); }
-.felvra-hero .proj .img-wrap { height: 340px; }
-.proj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-@media (max-width: 760px) { .proj-row { grid-template-columns: 1fr; } }
-
-/* Open Q */
-.open-q { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 20px; align-items: start; }
-.open-q .q-id { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 4px; letter-spacing: 0.05em; }
-.open-q .q-text { font-size: 15px; line-height: 1.5; }
-.open-q .q-state {
-  font-family: var(--mono); font-size: 10.5px; padding: 3px 10px; border-radius: 999px;
-  white-space: nowrap; margin-top: 2px; font-weight: 500;
-}
-.open-q .q-state.open { background: var(--apri-tint); color: var(--apri-ink); }
-.open-q .q-state.done { background: var(--mint-tint); color: var(--mint-ink); }
-
-/* Footer */
-footer {
-  max-width: var(--max); margin: 56px auto 0;
-  padding: 32px 28px 56px;
-  border-top: 1px solid var(--line);
-  font-size: 12.5px; color: var(--muted);
-  display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-}
-footer .brand { color: var(--ink); font-size: 16px; }
-footer .mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; }
-footer a { color: var(--muted); }
-footer a:hover { color: var(--lav-ink); }
-
-/* Small utility */
-.mute { color: var(--muted); }
-.serif { font-family: inherit; }
-
-/* ===== 手機版 ===== */
-@media (max-width: 760px) {
-  body { font-size: 14.5px; }
-
-  /* Topbar：nav 收進可橫滑的膠囊列、meta 收起 */
-  .topbar-inner { padding: 10px 14px; gap: 10px; flex-wrap: nowrap; min-width: 0; }
-  .brand { gap: 8px; font-size: 15px; flex: 0 0 auto; white-space: nowrap; min-width: 0; }
-  .brand-mark { width: 28px; height: 28px; font-size: 13px; flex: none; }
-  .nav {
-    flex-wrap: nowrap; gap: 2px;
-    overflow-x: auto; scrollbar-width: none;
-    margin: 0 -4px; padding: 0 4px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 20px), transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 20px), transparent);
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { padding: 6px 10px; font-size: 13px; white-space: nowrap; flex: none; }
-  .topbar-meta { display: none; }
-
-  /* Hero */
-  .hero { padding: 40px 16px 28px; }
-  .hero h1 { font-size: clamp(34px, 9vw, 48px); letter-spacing: -0.02em; margin-bottom: 14px; }
-  .hero .lede { font-size: 15.5px; line-height: 1.5; }
-  .eyebrow { font-size: 12px; }
-
-  /* KPIs：2 欄 */
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 16px; margin-top: 24px; }
-  .kpi { padding: 14px 16px 12px; min-height: 110px; gap: 8px; }
-  .kpi::before { width: 130px; height: 130px; right: -50px; top: -60px; }
-  .kpi-value { font-size: 26px; }
-  .kpi-value small { font-size: 12px; }
-  .kpi-icon { width: 28px; height: 28px; font-size: 13px; }
-  .kpi-label { font-size: 12.5px; }
-
-  /* Section padding */
-  section { margin-top: 44px; padding: 0 16px; }
-  section:last-of-type { padding-bottom: 44px; }
-  .sec-head { margin-bottom: 20px; gap: 12px; }
-  .sec-head h2 { font-size: 26px; }
-  .sec-head .sec-lede { font-size: 14px; }
-  .sec-head .sec-eyebrow { font-size: 12px; }
-
-  /* Styles grid：1 欄 */
-  .styles-grid { grid-template-columns: 1fr; gap: 12px; }
-  .style-card h3 { font-size: 18px; }
-  .style-card h3 .zh { font-size: 12px; }
-  .style-card p { font-size: 13px; }
-  .style-card .sc-body { padding: 14px 16px 16px; gap: 6px; }
-
-  /* Pull-quote */
-  .pullquote { margin-top: 32px; padding: 18px 20px; font-size: 16px; line-height: 1.5; border-radius: var(--r-lg); }
-
-  /* Component group：縮內距 */
-  .comp-group { padding: 18px 16px; margin-top: 20px; border-radius: var(--r-lg); }
-  .comp-group:first-of-type { margin-top: 20px; }
-  .comp-group h3 { font-size: 18px; }
-  .comp-group .cg-lede { font-size: 11px; margin-bottom: 14px; line-height: 1.4; }
-
-  /* Button samples：縮 */
-  .btn-samples { gap: 8px; margin-bottom: 14px; }
-  .btn { min-height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
-
-  /* Card samples：保持 grid 但更密 */
-  .card-samples { gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
-  .card-sample { padding: 12px 14px; min-height: 68px; font-size: 11.5px; }
-  .card-sample .cs-label { font-size: 12.5px; }
-
-  /* Tables：允許橫向捲動 */
-  .tbl { font-size: 13px; }
-  .tbl th, .tbl td { padding: 8px 10px; }
-  .comp-group .tbl, section > .tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-  /* Two-col：直接疊 */
-  .two-col { grid-template-columns: 1fr; gap: 24px; }
-  .col-head { font-size: 18px; }
-
-  /* Swatches */
-  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .swatch .chip { height: 54px; }
-
-  /* Creator */
-  .creator { padding: 24px 0; }
-  .creator-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
-  .creator-head h3 { font-size: 24px; }
-  .creator-head p { font-size: 13.5px; line-height: 1.55; }
-  .creator-handle { font-size: 11px; padding: 3px 9px; }
-  .creator-meta { font-size: 11.5px; gap: 10px; }
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .gallery .frame .caption { padding: 6px 10px; font-size: 10.5px; }
-  .cohort-note { padding: 10px 14px; font-size: 12.5px; }
-
-  /* Felvra hero */
-  .felvra-hero { grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
-  .felvra-hero .text h3 { font-size: 22px; margin-bottom: 10px; }
-  .felvra-hero .text p { font-size: 14px; }
-  .felvra-hero .proj .img-wrap { height: 220px; }
-  .proj-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
-  .proj .img-wrap { height: 200px; }
-  .proj .proj-meta { padding: 14px 16px; }
-  .proj .proj-meta h4 { font-size: 16px; }
-  .proj .proj-meta .tagline { font-size: 12.5px; }
-
-  /* Open Q */
-  .open-q { grid-template-columns: auto 1fr; gap: 10px 14px; }
-  .open-q .q-state { grid-column: 2; margin-top: 4px; justify-self: start; }
-  .open-q .q-text { font-size: 14px; }
-
-  /* Footer */
-  footer { padding: 24px 16px 40px; flex-direction: column; text-align: left; gap: 16px; }
-  footer > div[style*="text-align:right"] { text-align: left !important; }
-
-  /* Ambient orbs：縮小避免破版 */
-  .ambient .a1 { width: 360px; height: 360px; left: -100px; top: -120px; }
-  .ambient .a2 { width: 320px; height: 320px; right: -80px; top: 120px; }
-  .ambient .a3 { width: 300px; height: 300px; left: 20%; bottom: -160px; }
-  .ambient .a4 { width: 260px; height: 260px; right: 5%; top: 900px; }
-}
-
-/* ===== 很小螢幕（< 420px） ===== */
-@media (max-width: 420px) {
-  .hero h1 { font-size: 30px; }
-  .hero .lede { font-size: 14.5px; }
-  .kpis { grid-template-columns: 1fr 1fr; }
-  .kpi-value { font-size: 22px; }
-  .card-samples { grid-template-columns: 1fr; }
-  .swatches { grid-template-columns: 1fr 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .nav a { padding: 5px 9px; font-size: 12.5px; }
+@media (max-width: 860px) {
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px 12px; }
+  .secnav { order: 3; width: 100%; overflow-x: auto; }
+  .search { width: auto; flex: 1; }
+  html { scroll-padding-top: 120px; }
+  main { padding: 0 16px 140px; }
+  .lightbox[open] { grid-template-columns: 1fr; overflow: auto; }
+  .lb-img, .lb-side { max-height: none; }
+  .tray { right: 16px; left: 16px; bottom: 16px; width: auto; }
 }
 </style>
 </head>
 <body>
 
-<div class="ambient" aria-hidden="true">
-  <span class="a1"></span>
-  <span class="a2"></span>
-  <span class="a3"></span>
-  <span class="a4"></span>
-</div>
-
-<nav class="topbar glass">
-  <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-mark">Ü</span> UI-Max</a>
-    <div class="nav">
-      <a href="#styles">風格</a>
-      <a href="#dashboards">儀表板</a>
-      <a href="#components">元件</a>
-      <a href="#colors">配色</a>
-      <a href="#type">字型</a>
-      <a href="#motion">動效</a>
-      <a href="#creators">創作者</a>
-      <a href="#studio">Felvra</a>
-      <a href="#tools">工具</a>
-    </div>
-    <div class="topbar-meta"><span><span class="live-dot"></span>Phase 0 · 2026-11-18</span></div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="eyebrow">Working reference for coding agents</div>
-  <h1>讓 AI 做出<em>更好的介面</em>。</h1>
-  <p class="lede">UI-Max 是給 Claude Code 和其他編碼代理人的參考資料庫 — 設計風格、儀表板樣貌、元件、配色、字型、動效，和值得研究的創作者。</p>
+<header class="topbar">
+  <a class="brand" href="#top" id="top">UI-Max <small>型錄</small></a>
+  <nav class="secnav" aria-label="區塊">
+    <a href="#templates">版型<span data-count="templates"></span></a>
+    <a href="#components">元件<span data-count="components"></span></a>
+    <a href="#fonts">字型<span data-count="fonts"></span></a>
+    <a href="#motions">動畫<span data-count="motions"></span></a>
+  </nav>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜尋名稱、用途、id" aria-label="搜尋型錄">
+    <kbd>/</kbd>
+  </label>
 </header>
 
-<div class="kpis">
-  <div class="kpi glass" data-accent="lav">
-    <div class="kpi-top"><span class="kpi-label">設計風格</span><span class="kpi-icon">⟡</span></div>
-    <div class="kpi-value">23<small>種</small></div>
-  </div>
-  <div class="kpi glass" data-accent="mint">
-    <div class="kpi-top"><span class="kpi-label">儀表板樣貌</span><span class="kpi-icon">▦</span></div>
-    <div class="kpi-value">25<small>個</small></div>
-  </div>
-  <div class="kpi glass" data-accent="apri">
-    <div class="kpi-top"><span class="kpi-label">IG 創作者</span><span class="kpi-icon">◎</span></div>
-    <div class="kpi-value">4<small>位</small></div>
-  </div>
-  <div class="kpi glass" data-accent="slate">
-    <div class="kpi-top"><span class="kpi-label">工具與 skill</span><span class="kpi-icon">⊞</span></div>
-    <div class="kpi-value">15<small>+</small></div>
-  </div>
-</div>
-
-<section id="styles">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">01 — Design Styles</div>
-      <h2>23 種介面的樣貌</h2>
-    </div>
-    <p class="sec-lede">代理人在挑視覺方向時，先把風格命名出來。這組語彙就是我們遞給它的字典。每張卡片點擊跳到該風格的代表作品。</p>
-  </div>
-
-  <div class="styles-grid">
-
-    <div class="style-card" data-fallback="lav" data-href="https://stripe.com">
-      <div class="sc-img"><div class="sc-img-fallback">Flat 2.0</div><img src="../references/styles/01-flat.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.01</span>
-        <h3>Flat 2.0<span class="zh">扁平設計 2.0</span></h3>
-        <p>實色填充、1–2px 邊框、只在表達「可點擊」時用微陰影。目前 SaaS 的預設長相。</p>
-        <div class="refs"><a href="https://stripe.com" target="_blank" rel="noopener">stripe</a><a href="https://notion.so" target="_blank" rel="noopener">notion</a><a href="https://slack.com" target="_blank" rel="noopener">slack</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://neumorphism.io">
-      <div class="sc-img"><div class="sc-img-fallback">Neumorphism</div><img src="../references/styles/02-neumorphism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.02</span>
-        <h3>Neumorphism<span class="zh">新擬態 / 柔性 UI</span></h3>
-        <p>單色表面，用內外陰影搭配做出浮雕感。2020 年達到高峰；對比度問題讓它一直是小眾選項。</p>
-        <div class="refs"><a href="https://neumorphism.io" target="_blank" rel="noopener">generator</a><a href="https://uiverse.io/elements?tag=neumorphism" target="_blank" rel="noopener">uiverse</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="lav" data-href="https://ui.glass/generator/">
-      <div class="sc-img"><div class="sc-img-fallback">Glassmorphism</div><img src="../references/styles/03-glassmorphism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.03</span>
-        <h3>Glassmorphism<span class="zh">玻璃擬態</span></h3>
-        <p>半透明毛玻璃面板，backdrop-blur。2025 年的復興版比較收斂 — 只用在導覽列和 CTA。</p>
-        <div class="refs"><a href="https://ui.glass/generator/" target="_blank" rel="noopener">generator</a><a href="https://css.glass" target="_blank" rel="noopener">css.glass</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://clay.supply">
-      <div class="sc-img"><div class="sc-img-fallback">Claymorphism</div><img src="../references/styles/04-claymorphism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.04</span>
-        <h3>Claymorphism<span class="zh">黏土擬態</span></h3>
-        <p>軟 3D「黏土」造型，兩層內陰影 + 大外陰影，粉嫩畫布。友善的金融科技、兒童 app、onboarding 愛用。</p>
-        <div class="refs"><a href="https://clay.supply" target="_blank" rel="noopener">clay.supply</a><a href="https://www.setproduct.com/blog/claymorphism-design-guide" target="_blank" rel="noopener">guide</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://neobrutalism.dev">
-      <div class="sc-img"><div class="sc-img-fallback">Neo-Brutalism</div><img src="../references/styles/05-neo-brutalism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.05</span>
-        <h3>Neo-Brutalism<span class="zh">新粗野主義</span></h3>
-        <p>2–4px 黑邊、無模糊的硬偏移陰影、未調過的原色、破格版型。獨立 SaaS 和作品集的愛用風格。</p>
-        <div class="refs"><a href="https://neobrutalism.dev" target="_blank" rel="noopener">kit</a><a href="https://retroui.shadcn.io" target="_blank" rel="noopener">retroui</a><a href="https://brutalistwebsites.com" target="_blank" rel="noopener">gallery</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="mint" data-href="https://bentogrids.com">
-      <div class="sc-img"><div class="sc-img-fallback">Bento Grid</div><img src="../references/styles/06-bento.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.06</span>
-        <h3>Bento Grid<span class="zh">便當盒網格</span></h3>
-        <p>不對稱磚塊佈局、16–24px 圓角、一磚一特色、混合媒材。2024–2026 年最主流的版型趨勢。</p>
-        <div class="refs"><a href="https://bentogrids.com" target="_blank" rel="noopener">bentogrids</a><a href="https://www.lapa.ninja/category/bento-grid/" target="_blank" rel="noopener">lapa</a><a href="https://apple.com" target="_blank" rel="noopener">apple</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://swiss-in-css.vercel.app">
-      <div class="sc-img"><div class="sc-img-fallback">Swiss</div><img src="../references/styles/07-swiss.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.07</span>
-        <h3>Swiss<span class="zh">瑞士 / 國際主義排版</span></h3>
-        <p>嚴格的 12 欄網格、靠左 Helvetica/Univers、超大章節編號、一個強調色。現代產品設計的祖師爺。</p>
-        <div class="refs"><a href="https://swiss-in-css.vercel.app" target="_blank" rel="noopener">swiss-in-css</a><a href="https://www.vitsoe.com" target="_blank" rel="noopener">vitsoe</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://www.cereal-magazine.com">
-      <div class="sc-img"><div class="sc-img-fallback">Editorial</div><img src="../references/styles/08-editorial.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.08</span>
-        <h3>Editorial<span class="zh">編輯 / 雜誌風</span></h3>
-        <p>Serif 顯示字標題、首字放大、引言、多欄排版、寬鬆行距。AI 品牌和創意公司當前最愛。</p>
-        <div class="refs"><a href="https://www.cereal-magazine.com" target="_blank" rel="noopener">cereal</a><a href="https://www.newyorker.com" target="_blank" rel="noopener">newyorker</a><a href="https://www.theatlantic.com" target="_blank" rel="noopener">atlantic</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://nothing.tech">
-      <div class="sc-img"><div class="sc-img-fallback">Minimalism</div><img src="../references/styles/09-minimalism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.09</span>
-        <h3>Minimalism / Nothing<span class="zh">極簡 / Nothing 風</span></h3>
-        <p>單色調、點陣字型、極端留白、隱藏式導覽。黑白加一個極小的強調色。</p>
-        <div class="refs"><a href="https://nothing.tech" target="_blank" rel="noopener">nothing</a><a href="https://www.teenage.engineering" target="_blank" rel="noopener">teenage.eng</a><a href="https://a24films.com" target="_blank" rel="noopener">a24</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="lav" data-href="https://webflow.com/blog/y2k-aesthetic">
-      <div class="sc-img"><div class="sc-img-fallback">Y2K / Vaporwave</div><img src="../references/styles/10-y2k.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.10</span>
-        <h3>Y2K / Vaporwave<span class="zh">Y2K / 蒸氣波</span></h3>
-        <p>鍍鉻字型、光斑、粉紫 + 青 + 洋紅漸層、掃描線。時尚和音樂微型網站的最愛。</p>
-        <div class="refs"><a href="https://webflow.com/blog/y2k-aesthetic" target="_blank" rel="noopener">webflow</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://basement.studio">
-      <div class="sc-img"><div class="sc-img-fallback">Skeuomorphism</div><img src="../references/styles/11-skeuomorphism.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.11</span>
-        <h3>Skeuomorphism Revival<span class="zh">擬物化現代版</span></h3>
-        <p>不是 2008 年的皮革 — 2024+ 的復興版用物理材質做微互動。Apple 的 Liquid Glass 是其中一味。</p>
-        <div class="refs"><a href="https://basement.studio" target="_blank" rel="noopener">basement</a><a href="https://www.apple.com/ios/ios-26-preview/" target="_blank" rel="noopener">ios 26</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://linear.app">
-      <div class="sc-img"><div class="sc-img-fallback">Dark / OLED</div><img src="../references/styles/12-dark-oled.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.12</span>
-        <h3>Dark Mode / OLED-first<span class="zh">深色 / OLED 優先</span></h3>
-        <p>接近黑的畫布（#0a0a0a）、1px 低不透明度邊框、降飽和。Linear、Vercel、Supabase 都預設深色。</p>
-        <div class="refs"><a href="https://linear.app" target="_blank" rel="noopener">linear</a><a href="https://vercel.com" target="_blank" rel="noopener">vercel</a><a href="https://supabase.com" target="_blank" rel="noopener">supabase</a><a href="https://arc.net" target="_blank" rel="noopener">arc</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="mint" data-href="https://cursor.com">
-      <div class="sc-img"><div class="sc-img-fallback">Cyber / HUD</div><img src="../references/styles/13-cyber.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.13</span>
-        <h3>Cyber / HUD<span class="zh">賽博 / 未來 / HUD 風</span></h3>
-        <p>Monospace 標籤、角落括號、掃描線、ASCII 圖、綠/青/琥珀色在接近黑的底上。Web3 和 AI 基建品牌。</p>
-        <div class="refs"><a href="https://cursor.com" target="_blank" rel="noopener">cursor</a><a href="https://e2b.dev" target="_blank" rel="noopener">e2b</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="mint" data-href="https://excalidraw.com">
-      <div class="sc-img"><div class="sc-img-fallback">Hand-Drawn</div><img src="../references/styles/14-hand-drawn.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.14</span>
-        <h3>Hand-Drawn<span class="zh">手繪 / 塗鴉風</span></h3>
-        <p>SVG 筆觸、手寫字型、紙紋底。教育、創意工具、友善的 onboarding。</p>
-        <div class="refs"><a href="https://excalidraw.com" target="_blank" rel="noopener">excalidraw</a><a href="https://www.tldraw.com" target="_blank" rel="noopener">tldraw</a><a href="https://roughnotation.com" target="_blank" rel="noopener">roughnotation</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://haikei.app">
-      <div class="sc-img"><div class="sc-img-fallback">Organic / Blobby</div><img src="../references/styles/15-organic.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.15</span>
-        <h3>Organic / Blobby<span class="zh">有機 / 泡泡風</span></h3>
-        <p>SVG 不規則形狀、粉嫩網狀漸層、柔性 serif。健康、美容、食品品牌。</p>
-        <div class="refs"><a href="https://haikei.app" target="_blank" rel="noopener">haikei</a><a href="https://www.blobmaker.app" target="_blank" rel="noopener">blobmaker</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="lav" data-href="https://igloo.inc">
-      <div class="sc-img"><div class="sc-img-fallback">3D / Spatial</div><img src="../references/styles/16-3d-spatial.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.16</span>
-        <h3>3D / Spatial UI<span class="zh">3D / 空間 UI / visionOS 風</span></h3>
-        <p>景深、分層玻璃、z 軸分離、WebGL hero 區塊。visionOS 先發；滲透到網站變成浮動卡片風。</p>
-        <div class="refs"><a href="https://spline.design" target="_blank" rel="noopener">spline</a><a href="https://igloo.inc" target="_blank" rel="noopener">igloo</a><a href="https://basement.studio" target="_blank" rel="noopener">basement</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://linear.app">
-      <div class="sc-img"><div class="sc-img-fallback">Dashboard</div><img src="../references/styles/17-dashboard.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.17</span>
-        <h3>Dashboard / Linear-style<span class="zh">儀表板 / 密集資料風</span></h3>
-        <p>13–14px 基礎字級、tabular-nums、淡色格線、深色優先、鍵盤快捷鍵可見。開發者工具的「安靜底盤」風。</p>
-        <div class="refs"><a href="https://linear.app" target="_blank" rel="noopener">linear</a><a href="https://posthog.com" target="_blank" rel="noopener">posthog</a><a href="https://plausible.io" target="_blank" rel="noopener">plausible</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://www.anthropic.com">
-      <div class="sc-img"><div class="sc-img-fallback">AI-Native</div><img src="../references/styles/18-ai-native.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.18</span>
-        <h3>AI-Native<span class="zh">AI 原生風 (Anthropic 系)</span></h3>
-        <p>暖米白畫布、編輯 serif 顯示字 + 人文 sans 內文、低調強調色、內容至上。Anthropic / Claude / Perplexity 的共同風格收斂。</p>
-        <div class="refs"><a href="https://www.anthropic.com" target="_blank" rel="noopener">anthropic</a><a href="https://claude.ai" target="_blank" rel="noopener">claude</a><a href="https://www.perplexity.ai" target="_blank" rel="noopener">perplexity</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="lav" data-href="https://lusion.co">
-      <div class="sc-img"><div class="sc-img-fallback">Awwwards Motion</div><img src="../references/styles/19-awwwards-motion.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.19</span>
-        <h3>Awwwards Motion-Heavy<span class="zh">獎項級互動動態</span></h3>
-        <p>整頁 WebGL、GSAP ScrollTrigger + Lenis、自訂游標、延遲揭露、橫向捲軸。工作室/作品集的領域。</p>
-        <div class="refs"><a href="https://www.awwwards.com/sites_of_the_day/" target="_blank" rel="noopener">sotd</a><a href="https://lusion.co" target="_blank" rel="noopener">lusion</a><a href="https://exoape.com" target="_blank" rel="noopener">exoape</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="slate" data-href="https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/">
-      <div class="sc-img"><div class="sc-img-fallback">Apple Liquid Glass</div><img src="../references/styles/20-apple-liquid-glass.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.20</span>
-        <h3>Apple Liquid Glass<span class="zh">蘋果液態玻璃</span></h3>
-        <p>WWDC 2025 發表。一種「數位材質」會折射背景、捕捉光線、隨滾動變形。Tab bar 會縮；玻璃自動適應明/暗。</p>
-        <div class="refs"><a href="https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/" target="_blank" rel="noopener">newsroom</a><a href="https://developer.apple.com/design/human-interface-guidelines" target="_blank" rel="noopener">hig</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="apri" data-href="https://m3.material.io">
-      <div class="sc-img"><div class="sc-img-fallback">Material 3 Expressive</div><img src="../references/styles/21-material-3.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.21</span>
-        <h3>Material 3 Expressive<span class="zh">材料設計 3 表現力版</span></h3>
-        <p>Google I/O 2025 發表。更濃郁的色調、更大膽的造型、更多樣的動效。Android 16 + Wear OS 6 的預設。</p>
-        <div class="refs"><a href="https://m3.material.io" target="_blank" rel="noopener">m3</a><a href="https://blog.google/products/android/material-3-expressive-android-wearos-launch/" target="_blank" rel="noopener">launch</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="lav" data-href="https://fluent2.microsoft.design">
-      <div class="sc-img"><div class="sc-img-fallback">Fluent 2</div><img src="../references/styles/22-fluent-2.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.22</span>
-        <h3>Fluent 2 (Microsoft)<span class="zh">Fluent 2 微軟設計系統</span></h3>
-        <p>Windows 11 / M365 / Teams / Xbox 的統一語言。Mica（背景取樣）、Acrylic（毛玻璃）、reveal highlight。</p>
-        <div class="refs"><a href="https://fluent2.microsoft.design" target="_blank" rel="noopener">fluent2</a><a href="https://react.fluentui.dev" target="_blank" rel="noopener">react.fluentui</a></div>
-      </div>
-    </div>
-
-    <div class="style-card" data-fallback="mint" data-href="https://v0.dev">
-      <div class="sc-img"><div class="sc-img-fallback">Generative UI</div><img src="../references/styles/23-generative-ui.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="sc-body">
-        <span class="sc-num">01.23</span>
-        <h3>Generative UI<span class="zh">生成式 UI (新興)</span></h3>
-        <p>Claude Artifacts、v0.dev、Vercel AI SDK 代表的「頁面根據意圖重塑」。零底盤、內容即介面。</p>
-        <div class="refs"><a href="https://v0.dev" target="_blank" rel="noopener">v0</a><a href="https://vercel.com/ai" target="_blank" rel="noopener">vercel ai</a></div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="pullquote">
-    「挑一個風格」的代理人會產生噪音。能說出 <em>「這是編輯風搭配 Bento hero 加儀表板主體」</em> 的代理人，每個決定都能辯護。
-  </div>
-</section>
-
-<section id="dashboards">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">02 — Dashboards</div>
-      <h2>儀表板的八種樣貌</h2>
-    </div>
-    <p class="sec-lede">AI 寫後台、工具、分析頁時最需要的參考。每類收 2–4 個業界代表作，直接點進去看現役產品怎麼做。</p>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">A</span>產品分析<span class="dg-en">Product Analytics</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="lav" data-href="https://posthog.com/product-analytics">
-        <div class="sc-img"><div class="sc-img-fallback">PostHog</div><img src="../references/dashboards/posthog.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.01</span>
-          <h3>PostHog<span class="zh">開源產品分析</span></h3>
-          <p>開源的 Mixpanel 替代品。Funnel、留存、session replay、feature flag 一次給。資訊密度高，side nav + 大圖表為主軸。</p>
-          <div class="refs"><a href="https://posthog.com" target="_blank" rel="noopener">product</a><a href="https://posthog.com/docs" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="mint" data-href="https://mixpanel.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Mixpanel</div><img src="../references/dashboards/mixpanel.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.02</span>
-          <h3>Mixpanel<span class="zh">事件型行為分析</span></h3>
-          <p>分析類儀表板的教科書。Query builder 在右、圖表在左、Board 把常用報表釘上。配色極度克制。</p>
-          <div class="refs"><a href="https://mixpanel.com" target="_blank" rel="noopener">product</a><a href="https://mixpanel.com/blog/" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://amplitude.com/amplitude-analytics">
-        <div class="sc-img"><div class="sc-img-fallback">Amplitude</div><img src="../references/dashboards/amplitude.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.03</span>
-          <h3>Amplitude<span class="zh">產品成長分析</span></h3>
-          <p>北極星指標 + Cohort + Journey。多視圖拖拉組合、KPI tile 密集排列，典型的「資料人每天看」的 layout。</p>
-          <div class="refs"><a href="https://amplitude.com" target="_blank" rel="noopener">product</a><a href="https://amplitude.com/blog" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="slate" data-href="https://plausible.io/">
-        <div class="sc-img"><div class="sc-img-fallback">Plausible</div><img src="../references/dashboards/plausible.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.04</span>
-          <h3>Plausible<span class="zh">極簡網站分析</span></h3>
-          <p>GA 的反面。單頁、無分頁、全部在一屏。「少即是多」的 dashboard 寫法示範，資訊密度刻意壓低。</p>
-          <div class="refs"><a href="https://plausible.io" target="_blank" rel="noopener">product</a><a href="https://plausible.io/open-source-website-analytics" target="_blank" rel="noopener">github</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">B</span>可觀測性<span class="dg-en">Observability</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="lav" data-href="https://www.datadoghq.com/dg/apm/">
-        <div class="sc-img"><div class="sc-img-fallback">Datadog</div><img src="../references/dashboards/datadog.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.05</span>
-          <h3>Datadog<span class="zh">APM 監控</span></h3>
-          <p>Observability 的工業標準。深色背景 + 高密度小圖 + 時間軸刷選。dashboards、traces、logs、profiler 四大塔。</p>
-          <div class="refs"><a href="https://www.datadoghq.com" target="_blank" rel="noopener">product</a><a href="https://docs.datadoghq.com" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://grafana.com/grafana/">
-        <div class="sc-img"><div class="sc-img-fallback">Grafana</div><img src="../references/dashboards/grafana.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.06</span>
-          <h3>Grafana<span class="zh">開源監控儀表板</span></h3>
-          <p>模組化面板的祖師爺。Dashboard as code、JSON 可攜、panel plugin 生態。工程師的 lingua franca。</p>
-          <div class="refs"><a href="https://grafana.com" target="_blank" rel="noopener">product</a><a href="https://play.grafana.org" target="_blank" rel="noopener">live demo</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="slate" data-href="https://sentry.io/welcome/">
-        <div class="sc-img"><div class="sc-img-fallback">Sentry</div><img src="../references/dashboards/sentry.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.07</span>
-          <h3>Sentry<span class="zh">錯誤追蹤與效能</span></h3>
-          <p>Issue-first 的設計哲學。列表 = 錯誤分組、進去就是 stack trace + 環境 + 影響使用者。紫色品牌深入骨髓。</p>
-          <div class="refs"><a href="https://sentry.io" target="_blank" rel="noopener">product</a><a href="https://docs.sentry.io" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="mint" data-href="https://www.honeycomb.io/">
-        <div class="sc-img"><div class="sc-img-fallback">Honeycomb</div><img src="../references/dashboards/honeycomb.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.08</span>
-          <h3>Honeycomb<span class="zh">高基數可觀測性</span></h3>
-          <p>專打複雜分散式系統。BubbleUp 是標誌性互動——在圖上刷一塊，立刻跟你說什麼屬性在異常。</p>
-          <div class="refs"><a href="https://www.honeycomb.io" target="_blank" rel="noopener">product</a><a href="https://www.honeycomb.io/blog" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">C</span>開發者平台<span class="dg-en">Dev Platform</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="slate" data-href="https://vercel.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Vercel</div><img src="../references/dashboards/vercel.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.09</span>
-          <h3>Vercel<span class="zh">前端部署平台</span></h3>
-          <p>Geist 設計系統的樣板。黑白主色、mono 字型、極簡 card，工程師在 Dribbble 看到就想抄。</p>
-          <div class="refs"><a href="https://vercel.com" target="_blank" rel="noopener">product</a><a href="https://vercel.com/geist" target="_blank" rel="noopener">geist</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="lav" data-href="https://linear.app/">
-        <div class="sc-img"><div class="sc-img-fallback">Linear</div><img src="../references/dashboards/linear.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.10</span>
-          <h3>Linear<span class="zh">專案管理</span></h3>
-          <p>鍵盤優先、cmd+k 文化的集大成者。列表視覺重量壓到最低，讓內容說話。配色是 2020 年後 SaaS 的範本。</p>
-          <div class="refs"><a href="https://linear.app" target="_blank" rel="noopener">product</a><a href="https://linear.app/method" target="_blank" rel="noopener">method</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://railway.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Railway</div><img src="../references/dashboards/railway.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.11</span>
-          <h3>Railway<span class="zh">基礎建設 canvas</span></h3>
-          <p>整個專案是一張畫布——service、資料庫、網路連線都在 canvas 上拖拉連接。打破清單式後台的新寫法。</p>
-          <div class="refs"><a href="https://railway.com" target="_blank" rel="noopener">product</a><a href="https://docs.railway.com" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="mint" data-href="https://fly.io/">
-        <div class="sc-img"><div class="sc-img-fallback">Fly.io</div><img src="../references/dashboards/fly.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.12</span>
-          <h3>Fly.io<span class="zh">邊緣部署</span></h3>
-          <p>CLI first、Dashboard 是補位。但 Dashboard 做得仍然很有風格——地圖式 region 視覺化，清楚呈現「你的服務在哪」。</p>
-          <div class="refs"><a href="https://fly.io" target="_blank" rel="noopener">product</a><a href="https://fly.io/docs" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">D</span>SaaS 控制台<span class="dg-en">SaaS Console</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="lav" data-href="https://stripe.com/payments">
-        <div class="sc-img"><div class="sc-img-fallback">Stripe</div><img src="../references/dashboards/stripe-dash.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.13</span>
-          <h3>Stripe Dashboard<span class="zh">支付後台的標竿</span></h3>
-          <p>金流後台怎麼做的公認答案。Timeline、Payment detail、Logs 的三段式資訊架構被模仿無數次。</p>
-          <div class="refs"><a href="https://stripe.com" target="_blank" rel="noopener">stripe</a><a href="https://dashboard.stripe.com" target="_blank" rel="noopener">dashboard</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="slate" data-href="https://resend.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Resend</div><img src="../references/dashboards/resend.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.14</span>
-          <h3>Resend<span class="zh">郵件 API 後台</span></h3>
-          <p>Vercel 系設計的另一個代表。深灰背景、淡色高亮、mono 時間戳。Email log + deliverability 一頁搞定。</p>
-          <div class="refs"><a href="https://resend.com" target="_blank" rel="noopener">product</a><a href="https://resend.com/docs" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="mint" data-href="https://supabase.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Supabase</div><img src="../references/dashboards/supabase.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.15</span>
-          <h3>Supabase Studio<span class="zh">Postgres 瀏覽器後台</span></h3>
-          <p>Firebase 的開源對手。Table editor、SQL editor、auth、storage、realtime 塞在一個左欄下。綠色品牌識別極強。</p>
-          <div class="refs"><a href="https://supabase.com" target="_blank" rel="noopener">product</a><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">dashboard</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://clerk.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Clerk</div><img src="../references/dashboards/clerk.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.16</span>
-          <h3>Clerk<span class="zh">認證服務後台</span></h3>
-          <p>認證類後台的設計基準。User list、Organization、Session、JWT template 的分類乾淨到可以當 UX 教材。</p>
-          <div class="refs"><a href="https://clerk.com" target="_blank" rel="noopener">product</a><a href="https://clerk.com/docs" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">E</span>金融財務<span class="dg-en">Finance</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="mint" data-href="https://mercury.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Mercury</div><img src="../references/dashboards/mercury.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.17</span>
-          <h3>Mercury<span class="zh">新創銀行後台</span></h3>
-          <p>銀行後台少見的「優雅」。大數字、留白、淡藍主色，交易列表的 typography 處理優於幾乎所有同類。</p>
-          <div class="refs"><a href="https://mercury.com" target="_blank" rel="noopener">product</a><a href="https://mercury.com/blog" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="lav" data-href="https://ramp.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Ramp</div><img src="../references/dashboards/ramp.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.18</span>
-          <h3>Ramp<span class="zh">企業卡 + 費用管理</span></h3>
-          <p>費用類後台的新派代表。Table 密度大、filter 強、每筆交易可展開細節。深色模式做得特別穩。</p>
-          <div class="refs"><a href="https://ramp.com" target="_blank" rel="noopener">product</a><a href="https://ramp.com/blog" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://www.brex.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Brex</div><img src="../references/dashboards/brex.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.19</span>
-          <h3>Brex<span class="zh">企業卡 + 現金管理</span></h3>
-          <p>Ramp 的對手，走更「金融機構」感。卡片管理、月結、預算控制是強項，列表視覺層次處理很細。</p>
-          <div class="refs"><a href="https://www.brex.com" target="_blank" rel="noopener">product</a><a href="https://www.brex.com/journal" target="_blank" rel="noopener">journal</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">F</span>客戶關係<span class="dg-en">CRM</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="slate" data-href="https://attio.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Attio</div><img src="../references/dashboards/attio.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.20</span>
-          <h3>Attio<span class="zh">新派 CRM</span></h3>
-          <p>Notion × Airtable × Salesforce 三者合一。欄位可隨意拉、list 可切成 kanban / timeline / calendar。現代 CRM 的標竿。</p>
-          <div class="refs"><a href="https://attio.com" target="_blank" rel="noopener">product</a><a href="https://attio.com/blog" target="_blank" rel="noopener">blog</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="apri" data-href="https://www.hubspot.com/products/crm">
-        <div class="sc-img"><div class="sc-img-fallback">HubSpot</div><img src="../references/dashboards/hubspot.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.21</span>
-          <h3>HubSpot<span class="zh">傳統大型 CRM</span></h3>
-          <p>功能極多、介面要照顧非技術使用者。Contact / Company / Deal / Ticket 的四段式資訊架構是 B2B SaaS 的經典解法。</p>
-          <div class="refs"><a href="https://www.hubspot.com" target="_blank" rel="noopener">product</a><a href="https://www.hubspot.com/products/crm" target="_blank" rel="noopener">crm</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">G</span>AI 平台<span class="dg-en">AI / LLM Console</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="lav" data-href="https://www.anthropic.com/claude">
-        <div class="sc-img"><div class="sc-img-fallback">Anthropic Console</div><img src="../references/dashboards/anthropic-console.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.22</span>
-          <h3>Anthropic Console<span class="zh">Claude 開發者後台</span></h3>
-          <p>Workbench、prompt library、usage。配色極克制、以 Claude Orange 為單一強調色，是 2025 年新 LLM 後台的範本。</p>
-          <div class="refs"><a href="https://console.anthropic.com" target="_blank" rel="noopener">console</a><a href="https://docs.claude.com" target="_blank" rel="noopener">docs</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="mint" data-href="https://replicate.com/">
-        <div class="sc-img"><div class="sc-img-fallback">Replicate</div><img src="../references/dashboards/replicate.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.23</span>
-          <h3>Replicate<span class="zh">模型 host + playground</span></h3>
-          <p>每個模型都是一個 playground 頁。輸入右表單、輸出左側、API usage 拆 tab。模型 marketplace 的典型 layout。</p>
-          <div class="refs"><a href="https://replicate.com" target="_blank" rel="noopener">product</a><a href="https://replicate.com/explore" target="_blank" rel="noopener">explore</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="dash-group">
-    <h3 class="dash-group-head"><span class="dg-letter">H</span>內部後台<span class="dg-en">Internal Admin</span></h3>
-    <div class="styles-grid">
-
-      <div class="style-card" data-fallback="slate" data-href="https://ui.shadcn.com/examples/dashboard">
-        <div class="sc-img"><div class="sc-img-fallback">shadcn/ui Dashboard</div><img src="../references/dashboards/shadcn-dash.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.24</span>
-          <h3>shadcn/ui Dashboard<span class="zh">複製貼上後台樣板</span></h3>
-          <p>2025 年最常被 AI 生成的 dashboard 樣貌。Sidebar + Card KPI + Table + Chart，是 Claude / v0 / Cursor 的預設長相。</p>
-          <div class="refs"><a href="https://ui.shadcn.com/examples/dashboard" target="_blank" rel="noopener">example</a><a href="https://ui.shadcn.com/blocks" target="_blank" rel="noopener">blocks</a></div>
-        </div>
-      </div>
-
-      <div class="style-card" data-fallback="lav" data-href="https://tremor.so/">
-        <div class="sc-img"><div class="sc-img-fallback">Tremor</div><img src="../references/dashboards/tremor.png" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="sc-body">
-          <span class="sc-num">02.25</span>
-          <h3>Tremor<span class="zh">Dashboard 專用 React 元件</span></h3>
-          <p>React dashboard 元件庫的首選。Card、KPI、Chart、Table 都調教到 pixel-perfect，是 shadcn/ui 的分析頁補位。</p>
-          <div class="refs"><a href="https://tremor.so" target="_blank" rel="noopener">product</a><a href="https://blocks.tremor.so" target="_blank" rel="noopener">blocks</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="pullquote">
-    儀表板沒有唯一正解。Datadog 對、Plausible 也對——差在你的使用者每天要看幾分鐘。先問 <em>「給誰看、看多久」</em>，再選樣貌。
-  </div>
-</section>
-
-<section id="components">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">03 — Components</div>
-      <h2>樣式，不是像素</h2>
-    </div>
-    <p class="sec-lede">每種常見元件列出它能長的形狀 + 一個即時參考。按鈕和卡片下方直接 render 範例。</p>
-  </div>
-
-  <div class="comp-group">
-    <h3>按鈕 Buttons</h3>
-    <div class="cg-lede">Filled · Outline · Ghost · Soft · Gradient · 3D Brutalist · Shiny · Pill · Icon</div>
-    <div class="btn-samples">
-      <button type="button" class="btn btn--lav">Filled</button>
-      <button type="button" class="btn btn--outline">Outline</button>
-      <button type="button" class="btn btn--ghost">Ghost</button>
-      <button type="button" class="btn btn--soft">Soft</button>
-      <button type="button" class="btn btn--gradient">Gradient</button>
-      <button type="button" class="btn btn--dark">Dark</button>
-      <button type="button" class="btn btn--brutal">Brutal</button>
-      <button type="button" class="btn btn--shiny"><span>Shiny</span></button>
-      <button type="button" class="btn btn--pill">Pill</button>
-      <button type="button" class="btn btn--icon" aria-label="圖示按鈕">✦</button>
-    </div>
-    <table class="tbl">
-      <thead><tr><th>變體</th><th>範例連結</th></tr></thead>
-      <tbody>
-        <tr><td>Filled / Outline / Ghost / Soft</td><td><a href="https://ui.shadcn.com/docs/components/button" target="_blank" rel="noopener">shadcn</a>、<a href="https://m3.material.io/components/buttons" target="_blank" rel="noopener">m3</a></td></tr>
-        <tr><td>3D / Pressed brutalist</td><td><a href="https://neobrutalism.dev/components/button" target="_blank" rel="noopener">neobrutalism</a></td></tr>
-        <tr><td>Shiny / Gradient border</td><td><a href="https://magicui.design/docs/components/shiny-button" target="_blank" rel="noopener">magic ui</a></td></tr>
-        <tr><td>Pill / iOS 風</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/buttons" target="_blank" rel="noopener">apple hig</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="comp-group">
-    <h3>卡片 Cards</h3>
-    <div class="cg-lede">Bordered · Elevated · Glass · Bento · 3D-tilt · Neumorphic · Brutalist</div>
-    <div class="card-samples">
-      <div class="card-sample card-sample--border"><span class="cs-label">Bordered</span><span>1px line only</span></div>
-      <div class="card-sample card-sample--elev"><span class="cs-label">Elevated</span><span>Multi-stop shadow</span></div>
-      <div class="card-sample card-sample--glass"><span class="cs-label">Glass</span><span>Backdrop blur</span></div>
-      <div class="card-sample card-sample--bento"><span class="cs-label">Bento</span><span>Asymmetric tile</span></div>
-      <div class="card-sample card-sample--3d"><span class="cs-label">3D Tilt</span><span>Hover me</span></div>
-      <div class="card-sample card-sample--neu"><span class="cs-label">Neumorphic</span><span>Embossed</span></div>
-      <div class="card-sample card-sample--brutal"><span class="cs-label">Brutalist</span><span>Hard shadow</span></div>
-    </div>
-    <table class="tbl">
-      <thead><tr><th>變體</th><th>範例</th></tr></thead>
-      <tbody>
-        <tr><td>Bordered flat（shadcn 預設）</td><td><a href="https://ui.shadcn.com/docs/components/card" target="_blank" rel="noopener">shadcn</a></td></tr>
-        <tr><td>Bento tile</td><td><a href="https://bentogrids.com" target="_blank" rel="noopener">bentogrids</a></td></tr>
-        <tr><td>3D tilt on mousemove</td><td><a href="https://ui.aceternity.com/components/3d-card" target="_blank" rel="noopener">aceternity</a></td></tr>
-        <tr><td>Interactive hover-reveal</td><td><a href="https://magicui.design/docs/components/magic-card" target="_blank" rel="noopener">magic ui</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="comp-group">
-    <h3>輸入欄位 Inputs</h3>
-    <div class="cg-lede">Outlined · Underlined · Floating-label · Pill · Filled · cmdk · Combobox · OTP</div>
-    <table class="tbl">
-      <thead><tr><th>變體</th><th>範例</th></tr></thead>
-      <tbody>
-        <tr><td>Floating label（Material）</td><td><a href="https://m3.material.io/components/text-fields" target="_blank" rel="noopener">m3</a></td></tr>
-        <tr><td>Pill 搜尋</td><td><a href="https://heroui.com/docs/components/input" target="_blank" rel="noopener">heroui</a></td></tr>
-        <tr><td>Command palette ⌘K</td><td><a href="https://cmdk.paco.me" target="_blank" rel="noopener">cmdk</a></td></tr>
-        <tr><td>Combobox / autocomplete</td><td><a href="https://ariakit.org/examples/combobox" target="_blank" rel="noopener">ariakit</a></td></tr>
-        <tr><td>OTP（分格數字欄）</td><td><a href="https://input-otp.rodz.dev" target="_blank" rel="noopener">input-otp</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="comp-group" id="dropdowns">
-    <h3>下拉選單 Select / Dropdown <span style="font-size:11px; color:var(--apri-ink); background:var(--apri-tint); padding:3px 8px; border-radius:999px; vertical-align:middle; margin-left:6px; font-weight:500;">AI 最常忽略</span></h3>
-    <div class="cg-lede">Native select · Custom select · Combobox · Multi-select · Dropdown menu · Context menu · 手機 bottom sheet</div>
-    <p style="margin:0 0 16px; color:var(--ink-2); font-size:14px; line-height:1.6;">
-      AI 生成 UI 時，<strong>下拉選單</strong>幾乎都只處理「關閉」和「打開」兩個狀態就交卷。但真實的下拉需要 7+ 個互動狀態、鍵盤導覽、正確定位、深淺色各一套——忘了任何一項，使用者立刻發現。這張卡把下拉的 <strong>形狀</strong>、<strong>必要狀態</strong>、<strong>常犯的錯</strong>一次列完。
-    </p>
-
-    <div class="select-samples">
-      <div class="select-stack">
-        <div class="ss-label">Trigger · Default</div>
-        <button type="button" class="sel-trigger" aria-haspopup="listbox"><span>最新發文</span><span class="sel-chev">▾</span></button>
-      </div>
-      <div class="select-stack">
-        <div class="ss-label">Trigger · Pill</div>
-        <button type="button" class="sel-trigger" data-variant="pill" aria-haspopup="listbox"><span>依價格排序</span><span class="sel-chev">▾</span></button>
-      </div>
-      <div class="select-stack">
-        <div class="ss-label">Trigger · Ghost（表格內）</div>
-        <button type="button" class="sel-trigger" data-variant="ghost" aria-haspopup="listbox"><span>All status</span><span class="sel-chev">▾</span></button>
-      </div>
-      <div class="select-stack">
-        <div class="ss-label">Open · Menu（深色，macOS 風）</div>
-        <div class="sel-menu" role="listbox" aria-label="排序">
-          <div class="sel-item" data-state="selected" role="option" aria-selected="true">最新發文</div>
-          <div class="sel-item" data-state="focused" role="option">報價高到低</div>
-          <div class="sel-item" role="option">工時少到多</div>
-          <div class="sel-sep"></div>
-          <div class="sel-group-label">進階</div>
-          <div class="sel-item" role="option">依距離</div>
-          <div class="sel-item" data-state="disabled" role="option" aria-disabled="true">依評分（登入後可用）</div>
-        </div>
-      </div>
-    </div>
-
-    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">必要狀態 — AI 忘了就穿幫</h4>
-    <table class="tbl sel-states-table">
-      <thead><tr><th>狀態</th><th>視覺變化</th><th>為什麼重要</th></tr></thead>
-      <tbody>
-        <tr><td>idle / default</td><td>一般邊框、chevron 朝下</td><td>基礎樣式，別跳過。</td></tr>
-        <tr><td>hover</td><td>邊框變色或底色加深 (~6%)</td><td>游標 affordance，暗示可點擊。</td></tr>
-        <tr><td>focus-visible</td><td>2px outline + 2px offset（鍵盤專用）</td><td>Tab 進來的使用者看不到就失明。純 :focus 不夠，要用 :focus-visible。</td></tr>
-        <tr><td>open / expanded</td><td>chevron 翻轉 180°、trigger 底色加深、menu fade-in</td><td>chevron 不轉就像沒反應。</td></tr>
-        <tr><td>item hover / focused</td><td>整列底色高亮（參考 macOS 藍、Linear 灰、Shopify 綠）</td><td>游標和鍵盤要用「同一套」高亮，別做兩套。</td></tr>
-        <tr><td>item selected</td><td>前綴 ✓ 勾號 或 粗體 或 色點</td><td>打開選單時立刻知道「我現在選的是哪個」。</td></tr>
-        <tr><td>item disabled</td><td>opacity 40%、cursor not-allowed、tooltip 解釋為什麼</td><td>只變灰不解釋原因 = 爛體驗。</td></tr>
-        <tr><td>loading（遠端選項）</td><td>Skeleton 3 條 或 spinner</td><td>Async combobox 常見；空白等待 = 使用者以為當了。</td></tr>
-        <tr><td>empty（搜尋無結果）</td><td>「找不到〈keyword〉」+ 建議動作</td><td>別只顯示 "No results"。</td></tr>
-        <tr><td>error</td><td>trigger 紅色邊框、下方錯誤文字</td><td>必填漏選、網路失敗等。</td></tr>
-      </tbody>
-    </table>
-
-    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">鍵盤互動 — a11y 硬規則</h4>
-    <table class="tbl sel-states-table">
-      <thead><tr><th>按鍵</th><th>行為</th></tr></thead>
-      <tbody>
-        <tr><td>Space / Enter</td><td>關閉時：打開；開啟時：選中當下聚焦項</td></tr>
-        <tr><td>↓ / ↑</td><td>選單內移動 focus（不是游標）</td></tr>
-        <tr><td>Home / End</td><td>跳到第一 / 最後一項</td></tr>
-        <tr><td>Esc</td><td>關閉選單，focus 回 trigger</td></tr>
-        <tr><td>Tab</td><td>關閉選單，focus 離開</td></tr>
-        <tr><td>Type-to-select</td><td>打字跳到開頭匹配的項目（原生 select 的行為，Custom 常漏掉）</td></tr>
-      </tbody>
-    </table>
-
-    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">變體與參考函式庫</h4>
-    <table class="tbl">
-      <thead><tr><th>變體</th><th>情境</th><th>參考</th></tr></thead>
-      <tbody>
-        <tr><td>Native &lt;select&gt;</td><td>手機、無障礙要求極高的表單</td><td><a href="https://developer.mozilla.org/zh-TW/docs/Web/HTML/Element/select" target="_blank" rel="noopener">mdn</a></td></tr>
-        <tr><td>Custom Select（單選）</td><td>設計系統統一外觀</td><td><a href="https://ui.shadcn.com/docs/components/select" target="_blank" rel="noopener">shadcn</a>、<a href="https://www.radix-ui.com/primitives/docs/components/select" target="_blank" rel="noopener">radix</a></td></tr>
-        <tr><td>Combobox（可搜尋）</td><td>&gt;10 個選項、需要過濾</td><td><a href="https://ariakit.org/examples/combobox" target="_blank" rel="noopener">ariakit</a>、<a href="https://cmdk.paco.me" target="_blank" rel="noopener">cmdk</a></td></tr>
-        <tr><td>Multi-select / Tags</td><td>標籤、多類別選擇</td><td><a href="https://ui.shadcn.com/docs/components/combobox" target="_blank" rel="noopener">shadcn combobox</a>、<a href="https://react-select.com" target="_blank" rel="noopener">react-select</a></td></tr>
-        <tr><td>Dropdown Menu（動作）</td><td>⋯ 選單、kebab、使用者頭像選單</td><td><a href="https://ui.shadcn.com/docs/components/dropdown-menu" target="_blank" rel="noopener">shadcn</a>、<a href="https://www.radix-ui.com/primitives/docs/components/dropdown-menu" target="_blank" rel="noopener">radix</a></td></tr>
-        <tr><td>Context Menu（右鍵）</td><td>表格列、檔案瀏覽器</td><td><a href="https://www.radix-ui.com/primitives/docs/components/context-menu" target="_blank" rel="noopener">radix</a></td></tr>
-        <tr><td>手機 Bottom Sheet</td><td>手機取代 dropdown，避免點不到</td><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener">vaul</a>、<a href="https://ui.shadcn.com/docs/components/drawer" target="_blank" rel="noopener">shadcn drawer</a></td></tr>
-      </tbody>
-    </table>
-
-    <h4 style="margin:24px 0 8px; font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; font-weight:500;">常見的 AI 翻車點</h4>
-    <table class="tbl">
-      <thead><tr><th>錯誤</th><th>正解</th></tr></thead>
-      <tbody>
-        <tr><td>深色模式忘了做，menu 變透明白底白字</td><td>定義 light / dark 兩套 token，menu 是獨立 surface 不繼承 page bg。</td></tr>
-        <tr><td>只有 :hover 沒有 :focus-visible</td><td>兩個都要，而且用「同一套」高亮樣式。</td></tr>
-        <tr><td>選單展開蓋住 trigger / 被 viewport 切掉</td><td>用 floating-ui / radix 的 collision detection，自動上下翻。</td></tr>
-        <tr><td>選完沒收回、不知道選了啥</td><td>trigger 顯示選中的 label；開啟時選中項要有 ✓ 或高亮。</td></tr>
-        <tr><td>可搜尋但沒有「清除」按鈕</td><td>有輸入時 trigger 右側顯示 ×，一鍵清空。</td></tr>
-        <tr><td>多選 chip 滿到破版</td><td>限制 3 個 chip + 「+N」 overflow，hover 展開所有。</td></tr>
-        <tr><td>手機點不準（高度 32px）</td><td>手機最小 44×44，或整個切換成 bottom sheet。</td></tr>
-        <tr><td>Menu 一打開就動畫跑 500ms</td><td>UI chrome 的動畫 100-180ms 就好，久了只是卡。</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="comp-group">
-    <h3>導覽 · 表格 · 覆蓋層 Navigation / Tables / Overlays</h3>
-    <div class="cg-lede">Sidebar · Pill nav · ⌘K · Bottom sheet · Dense table · Sonner toast · Dialog · Popover</div>
-    <table class="tbl">
-      <thead><tr><th>類別</th><th>變體</th><th>範例</th></tr></thead>
-      <tbody>
-        <tr><td>Nav</td><td>Sidebar（可收合）</td><td><a href="https://ui.shadcn.com/docs/components/sidebar" target="_blank" rel="noopener">shadcn</a></td></tr>
-        <tr><td>Nav</td><td>浮動藥丸型</td><td><a href="https://linear.app" target="_blank" rel="noopener">linear</a></td></tr>
-        <tr><td>Nav</td><td>Mega menu（多欄）</td><td><a href="https://stripe.com" target="_blank" rel="noopener">stripe</a></td></tr>
-        <tr><td>Nav</td><td>Bottom sheet（手機）</td><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener">vaul</a></td></tr>
-        <tr><td>Table</td><td>TanStack Table（Headless，四大框架）</td><td><a href="https://tanstack.com/table/latest" target="_blank" rel="noopener">tanstack</a></td></tr>
-        <tr><td>Chart</td><td>Recharts（React 預設）</td><td><a href="https://recharts.org" target="_blank" rel="noopener">recharts</a></td></tr>
-        <tr><td>Chart</td><td>Tremor（dashboard 元件）</td><td><a href="https://www.tremor.so" target="_blank" rel="noopener">tremor</a></td></tr>
-        <tr><td>Chart</td><td>Apache ECharts（100K+ 資料點）</td><td><a href="https://echarts.apache.org" target="_blank" rel="noopener">echarts</a></td></tr>
-        <tr><td>Overlay</td><td>Dialog / Sheet</td><td><a href="https://ui.shadcn.com/docs/components/dialog" target="_blank" rel="noopener">shadcn</a></td></tr>
-        <tr><td>Overlay</td><td>Sonner toast（堆疊）</td><td><a href="https://sonner.emilkowal.ski" target="_blank" rel="noopener">sonner</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="colors">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">04 — Color</div>
-      <h2>系統，不是色票</h2>
-    </div>
-    <p class="sec-lede">用 Radix 12 階 / Tailwind v4 OKLCH / Material 3 色調系統，不要臨時配色 hex。每一階都有它的職責。</p>
-  </div>
-
-  <div class="two-col">
-    <div>
-      <h3 class="col-head">現代配色函式庫</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Tailwind v4</td><td><a href="https://tailwindcss.com/docs/colors" target="_blank" rel="noopener">OKLCH 50–950</a></td></tr>
-          <tr><td>Radix Colors</td><td><a href="https://www.radix-ui.com/colors" target="_blank" rel="noopener">12 階語意</a></td></tr>
-          <tr><td>shadcn themes</td><td><a href="https://ui.shadcn.com/themes" target="_blank" rel="noopener">zinc / stone / slate</a></td></tr>
-          <tr><td>Open Color</td><td><a href="https://yeun.github.io/open-color/" target="_blank" rel="noopener">13 色相 × 10 階</a></td></tr>
-          <tr><td>Material 3</td><td><a href="https://m3.material.io/styles/color/system/overview" target="_blank" rel="noopener">動態色調</a></td></tr>
-          <tr><td>Apple System Colors</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/color" target="_blank" rel="noopener">語意色</a></td></tr>
-          <tr><td>Fluent 2</td><td><a href="https://fluent2.microsoft.design/color" target="_blank" rel="noopener">品牌 + 中性色</a></td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="col-head" style="margin-top:32px;">生成與策展工具</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Coolors</td><td><a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a></td></tr>
-          <tr><td>Huemint</td><td><a href="https://huemint.com" target="_blank" rel="noopener">AI 配色</a></td></tr>
-          <tr><td>Realtime Colors</td><td><a href="https://realtimecolors.com" target="_blank" rel="noopener">配色即時套 UI 預覽</a></td></tr>
-          <tr><td>UI Colors</td><td><a href="https://uicolors.app" target="_blank" rel="noopener">Tailwind 配色產生器</a></td></tr>
-          <tr><td>OKLCH generator</td><td><a href="https://oklch.com" target="_blank" rel="noopener">oklch.com</a></td></tr>
-          <tr><td>Leonardo</td><td><a href="https://leonardocolor.io" target="_blank" rel="noopener">對比驅動</a></td></tr>
-          <tr><td>Harmonizer</td><td><a href="https://harmonizer.evilmartians.io" target="_blank" rel="noopener">OKLCH + APCA</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div>
-      <h3 class="col-head">熱門品牌配色（2025–2026）</h3>
-      <p class="mute-note">反向還原推算，上線前要對照官方 brand kit 驗證。</p>
-      <div class="swatches">
-        <div class="swatch"><div class="chip" style="background:#5E6AD2"></div><div class="meta"><div class="name">Linear</div><div class="hex">#5E6AD2 / #222326</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#0070F3"></div><div class="meta"><div class="name">Vercel</div><div class="hex">#0070F3 on #000</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#635BFF"></div><div class="meta"><div class="name">Stripe</div><div class="hex">#635BFF / #0A2540</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#DA7756"></div><div class="meta"><div class="name">Anthropic</div><div class="hex">#DA7756 on #F5F0E8</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#3ECF8E"></div><div class="meta"><div class="name">Supabase</div><div class="hex">#3ECF8E / #1C1C1C</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#FF6363"></div><div class="meta"><div class="name">Raycast</div><div class="hex">#FF6363 / #171717</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#1DB954"></div><div class="meta"><div class="name">Spotify</div><div class="hex">#1DB954 / #191414</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#0075DE"></div><div class="meta"><div class="name">Notion</div><div class="hex">#0075DE on 米白</div></div></div>
-      </div>
-
-      <h3 class="col-head" style="margin-top:32px;">無障礙 Accessibility</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>WCAG 2.1 AA/AAA</td><td><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener">內文 4.5:1 / 大字 3:1</a></td></tr>
-          <tr><td>APCA（WCAG 3 草案）</td><td><a href="https://www.myndex.com/APCA/" target="_blank" rel="noopener">更貼近視覺</a></td></tr>
-          <tr><td>Contrast Grid</td><td><a href="https://contrast-grid.eightshapes.com" target="_blank" rel="noopener">配對矩陣</a></td></tr>
-          <tr><td>colorjs.io / culori</td><td><a href="https://colorjs.io" target="_blank" rel="noopener">OKLCH 色彩運算</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="type">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">05 — Typography</div>
-      <h2>15 支字型，7 種配對</h2>
-    </div>
-    <p class="sec-lede">用可變字體（variable font），帶 weight / slant / opt-size 軸。顯示字配內文字各挑一支，絕對不要三支。</p>
-  </div>
-
-  <div class="two-col">
-    <div>
-      <h3 class="col-head">值得裝起來的可變字體</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Inter</td><td class="mute">UI sans 預設</td><td><a href="https://rsms.me/inter/" target="_blank" rel="noopener">rsms.me</a></td></tr>
-          <tr><td>Geist</td><td class="mute">Vercel sans + mono</td><td><a href="https://vercel.com/font" target="_blank" rel="noopener">vercel</a></td></tr>
-          <tr><td>IBM Plex</td><td class="mute">Sans + Serif + Mono 家族</td><td><a href="https://www.ibm.com/plex/" target="_blank" rel="noopener">ibm.com</a></td></tr>
-          <tr><td>JetBrains Mono</td><td class="mute">開發者 mono</td><td><a href="https://www.jetbrains.com/mono/" target="_blank" rel="noopener">jetbrains</a></td></tr>
-          <tr><td>Satoshi</td><td class="mute">免費幾何 sans</td><td><a href="https://www.fontshare.com/fonts/satoshi" target="_blank" rel="noopener">fontshare</a></td></tr>
-          <tr><td>Instrument Serif</td><td class="mute">免費顯示 serif</td><td><a href="https://fonts.google.com/specimen/Instrument+Serif" target="_blank" rel="noopener">google</a></td></tr>
-          <tr><td>Fraunces</td><td class="mute">表現力強的可變 serif</td><td><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">google</a></td></tr>
-          <tr><td>Berkeley Mono</td><td class="mute">AI/dev 愛用 mono（付費）</td><td><a href="https://berkeleygraphics.com/typefaces/berkeley-mono/" target="_blank" rel="noopener">berkeleygraphics</a></td></tr>
-          <tr><td>Söhne / Tiempos</td><td class="mute">AI 品牌 pair（Klim 付費）</td><td><a href="https://klim.co.nz" target="_blank" rel="noopener">klim.co.nz</a></td></tr>
-          <tr><td>PP Editorial New</td><td class="mute">Pangram 的編輯經典</td><td><a href="https://pangrampangram.com" target="_blank" rel="noopener">pangram</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div>
-      <h3 class="col-head">配對模式</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Serif 顯示字 + Sans 內文</td><td class="mute">PP Editorial + Inter — Anthropic</td></tr>
-          <tr><td>全大寫 mono 標籤 + Sans 內文</td><td class="mute">JetBrains Mono + Inter — Linear、Vercel</td></tr>
-          <tr><td>全 Mono</td><td class="mute">Berkeley Mono — Cursor、E2B</td></tr>
-          <tr><td>Sans 顯示字 + Serif 內文</td><td class="mute">Geist + Charter — 開發者部落格</td></tr>
-          <tr><td>只用可變 grotesque</td><td class="mute">Inter 顯示 + Inter 內文（不同字重）</td></tr>
-          <tr><td>人文 sans + Serif 顯示字</td><td class="mute">Figtree + Fraunces — DTC 健康品牌</td></tr>
-          <tr><td>以數字為先（tabular）</td><td class="mute">Inter + <code>tnum</code> + mono ID</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="col-head" style="margin-top:32px;">流體字級</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Utopia type calc</td><td><a href="https://utopia.fyi/type/calculator/" target="_blank" rel="noopener">utopia.fyi/type</a></td></tr>
-          <tr><td>Fluid Typescale</td><td><a href="https://fluid-typescale.com" target="_blank" rel="noopener">fluid-typescale.com</a></td></tr>
-          <tr><td>Modular Scale</td><td><a href="https://www.modularscale.com" target="_blank" rel="noopener">modularscale.com</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="motion">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">06 — Motion</div>
-      <h2>挑兩個函式庫，不要十三個</h2>
-    </div>
-    <p class="sec-lede">預設配方：Motion 做元件，GSAP + Lenis 做滾動編排 hero。其他看情況再加。</p>
-  </div>
-
-  <table class="tbl">
-    <thead><tr><th>函式庫</th><th>角色</th><th>連結</th></tr></thead>
-    <tbody>
-      <tr><td>Motion</td><td>React 宣告式；手勢、佈局。<code>npm i motion</code></td><td><a href="https://motion.dev" target="_blank" rel="noopener">motion.dev</a></td></tr>
-      <tr><td>GSAP</td><td>時間軸 + ScrollTrigger。Webflow 收購後 2024/11 起免費 MIT。</td><td><a href="https://gsap.com" target="_blank" rel="noopener">gsap.com</a></td></tr>
-      <tr><td>Lenis</td><td>平滑滾動；搭 GSAP ScrollTrigger。</td><td><a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">github</a></td></tr>
-      <tr><td>Theatre.js</td><td>時間軸編輯器，做複雜編排。</td><td><a href="https://www.theatrejs.com" target="_blank" rel="noopener">theatrejs</a></td></tr>
-      <tr><td>View Transitions API</td><td>瀏覽器原生頁面轉場。</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API" target="_blank" rel="noopener">mdn</a></td></tr>
-      <tr><td>AutoAnimate</td><td>零設定的佈局動畫。</td><td><a href="https://auto-animate.formkit.com" target="_blank" rel="noopener">formkit</a></td></tr>
-      <tr><td>React Spring</td><td>物理彈簧。</td><td><a href="https://www.react-spring.dev" target="_blank" rel="noopener">react-spring</a></td></tr>
-      <tr><td>Rive</td><td>互動式 state-machine 動畫。</td><td><a href="https://rive.app" target="_blank" rel="noopener">rive.app</a></td></tr>
-      <tr><td>Lottie</td><td>After Effects → JSON 向量動畫。</td><td><a href="https://airbnb.io/lottie" target="_blank" rel="noopener">airbnb.io/lottie</a></td></tr>
-      <tr><td>Three.js / R3F</td><td>WebGL；React 用 React Three Fiber。</td><td><a href="https://r3f.docs.pmnd.rs" target="_blank" rel="noopener">r3f</a></td></tr>
-      <tr><td>Spline</td><td>3D 設計工具 + React runtime。</td><td><a href="https://spline.design" target="_blank" rel="noopener">spline</a></td></tr>
-    </tbody>
-  </table>
-
-  <div class="pullquote">
-    UI 微互動 <strong>100–200 ms</strong>。轉場 <strong>250–350 ms</strong>。編排 <strong>500–800 ms</strong>。Hero / 滾動 <strong>1–4 秒</strong>。項目之間 stagger 40–80 ms。永遠尊重 <code>prefers-reduced-motion</code>。
-  </div>
-</section>
-
-<section id="creators">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">07 — Creators</div>
-      <h2>IG 書架</h2>
-    </div>
-    <p class="sec-lede">四個帳號，每個抓了 10 張 reel 的 UI 第一幀。其中一個是轉貼者，箭頭指回原創。點圖片跳 IG 原 reel，點帳號跳個人頁。</p>
-  </div>
-
-  <article class="creator">
-    <div class="creator-head">
+<main>
+  <section class="sec" id="templates">
+    <div class="sec-head">
       <div>
-        <h3><a href="https://www.instagram.com/felvrabr/" target="_blank" rel="noopener">Felvra</a></h3>
-        <div class="creator-handle">⌘ <a href="https://www.instagram.com/felvrabr/" target="_blank" rel="noopener">@felvrabr</a></div>
-        <div class="creator-meta"><span>4,154 粉絲</span><span>37 則貼文</span><span>São Paulo, BR</span></div>
+        <h2>版型<span data-count="templates"></span></h2>
+        <p>點圖看大圖。選幾個當整體方向，第一個選的是主方向。</p>
       </div>
-      <p>巴西工作室，用「航太任務控制」的品牌概念包裝。IG grid 是對外招牌；真正的作品集在 <a href="https://felvra.com.br" target="_blank" rel="noopener">felvra.com.br</a>（下方第 07 區深度展示）。風格：暗色土系調、編輯義式斜體 serif 品牌字、iPad mockup 配大型 letter-spaced 字樣背景。</p>
     </div>
-    <div class="gallery">
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/DfXkf0FhMo8/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/01_DfXkf0FhMo8.png" alt="Mega Capotaria Náutica"></div><div class="caption"><span>Mega Capotaria</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/DfaGZiohW9K/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/02_DfaGZiohW9K.png" alt="Fulor de Kjú"></div><div class="caption"><span>Fulor de Kjú 菜單</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/p/Df4Shdgmafx/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/03_Df4Shdgmafx.png" alt="Caféra Coffee Farm OS"></div><div class="caption"><span>Caféra 咖啡農場 OS</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/Df11SNlBqyY/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/04_Df11SNlBqyY.png" alt="Mega scroll motion"></div><div class="caption"><span>Mega scroll 動態</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/p/Df11OjZFT5G/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/05_Df11OjZFT5G.png" alt="Vinora Vineyard OS"></div><div class="caption"><span>Vinora 酒莊 OS</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/Dfz3pTBByuS/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/06_Dfz3pTBByuS.png" alt="Caféra landscape"></div><div class="caption"><span>Caféra landscape</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/DfzNi0Dh5nQ/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/07_DfzNi0Dh5nQ.png" alt="Sofogo"></div><div class="caption"><span>Sofogo 漢堡店</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/p/DfxuCOvmTJw/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/08_DfxuCOvmTJw.png" alt="Bruto"></div><div class="caption"><span>Bruto 漢堡 landing</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/reel/Dfui4V5BMbz/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/09_Dfui4V5BMbz.png" alt="Verdan detail"></div><div class="caption"><span>Verdan 農場 detail</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/felvrabr/p/DfuhN08lTWN/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/felvrabr/ui/10_DfuhN08lTWN.png" alt="Verdan Farm OS"></div><div class="caption"><span>Verdan Farm OS</span><span>↗</span></div></a>
-    </div>
-  </article>
+    <div class="filters" data-filter="templates"></div>
+    <div class="grid grid--tpl" data-list="templates"></div>
+  </section>
 
-  <article class="creator">
-    <div class="creator-head">
+  <section class="sec" id="components">
+    <div class="sec-head">
       <div>
-        <h3><a href="https://www.instagram.com/code.xr/" target="_blank" rel="noopener">code.xr</a></h3>
-        <div class="creator-handle">⌘ <a href="https://www.instagram.com/code.xr/" target="_blank" rel="noopener">@code.xr</a></div>
-        <div class="creator-meta"><span>124K 粉絲</span><span>Kashmir, IN</span><span class="pill-warn">▲ 轉貼 Felvra</span></div>
+        <h2>元件<span data-count="components"></span></h2>
+        <p>每個都能直接操作。「程式碼」就是畫面上這顆元件的 HTML 和 CSS。</p>
       </div>
-      <p>Arastoo 的帳號。在 Topmate 賣 source code。轉貼 Felvra 的 reel — 用 IG 的自動跳轉行為驗證。還是有用當作「海報式 UI 縮圖」的濃縮版參考（粗黑底 + 大字 wordmark + React/Framer 標籤）。</p>
     </div>
-    <div class="gallery">
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DY9pE1qzMhv/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/01_DY9pE1qzMhv.png" alt="OTP V2"></div><div class="caption"><span>OTP V2 封面</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DbGJsr5TFxN/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/02_DbGJsr5TFxN.png" alt="OTP v5"></div><div class="caption"><span>OTP v5 封面</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/Dac7xfXzudX/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/03_Dac7xfXzudX.png" alt="Payment Checkout"></div><div class="caption"><span>Payment Checkout</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DaK6PRHT1f_/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/04_DaK6PRHT1f_.png" alt="Lamp Login"></div><div class="caption"><span>Lamp Login</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/Df2Dqhlz2Xv/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/05_Df2Dqhlz2Xv.png" alt="Finora dashboard"></div><div class="caption"><span>Finora 財務儀表板</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DfzdHj5T56D/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/06_DfzdHj5T56D.png" alt="Nova admin"></div><div class="caption"><span>Nova 電商 admin</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DfyxaGyThls/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/07_DfyxaGyThls.png" alt="Glassy menu"></div><div class="caption"><span>Glassy Menu</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/Dfw4gEmz87N/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/08_Dfw4gEmz87N.png" alt="Lumen sidebar"></div><div class="caption"><span>Lumen 曲線 sidebar</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DfwyYB6TGO2/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/09_DfwyYB6TGO2.png" alt="Ember dashboard"></div><div class="caption"><span>Ember 紫色玻璃擬態</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/code.xr/reel/DfuS2Jbzsjt/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/code.xr/ui/10_DfuS2Jbzsjt.png" alt="Skeuomorphism"></div><div class="caption"><span>擬物化木質儀表板</span><span>↗</span></div></a>
-    </div>
-  </article>
+    <div class="filters" data-filter="components"></div>
+    <div class="grid grid--cmp" data-list="components"></div>
+  </section>
 
-  <article class="creator">
-    <div class="creator-head">
+  <section class="sec" id="fonts">
+    <div class="sec-head">
       <div>
-        <h3><a href="https://www.instagram.com/thearseniodev/" target="_blank" rel="noopener">thearseniodev</a></h3>
-        <div class="creator-handle">⌘ <a href="https://www.instagram.com/thearseniodev/" target="_blank" rel="noopener">@thearseniodev</a></div>
-        <div class="creator-meta"><span>5,252 粉絲</span><span>追蹤 19</span><span>textura.us</span></div>
+        <h2>字型<span data-count="fonts"></span></h2>
+        <p>全部是真的載入的字型。改上面的文字看自己的內容排起來怎樣，滑桿調字重。</p>
       </div>
-      <p>Arsenio 的開發者帳號。內容：AI + Claude Opus 5.5 + MCP 高端網頁設計 — 編輯字型、3D 電影感 hero、大量留白。每則貼文的 caption 都是「留言 X 我 DM 你」的行銷漏斗。雖然在賣東西，內容本身很到位。</p>
     </div>
-    <div class="gallery">
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/Dd9nhiOyrZU/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/01_Dd9nhiOyrZU.png" alt="Relay"></div><div class="caption"><span>Relay · 自動化</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DchCTyCiNOH/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/02_DchCTyCiNOH.png" alt="Creative Studio"></div><div class="caption"><span>Creative Studio</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/Dfpt4GoKDRG/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/03_Dfpt4GoKDRG.png" alt="Holder"></div><div class="caption"><span>Holder 企金</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/Dfm3qcggx3m/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/04_Dfm3qcggx3m.png" alt="NFT Wallet"></div><div class="caption"><span>NFT Wallet</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DfkKdXSgYXU/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/05_DfkKdXSgYXU.png" alt="Relay neon"></div><div class="caption"><span>Relay 綠色霓虹</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/Dfh-rDuABDb/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/06_Dfh-rDuABDb.png" alt="Creative Studio tokens"></div><div class="caption"><span>色彩 token 疊層</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DfcfdZwAAEM/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/07_DfcfdZwAAEM.png" alt="Lumen fintech"></div><div class="caption"><span>Lumen 紫色 fintech</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DfaPe8TKE1X/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/08_DfaPe8TKE1X.png" alt="Add the glow"></div><div class="caption"><span>Add the glow</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DfVlIwHISSv/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/09_DfVlIwHISSv.png" alt="Motion instead"></div><div class="caption"><span>Motion instead of chrome</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/thearseniodev/reel/DfSdLMWulm1/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/thearseniodev/ui/10_DfSdLMWulm1.png" alt="Behind the glass"></div><div class="caption"><span>Behind the glass</span><span>↗</span></div></a>
+    <div class="font-tools">
+      <label>試排文字 <input type="text" id="font-text" placeholder="輸入自己的文字，所有字型一起換"></label>
+      <label>大小 <input type="range" id="font-size" min="18" max="64" value="30"><output id="font-size-out">30px</output></label>
     </div>
-  </article>
+    <div class="filters" data-filter="fonts"></div>
+    <div class="grid grid--font" data-list="fonts"></div>
+    <h3 class="sub-head" id="pairings">字型配對</h3>
+    <div class="grid grid--font" data-list="pairings"></div>
+  </section>
 
-  <article class="creator">
-    <div class="creator-head">
+  <section class="sec" id="motions">
+    <div class="sec-head">
       <div>
-        <h3><a href="https://www.instagram.com/ui.iliasmiah000/" target="_blank" rel="noopener">ui.iliasmiah000</a></h3>
-        <div class="creator-handle">⌘ <a href="https://www.instagram.com/ui.iliasmiah000/" target="_blank" rel="noopener">@ui.iliasmiah000</a></div>
-        <div class="creator-meta"><span>8,193 粉絲</span><span>Founder @helloconfidency</span></div>
+        <h2>動畫<span data-count="motions"></span></h2>
+        <p>按「重播」再看一次；標「滑過」的要用滑鼠移上去。時長和曲線是建議值。</p>
       </div>
-      <p>原創 SaaS 產品 mock — 儀表板、週報 email、營收 / 利潤表。無轉貼無浮水印。10 張都是同一個產品 <strong>Wayline</strong>（fleet SaaS）的不同畫面，近乎完整的多畫面儀表板參考組。</p>
     </div>
-    <div class="gallery">
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df4IlpFhXCF/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/01_Df4IlpFhXCF.png" alt="Team & roles"></div><div class="caption"><span>Team &amp; roles</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df365W6BoUF/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/02_Df365W6BoUF.png" alt="Agents"></div><div class="caption"><span>Agents &amp; approvals</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df3tG82BMVl/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/03_Df3tG82BMVl.png" alt="Weekly reports"></div><div class="caption"><span>Weekly reports</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df3fV90BvwP/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/04_Df3fV90BvwP.png" alt="Billing"></div><div class="caption"><span>Billing 發票</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df3Rt9phLdG/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/05_Df3Rt9phLdG.png" alt="Detention claim"></div><div class="caption"><span>Detention claim detail</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df3D5T7hdt-/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/06_Df3D5T7hdt-.png" alt="Compliance"></div><div class="caption"><span>Compliance</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df22JZVhNYB/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/07_Df22JZVhNYB.png" alt="Maintenance"></div><div class="caption"><span>Maintenance kanban</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df2odOohsZh/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/08_Df2odOohsZh.png" alt="Driver profile"></div><div class="caption"><span>Driver profile</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df2avFbh2q9/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/09_Df2avFbh2q9.png" alt="Fleet"></div><div class="caption"><span>Fleet 42/58</span><span>↗</span></div></a>
-      <a class="frame" href="https://www.instagram.com/ui.iliasmiah000/reel/Df2NDFnhH7l/" target="_blank" rel="noopener"><div class="img-wrap"><img src="../references/ui.iliasmiah000/ui/10_Df2NDFnhH7l.png" alt="Route agent"></div><div class="caption"><span>Route agent</span><span>↗</span></div></a>
-    </div>
-    <div class="cohort-note"><strong>⚡ 整組看</strong>：10 張都是同一個 Wayline fleet SaaS 的不同畫面 — Settings / Team / Agents / Reports / Billing / Detention / Compliance / Maintenance / Driver / Fleet / Route agent。</div>
-  </article>
+    <div class="filters" data-filter="motions"></div>
+    <div class="grid grid--mo" data-list="motions"></div>
+  </section>
+</main>
 
-</section>
-
-<section id="studio">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">08 — Studio Deep-Dive</div>
-      <h2>Felvra，近距離看</h2>
-    </div>
-    <p class="sec-lede">巴西工作室，用任務控制中心的敘事和六個 scroll-driven 上線案例。我們第一個會想抄的參考。</p>
+<dialog class="lightbox" id="lightbox">
+  <button class="lb-close" type="button" aria-label="關閉" data-close>×</button>
+  <div class="lb-img"><img alt=""></div>
+  <div class="lb-side">
+    <div class="tag lb-group"></div>
+    <h3 class="lb-title"></h3>
+    <p class="lb-desc"></p>
+    <div class="lb-links"></div>
+    <code class="tag lb-id"></code>
+    <div class="lb-actions"><button type="button" class="pick lb-pick" aria-pressed="false">選取</button></div>
   </div>
+</dialog>
 
-  <div class="felvra-hero">
-    <div class="text">
-      <h3>「Built to be trusted.」</h3>
-      <p>首頁 hero 是國際太空站的 cupola 俯視地球。作品集頁 hero 是 NASA 毅力號拍的 Jezero 隕石坑，標題<strong>「Base Felvra · Diário de bordo」</strong>（基地 · 航行日誌）。滾動鎖定的區塊字面意義地在「下降高度」：<code>ALTITUDE 408 km</code>、<code>349 km</code>，一路到觀眾「著陸」在雲朵上方的聯絡表單。編號步驟寫著 <code>01 / IDEIA → 02 / FORMA → 03 / CÓDIGO → 04 / NO AR → 05 / O QUE FAZEMOS</code>，像任務清單。</p>
-      <p class="note">這個比喻 — <strong>把做軟體當作發射任務，上線像登陸</strong> — 是這個品牌最獨特的地方。值得整套偷過來。</p>
-    </div>
-    <div>
-      <a class="proj" href="https://felvra.com.br" target="_blank" rel="noopener">
-        <div class="img-wrap"><img src="../references/felvra-site/01c_home_hero.png" alt="Felvra 首頁 hero"></div>
-        <div class="proj-meta"><h4>felvra.com.br</h4><div class="tagline">首頁 hero · ISS cupola 俯視地球</div><div class="visit">造訪網站 ↗</div></div>
-      </a>
-    </div>
+<aside class="tray" id="tray" aria-label="已選項目與提示詞">
+  <div class="tray-head" id="tray-head">
+    <span class="tray-count" id="tray-count">0</span>
+    <b>已選項目</b>
+    <span class="spacer"></span>
+    <button class="tray-toggle" type="button" aria-label="收合面板" aria-expanded="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
   </div>
-
-  <h3 class="col-head" style="margin-bottom:6px;">作品集：IG feed 當作品集</h3>
-  <p class="mute-note"><code>/portfolio</code> 是把他們的 Instagram 當作原生卡片渲染出來 — 自動吸入輪播和 reel，有上線網站就配「Visitar o site」CTA。這個架構本身就是個可重用的模式。</p>
-
-  <div class="proj-row" style="margin-top:20px; margin-bottom: 36px;">
-    <a class="proj" href="../references/felvra-site/02_portfolio_hero.png" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/02_portfolio_hero.png" alt="Felvra portfolio hero"></div>
-      <div class="proj-meta"><h4>Base Felvra · Diário de bordo</h4><div class="tagline">作品集 hero 用 Jezero 隕石坑</div></div>
-    </a>
-    <a class="proj" href="../references/felvra-site/02c_portfolio_feed_mid.png" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/02c_portfolio_feed_mid.png" alt="Felvra portfolio feed"></div>
-      <div class="proj-meta"><h4>Posts novos entram sozinhos</h4><div class="tagline">IG-mirror feed 含輪播 + reel</div></div>
-    </a>
-  </div>
-
-  <h3 class="col-head" style="margin-bottom:6px;">六個上線案例，六個 scroll 戲碼</h3>
-  <p class="mute-note">每個上線案例都掛在一個量身訂做的 scroll-driven 電影感時刻。不是 mockup — 是上線運作的網站。</p>
-
-  <div class="proj-row" style="margin-top:20px;">
-    <a class="proj" href="https://bruto-burger-nu.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/05_project_bruto_hero.png" alt="Bruto 漢堡"></div>
-      <div class="proj-meta"><h4>Bruto</h4><div class="tagline">作者漢堡店 — 「漢堡掉落到盤子裡」的 scroll 動畫、橫向菜單條、純黑底 + 米白 serif + 朱砂紅</div><div class="visit">bruto-burger-nu.vercel.app ↗</div></div>
-    </a>
-    <a class="proj" href="https://stoflex.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/06_project_stoflex_hero.png" alt="Stoflex 3D"></div>
-      <div class="proj-meta"><h4>Stoflex</h4><div class="tagline">沙發工廠 — 3D 沙發配置器、米沙底 + 手繪義式斜體 serif、「Entrar na sala」入場門</div><div class="visit">stoflex.vercel.app ↗</div></div>
-    </a>
-  </div>
-
-  <div class="proj-row">
-    <a class="proj" href="https://fulordekju.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/07_project_fulordekju_hero.png" alt="Fulor de Kjú"></div>
-      <div class="proj-meta"><h4>Fulor de Kjú</h4><div class="tagline">亞馬遜餐廳插畫風 — 森林綠 + 骨白 + 朱砂紅 CTA、西部 / 馬戲團風顯示 serif、插畫晚餐場景</div><div class="visit">fulordekju.vercel.app ↗</div></div>
-    </a>
-    <a class="proj" href="https://megacapotarianautica.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/08_project_megacapotaria_hero.png" alt="Mega Capotaria"></div>
-      <div class="proj-meta"><h4>Mega Capotaria Náutica</h4><div class="tagline">船舶包覆業者 — hero 影片是 3D 遊艇抵達碼頭，海洋配色</div><div class="visit">megacapotarianautica.vercel.app ↗</div></div>
-    </a>
-  </div>
-
-  <div class="proj-row">
-    <a class="proj" href="https://amparra.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/09_project_amparra_hero.png" alt="Amparra"></div>
-      <div class="proj-meta"><h4>Amparra</h4><div class="tagline">診所管理 SaaS — 深海軍藍 + 暖黃窗燈 + 青色，3D 等距診所隨工作日平移</div><div class="visit">amparra.vercel.app ↗</div></div>
-    </a>
-    <a class="proj" href="https://esquadrifacio.vercel.app" target="_blank" rel="noopener">
-      <div class="img-wrap"><img src="../references/felvra-site/10_project_esquadrifacio_hero.png" alt="Esquadrifácio"></div>
-      <div class="proj-meta"><h4>Esquadrifácio</h4><div class="tagline">鋁窗建材官網 — 午夜藍 + 青 + 米白，有尺規刻度的「F」logo，GPS 座標 <code>[21° 03' S 49° 41' O]</code> 當裝飾微文字</div><div class="visit">esquadrifacio.vercel.app ↗</div></div>
-    </a>
-  </div>
-
-</section>
-
-<section id="tools">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">09 — Open Source Tools</div>
-      <h2>裝了什麼。待裝什麼</h2>
-    </div>
-    <p class="sec-lede">參考用的 repo 放在 <code>tools/</code>。用 <code>scripts/clone-refs.sh</code> 一鍵重建。<code>INSTALL.md</code> 寫了手動 plugin 指令。</p>
-  </div>
-
-  <div class="two-col">
-    <div>
-      <h3 class="col-head">已裝</h3>
-      <table class="tbl">
-        <thead><tr><th>名稱</th><th>功能</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener">dimensional-drawing</a></td><td>把 UI 元件變 Apple 技術圖。cp 在 <code>~/.claude/skills/</code>。</td></tr>
-          <tr><td><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener">dimensional-drawing-motion</a></td><td>把技術圖變約 10 秒動畫。</td></tr>
-          <tr><td><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropic/design-critique</a></td><td>第一方結構化設計回饋。</td></tr>
-          <tr><td><a href="https://github.com/superdesigndev/superdesign" target="_blank" rel="noopener">superdesign</a></td><td>目前最接近 AI 產品設計師的 skill。</td></tr>
-          <tr><td><a href="https://github.com/gnurio/refactoring-ui-plugin" target="_blank" rel="noopener">refactoring-ui-plugin</a></td><td>對照 Refactoring UI 十條啟發式評分。</td></tr>
-          <tr><td><a href="https://github.com/educlopez/ui-craft" target="_blank" rel="noopener">ui-craft</a></td><td>Anti-slop 設計品質系統。</td></tr>
-          <tr><td><a href="https://github.com/squizai/CC_skillz_marketplace" target="_blank" rel="noopener">squizai CC_skillz</a></td><td>UI 元件 / a11y / testing。</td></tr>
-          <tr><td><a href="https://github.com/jnsahaj/tweakcn" target="_blank" rel="noopener">tweakcn</a></td><td>shadcn 主題視覺編輯器。</td></tr>
-          <tr><td><a href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">screenshot-to-code</a></td><td>截圖 → UI 的 prompt 參考。</td></tr>
-          <tr><td><a href="https://github.com/stackblitz/bolt.new" target="_blank" rel="noopener">bolt.new</a></td><td>可執行代理人做 UI 的 prompt 參考。</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="col-head" style="margin-top:32px;">npm 套件</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td><a href="https://styledictionary.com" target="_blank" rel="noopener">style-dictionary</a></td><td class="mute">設計 token 轉換（W3C DTCG）</td></tr>
-          <tr><td><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">@axe-core/playwright</a></td><td class="mute">無障礙自檢</td></tr>
-          <tr><td><a href="https://cva.style" target="_blank" rel="noopener">class-variance-authority</a></td><td class="mute">元件變體 API</td></tr>
-          <tr><td><a href="https://github.com/dcastil/tailwind-merge" target="_blank" rel="noopener">tailwind-merge</a></td><td class="mute">Tailwind className 衝突合併</td></tr>
-          <tr><td><a href="https://github.com/lukeed/clsx" target="_blank" rel="noopener">clsx</a></td><td class="mute">條件式 className 組合</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div>
-      <h3 class="col-head">待裝（需手動）</h3>
-      <p class="mute-note">要在 Claude Code TUI 內安裝 — 詳見 <code>INSTALL.md</code>。</p>
-      <table class="tbl">
-        <tbody>
-          <tr><td>design-critique</td><td>/plugin install</td></tr>
-          <tr><td>superdesign</td><td>/plugin install</td></tr>
-          <tr><td>refactoring-ui</td><td>/plugin install</td></tr>
-          <tr><td>ui-craft</td><td>/plugin install</td></tr>
-          <tr><td>squizai suite</td><td>/plugin install</td></tr>
-          <tr><td>shadcn MCP</td><td><code>pnpm dlx shadcn@latest mcp init</code></td></tr>
-          <tr><td>Framelink Figma MCP</td><td>編輯 <code>~/.claude/mcp.json</code></td></tr>
-          <tr><td>Deque Axe MCP</td><td>申請 deque.com/axe/mcp</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="col-head" style="margin-top:32px;">參考靈感 gallery</h3>
-      <table class="tbl">
-        <tbody>
-          <tr><td>Awwwards SOTD</td><td><a href="https://www.awwwards.com/sites_of_the_day/" target="_blank" rel="noopener">awwwards.com</a></td></tr>
-          <tr><td>Mobbin</td><td><a href="https://mobbin.com" target="_blank" rel="noopener">mobbin.com</a></td></tr>
-          <tr><td>Lapa Ninja</td><td><a href="https://www.lapa.ninja" target="_blank" rel="noopener">lapa.ninja</a></td></tr>
-          <tr><td>Godly</td><td><a href="https://godly.website" target="_blank" rel="noopener">godly.website</a></td></tr>
-          <tr><td>SiteInspire</td><td><a href="https://www.siteinspire.com" target="_blank" rel="noopener">siteinspire.com</a></td></tr>
-          <tr><td>SaaS Frame</td><td><a href="https://www.saasframe.io" target="_blank" rel="noopener">saasframe.io</a></td></tr>
-          <tr><td>Landbook</td><td><a href="https://land-book.com" target="_blank" rel="noopener">land-book.com</a></td></tr>
-          <tr><td>Httpster</td><td><a href="https://httpster.net" target="_blank" rel="noopener">httpster.net</a></td></tr>
-          <tr><td>Refero</td><td><a href="https://refero.design" target="_blank" rel="noopener">refero.design</a></td></tr>
-        </tbody>
-      </table>
+  <div class="tray-body">
+    <label class="tray-need">要做什麼（選填，會放進提示詞第一行）
+      <textarea id="need" placeholder="例如：保母管理系統的總覽頁，桌機和手機都要"></textarea>
+    </label>
+    <div class="tray-groups" id="tray-groups"></div>
+    <details class="tray-prompt">
+      <summary>預覽提示詞</summary>
+      <pre id="prompt"></pre>
+    </details>
+    <div class="tray-actions">
+      <button class="tray-copy" type="button" id="copy">複製提示詞</button>
+      <button class="tray-clear" type="button" id="clear">清空</button>
     </div>
   </div>
-</section>
+</aside>
 
-<section id="open">
-  <div class="sec-head">
-    <div>
-      <div class="sec-eyebrow">10 — Open Questions</div>
-      <h2>還要決定的事</h2>
-    </div>
-  </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="open-q">
-    <span class="q-id">Q1</span><span class="q-text">授權採用哪個（MIT / Apache 2.0 / 專案內部用）？</span><span class="q-state open">待定</span>
-    <span class="q-id">Q2</span><span class="q-text">要不要公開到 GitHub？</span><span class="q-state open">待定</span>
-    <span class="q-id">Q3</span><span class="q-text">Figma Dev seat 要付費開？</span><span class="q-state done">✓ 不開，用 Framelink</span>
-    <span class="q-id">Q4</span><span class="q-text">目標框架：只做 React 系，還是 Vue/Svelte/Solid 也做？</span><span class="q-state done">✓ 四個都做</span>
-    <span class="q-id">Q5</span><span class="q-text">持續改善 eval：每次生成都跑？</span><span class="q-state done">✓ on-demand 才跑</span>
-    <span class="q-id">Q6</span><span class="q-text">設計 token 唯一真實來源：Figma-first 或 code-first？</span><span class="q-state done">✓ code-first</span>
-    <span class="q-id">Q7</span><span class="q-text">UI-Max 範例：中性色或全部蒐集？</span><span class="q-state done">✓ 全部蒐集</span>
-  </div>
-</section>
-
-<footer>
-  <div>
-    <div class="brand">UI-Max</div>
-    <div class="mono" style="margin-top:4px;">Phase 0 · 研究 · 2026-11-18</div>
-  </div>
-  <div style="text-align:right;">
-    <div>維護者：hank2636</div>
-    <div class="mono">151 張參考截圖 · 23 風格 · 25 儀表板 · 4 位創作者</div>
-  </div>
-</footer>
-
-<script>
-  document.querySelectorAll('.style-card[data-href]').forEach(card => {
-    card.setAttribute('role', 'link');
-    card.setAttribute('tabindex', '0');
-    card.style.cursor = 'pointer';
-    const open = () => window.open(card.dataset.href, '_blank', 'noopener');
-    card.addEventListener('click', e => {
-      if (e.target.closest('a,button')) return;
-      open();
-    });
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-  });
-</script>
-
+<script src="catalog.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
