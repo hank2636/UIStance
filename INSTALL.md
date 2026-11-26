@@ -1,4 +1,4 @@
-# UI-Max — 安裝指南
+# UIStance — 安裝指南
 
 > 自動部分我已經幫你做完（git clone 參考庫、npm 安裝基礎套件）。
 > 以下是**需要你在 Claude Code TUI 手動執行**的部分，因為 `/plugin` 和 MCP 註冊是 session 內的指令，我沒法從外部呼叫。
@@ -118,4 +118,4 @@ pnpm dlx shadcn@latest mcp init --client claude-code
 跑完以上哪些有成功、哪些失敗，回報給我，我會：
 1. 更新 `docs/research/02_install_shortlist.md` 標註實際裝到的
 2. 讀每個裝好的 skill 的 SKILL.md 做二次分析
-3. 開始 Phase 1：寫 UI-Max 自己的 skills
+3. 開始 Phase 1：寫 UIStance 自己的 skills

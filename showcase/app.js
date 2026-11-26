@@ -1,6 +1,6 @@
 (() => {
-  const DATA = window.UIMAX;
-  const STORE_KEY = 'uimax-catalog-v1';
+  const DATA = window.UISTANCE;
+  const STORE_KEY = 'uistance-catalog-v1';
 
   const KINDS = {
     templates:  { label: '版型', items: DATA.templates },
@@ -242,7 +242,7 @@
   themeBtn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('uimax-theme', next); } catch {}
+    try { localStorage.setItem('uistance-theme', next); } catch {}
     syncThemeIcon();
   });
   syncThemeIcon();
@@ -347,7 +347,7 @@
     const lines = [
       `我要做：${need.trim() || 'xx 管理系統的網頁，桌機、手機、平板都要'}`,
       '',
-      `請用 UIStance 設計庫（專案資料夾 UI-Max）裡我挑好的項目來做。每個項目的完整資料（說明、設計規格、參考圖、HTML/CSS 程式碼）都在 UIStance 的 showcase/catalog.js，用下面的 id 查；做之前先打開參考圖看過。`,
+      `請用 UIStance 設計庫裡我挑好的項目來做。每個項目的完整資料（說明、設計規格、參考圖、HTML/CSS 程式碼）都在 UIStance 的 showcase/catalog.js，用下面的 id 查；做之前先打開參考圖看過。`,
     ];
     for (const sec of PROMPT) {
       const items = selected.map(id => byId.get(id)).filter(x => sec.kinds.includes(x.kind)).map(x => x.item);

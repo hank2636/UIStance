@@ -1,18 +1,4 @@
-/*
- * UI-Max 型錄資料
- *
- * showcase/index.html 讀這份檔案畫出整個型錄；AI 拿到型錄頁產生的提示詞時，也是用 id 回來這裡查。
- *
- *   templates   版型：介面風格、儀表板參考、完整頁面示範。image 是參考圖（相對於 showcase/），href 是原站或示範頁。
- *               spec 是設計規格（palette 色彩 / shape 形狀 / type 字型 / layout 版面 / motion 動效 / signature 招牌元件 / avoid 禁忌）。
- *   components  元件：html + css 就是型錄上即時渲染的程式碼，可以直接改寫進專案。behavior 描述需要補上的互動。
- *   fonts       字型：spec 是 Google Fonts css2 的 family 參數，url 是非 Google 來源的 CSS。
- *   pairings    字型配對：head / body 指向 fonts 的 id。
- *   motions     動畫：html + css 即時可播，duration / easing 是建議值。
- *
- * 元件 class 一律 x- 開頭、動畫 class 一律 m- 開頭，彼此不衝突，可以混用。
- */
-window.UIMAX = {
+window.UISTANCE = {
 templates: [
   {
     "id": "tpl.style.flat",
@@ -1042,22 +1028,6 @@ templates: [
     ]
   },
   {
-    "id": "tpl.demo.liquid-glass-visit-manager",
-    "kind": "demo",
-    "group": "完整頁面",
-    "name": "Liquid Glass Fintech",
-    "zh": "液態玻璃理財後台",
-    "desc": "淺紫底、白色圓角主殼、玻璃卡片、Bento KPI、環形量表、紫色藥丸 CTA。四個畫面：總覽、案件列表、案件詳情、訪視表單。",
-    "image": "demos/liquid-glass-visit-manager/preview.png",
-    "href": "demos/liquid-glass-visit-manager/index.html",
-    "links": [
-      {
-        "label": "README",
-        "url": "demos/liquid-glass-visit-manager/README.md"
-      }
-    ]
-  },
-  {
     "id": "tpl.demo.wayline",
     "kind": "demo",
     "group": "完整頁面",
@@ -1070,7 +1040,6 @@ templates: [
   }
 ],
 components: [
-  // ---------- 按鈕 ----------
   {
     id: 'cmp.button.filled', group: '按鈕', name: 'Filled', zh: '實心主要按鈕',
     desc: '頁面上最重要的動作。一個區塊只放一顆。',
@@ -1151,7 +1120,6 @@ components: [
 .x-btn-icon:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}`
   },
 
-  // ---------- 卡片 ----------
   {
     id: 'cmp.card.bordered', group: '卡片', name: 'Bordered', zh: '細邊框卡片',
     desc: '1px 邊框、不加陰影。shadcn 預設樣子，資料密集的後台最耐看。',
@@ -1222,7 +1190,6 @@ components: [
 .x-bento__d{background:#F4F4F5;color:#3F3F46}`
   },
 
-  // ---------- 輸入 ----------
   {
     id: 'cmp.input.outlined', group: '輸入欄位', name: 'Outlined + 錯誤狀態', zh: '外框輸入欄＋驗證',
     desc: '標籤在上、說明在下。輸入不合格式時邊框變紅並顯示具體錯誤。試著輸入不含 @ 的文字。',
@@ -1275,7 +1242,6 @@ components: [
 .x-otp input:focus{outline:0;border-color:#6366F1;box-shadow:0 0 0 3px rgb(99 102 241/.18)}`
   },
 
-  // ---------- 選擇 ----------
   {
     id: 'cmp.select.dropdown', group: '選擇控制', name: 'Dropdown Select', zh: '自訂下拉選單',
     desc: '有 hover、focus、展開、已選取（勾號）四種狀態，Esc 關閉。點開試試。',
@@ -1339,7 +1305,6 @@ components: [
 .x-check input:disabled,.x-check input:disabled+span{opacity:.45;cursor:not-allowed}`
   },
 
-  // ---------- 導覽 ----------
   {
     id: 'cmp.nav.tabs', group: '導覽', name: 'Underline Tabs', zh: '底線分頁',
     desc: '選中的分頁下方有指示線。同一頁內切換內容用。',
@@ -1378,7 +1343,7 @@ components: [
   {
     id: 'cmp.nav.breadcrumb', group: '導覽', name: 'Breadcrumb', zh: '麵包屑',
     desc: '層級深的頁面告訴使用者現在在哪，最後一層不是連結。',
-    html: `<nav class="x-crumb" aria-label="目前位置"><a href="#">保母</a><span>/</span><a href="#">王小美</a><span>/</span><b aria-current="page">訪視紀錄</b></nav>`,
+    html: `<nav class="x-crumb" aria-label="目前位置"><a href="#">團隊</a><span>/</span><a href="#">專案 A</a><span>/</span><b aria-current="page">設定</b></nav>`,
     css: `.x-crumb{display:flex;align-items:center;gap:8px;font:14px system-ui,sans-serif}
 .x-crumb a{color:#71717A;text-decoration:none}
 .x-crumb a:hover{color:#18181B;text-decoration:underline}
@@ -1397,7 +1362,6 @@ components: [
 .x-pager a[aria-current=page]{background:#18181B;color:#fff}`
   },
 
-  // ---------- 回饋 ----------
   {
     id: 'cmp.feedback.toast', group: '回饋', name: 'Toast', zh: '提示訊息',
     desc: '動作完成後在角落跳出、幾秒後自己消失，可以帶「復原」。點按鈕觸發。',
@@ -1416,7 +1380,7 @@ components: [
     id: 'cmp.feedback.dialog', group: '回饋', name: 'Confirm Dialog', zh: '確認對話框',
     desc: '危險動作前的確認。按鈕文字寫清楚動作（「刪除」），不寫「確定」。點按鈕打開。',
     behavior: '按鈕呼叫 dialog.showModal()；對話框內按鈕關閉；Esc 原生可關。',
-    html: `<div data-ux="dialog"><button class="x-dlg-open">刪除保母</button><dialog class="x-dlg"><h4>刪除王小美？</h4><p>她的 3 位收托兒童和 12 筆訪視紀錄會一起刪除，30 天內可以從垃圾桶復原。</p><div><button value="cancel">取消</button><button value="ok" class="x-dlg__danger">刪除</button></div></dialog></div>`,
+    html: `<div data-ux="dialog"><button class="x-dlg-open">刪除專案</button><dialog class="x-dlg"><h4>刪除專案 A？</h4><p>底下 3 個項目和 12 筆紀錄會一起刪除，30 天內可以從垃圾桶復原。</p><div><button value="cancel">取消</button><button value="ok" class="x-dlg__danger">刪除</button></div></dialog></div>`,
     css: `.x-dlg-open{font:600 13px system-ui,sans-serif;padding:9px 14px;border:1px solid #FECACA;border-radius:8px;background:#FEF2F2;color:#B91C1C;cursor:pointer}
 .x-dlg{width:min(360px,90vw);padding:22px;border:0;border-radius:14px;box-shadow:0 30px 80px -20px rgb(0 0 0/.45);font-family:system-ui,sans-serif}
 .x-dlg::backdrop{background:rgb(15 15 20/.45);backdrop-filter:blur(2px)}
@@ -1443,7 +1407,7 @@ components: [
   {
     id: 'cmp.feedback.progress', group: '回饋', name: 'Progress + Steps', zh: '進度條與步驟',
     desc: '多步驟表單的位置指示。完成的步驟打勾，進行中的有外圈。',
-    html: `<ol class="x-steps"><li class="done">基本資料</li><li class="now">收托兒童</li><li>文件</li></ol>`,
+    html: `<ol class="x-steps"><li class="done">基本資料</li><li class="now">成員</li><li>文件</li></ol>`,
     css: `.x-steps{display:flex;gap:0;margin:0;padding:0;list-style:none;counter-reset:s;font:500 13px system-ui,sans-serif;color:#71717A;width:300px}
 .x-steps li{flex:1;position:relative;padding-top:34px;text-align:center;counter-increment:s}
 .x-steps li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F4F4F5;color:#71717A;font-weight:700;z-index:1}
@@ -1467,7 +1431,7 @@ components: [
   {
     id: 'cmp.feedback.empty', group: '回饋', name: 'Empty State', zh: '空白狀態',
     desc: '沒有資料時說明現況並給下一步，不要只寫「無資料」。',
-    html: `<div class="x-empty"><div class="x-empty__ico">＋</div><h4>還沒有保母</h4><p>新增第一位保母後，這裡會列出她的收托兒童和期限。</p><button>新增保母</button></div>`,
+    html: `<div class="x-empty"><div class="x-empty__ico">＋</div><h4>還沒有項目</h4><p>新增第一個項目後，這裡會列出它的成員和期限。</p><button>新增項目</button></div>`,
     css: `.x-empty{width:260px;padding:24px;text-align:center;border:1.5px dashed #D4D4D8;border-radius:14px;font-family:system-ui,sans-serif}
 .x-empty__ico{width:40px;height:40px;margin:0 auto 10px;display:grid;place-items:center;border-radius:10px;background:#F4F4F5;color:#52525B;font-size:20px}
 .x-empty h4{margin:0 0 4px;font-size:15px;color:#18181B}
@@ -1477,19 +1441,18 @@ components: [
   {
     id: 'cmp.feedback.tooltip', group: '回饋', name: 'Tooltip', zh: '提示泡泡',
     desc: '滑過或鍵盤聚焦時出現的補充說明。只放補充，不放必要資訊。',
-    html: `<button class="x-tip" aria-describedby="x-tip-1">停用<span role="tooltip" id="x-tip-1">停用後保母不會出現在提醒，資料保留。</span></button>`,
+    html: `<button class="x-tip" aria-describedby="x-tip-1">停用<span role="tooltip" id="x-tip-1">停用後不會出現在提醒，資料保留。</span></button>`,
     css: `.x-tip{position:relative;font:600 13px system-ui,sans-serif;padding:9px 14px;border:1px solid #D4D4D8;border-radius:8px;background:#fff;cursor:pointer}
 .x-tip span{position:absolute;bottom:calc(100% + 8px);left:50%;width:200px;padding:8px 10px;border-radius:8px;background:#18181B;color:#fff;font-weight:400;font-size:12px;line-height:1.5;text-align:left;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .x-tip span::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#18181B}
 .x-tip:hover span,.x-tip:focus-visible span{opacity:1;transform:translate(-50%,0)}`
   },
 
-  // ---------- 資料 ----------
   {
     id: 'cmp.data.table', group: '資料顯示', name: 'Dense Table', zh: '高密度表格',
     desc: '數字靠右、用等寬數字、列 hover 高亮、表頭可排序。後台列表的基本款。',
     behavior: '點表頭切換 aria-sort（ascending / descending）。',
-    html: `<table class="x-table" data-ux="sort"><thead><tr><th aria-sort="none">保母</th><th aria-sort="descending" class="num">兒童</th><th aria-sort="none">下次訪視</th></tr></thead><tbody><tr><td>王小美</td><td class="num">3</td><td>2026-12-02</td></tr><tr><td>陳雅婷</td><td class="num">2</td><td>2026-12-05</td></tr><tr><td>林佩君</td><td class="num">1</td><td>2026-12-11</td></tr></tbody></table>`,
+    html: `<table class="x-table" data-ux="sort"><thead><tr><th aria-sort="none">名稱</th><th aria-sort="descending" class="num">成員</th><th aria-sort="none">下次更新</th></tr></thead><tbody><tr><td>專案 A</td><td class="num">3</td><td>2026-12-02</td></tr><tr><td>專案 B</td><td class="num">2</td><td>2026-12-05</td></tr><tr><td>專案 C</td><td class="num">1</td><td>2026-12-11</td></tr></tbody></table>`,
     css: `.x-table{border-collapse:collapse;width:300px;font:13px system-ui,sans-serif;color:#27272A}
 .x-table th{padding:8px 10px;text-align:left;font-weight:600;font-size:12px;color:#71717A;border-bottom:1px solid #E4E4E7;cursor:pointer;user-select:none;white-space:nowrap}
 .x-table th[aria-sort=ascending]::after{content:" ↑";color:#18181B}
@@ -1501,7 +1464,7 @@ components: [
   {
     id: 'cmp.data.accordion', group: '資料顯示', name: 'Accordion', zh: '摺疊面板',
     desc: '用原生 details／summary，不用 JS 就有鍵盤與無障礙支援。',
-    html: `<div class="x-acc"><details open><summary>訪視報告什麼時候要交？</summary><p>完成訪視後的隔週二下班前。</p></details><details><summary>未遇要寫報告嗎？</summary><p>不用，但連續兩次未遇要在 21 天內補訪。</p></details></div>`,
+    html: `<div class="x-acc"><details open><summary>週報什麼時候要交？</summary><p>完成後的隔週二下班前。</p></details><details><summary>沒有更新也要寫說明嗎？</summary><p>不用，但連續兩次沒更新要在 21 天內補上。</p></details></div>`,
     css: `.x-acc{width:300px;border:1px solid #E4E4E7;border-radius:12px;overflow:hidden;font-family:system-ui,sans-serif}
 .x-acc details+details{border-top:1px solid #E4E4E7}
 .x-acc summary{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:14px;font-weight:600;color:#18181B;cursor:pointer;list-style:none}
@@ -1513,7 +1476,7 @@ components: [
   {
     id: 'cmp.data.kpi', group: '資料顯示', name: 'KPI + Sparkline', zh: '指標卡＋迷你走勢',
     desc: '一個大數字、一個變化量、一條迷你折線。儀表板最上排用。',
-    html: `<article class="x-kpi"><p>本週訪視</p><div><b>24</b><span>+6</span></div><svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,22 14,18 28,20 42,12 56,14 70,8 84,10 100,3" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></article>`,
+    html: `<article class="x-kpi"><p>本週完成</p><div><b>24</b><span>+6</span></div><svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,22 14,18 28,20 42,12 56,14 70,8 84,10 100,3" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></article>`,
     css: `.x-kpi{width:200px;padding:16px;border:1px solid #E4E4E7;border-radius:12px;background:#fff;font-family:system-ui,sans-serif}
 .x-kpi p{margin:0;font-size:12px;color:#71717A}
 .x-kpi div{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
@@ -1581,7 +1544,7 @@ motions: [
 @keyframes m-scale-in{from{opacity:0;transform:scale(.6)}}` },
   { id: 'mo.stagger', group: '進場', name: 'Stagger List', zh: '列表逐項進場', duration: '320ms + 60ms 間隔', easing: 'cubic-bezier(.2,.8,.2,1)', trigger: 'replay',
     use: '列表、卡片群組依序出現，間隔 40–80ms。',
-    html: `<ul class="m-stagger"><li style="--i:0">王小美</li><li style="--i:1">陳雅婷</li><li style="--i:2">林佩君</li><li style="--i:3">黃怡安</li></ul>`,
+    html: `<ul class="m-stagger"><li style="--i:0">專案 A</li><li style="--i:1">專案 B</li><li style="--i:2">專案 C</li><li style="--i:3">專案 D</li></ul>`,
     css: `.m-stagger{margin:0;padding:0;list-style:none;display:grid;gap:6px;width:180px}
 .m-stagger li{padding:8px 12px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.08);font:500 13px system-ui,sans-serif;animation:m-fade-up .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
 @keyframes m-fade-up{from{opacity:0;transform:translateY(14px)}}` },
@@ -1600,7 +1563,7 @@ motions: [
 @keyframes m-drawer{from{transform:translateX(100%)}}` },
   { id: 'mo.count-up', group: '數據', name: 'Count Up', zh: '數字跳動', duration: '1200ms', easing: 'cubic-bezier(.2,.8,.2,1)', trigger: 'replay',
     use: 'KPI 大數字進場時從 0 跑到目標值。純 CSS（@property）。',
-    html: `<div class="m-count"><span></span><small>位保母</small></div>`,
+    html: `<div class="m-count"><span></span><small>個項目</small></div>`,
     css: `@property --m-n{syntax:'<integer>';initial-value:0;inherits:false}
 .m-count{font:700 40px system-ui,sans-serif;color:#18181B;font-variant-numeric:tabular-nums}
 .m-count span{--m-n:128;counter-reset:n var(--m-n);animation:m-count 1.2s cubic-bezier(.2,.8,.2,1) both}
@@ -1661,7 +1624,7 @@ motions: [
 @keyframes m-pulse{to{transform:scale(3);opacity:0}}` },
   { id: 'mo.typewriter', group: '文字', name: 'Typewriter', zh: '打字機', duration: '1800ms', easing: 'steps(12)', trigger: 'replay',
     use: 'AI 產品 hero、終端機風格。純 CSS，適合等寬字。',
-    html: `<p class="m-type">npm i ui-max</p>`,
+    html: `<p class="m-type">npm i uistance</p>`,
     css: `.m-type{margin:0;width:12ch;font:500 18px 'JetBrains Mono',ui-monospace,monospace;color:#18181B;white-space:nowrap;overflow:hidden;border-right:2px solid #18181B;animation:m-type 1.8s steps(12) both,m-caret .8s step-end infinite}
 @keyframes m-type{from{width:0}}
 @keyframes m-caret{50%{border-color:transparent}}` },

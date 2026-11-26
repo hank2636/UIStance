@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Clone all external reference repos (skill / prompt source) into tools/
-# These are reference material; not tracked in UI-Max's git.
+# These are reference material; not tracked in UIStance's git.
 set -e
 mkdir -p tools
 cd tools

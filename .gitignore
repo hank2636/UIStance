@@ -5,3 +5,13 @@ build/
 *.log
 # External reference repos — reproducible via scripts/clone-refs.sh
 tools/
+.logs/
+
+# Internal working notes — kept local, not published
+docs/
+CLAUDE.md
+
+# Reference screenshots: only the two sets the showcase actually loads are published
+references/*
+!references/styles/
+!references/dashboards/
