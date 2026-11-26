@@ -4,6 +4,7 @@
  * showcase/index.html 讀這份檔案畫出整個型錄；AI 拿到型錄頁產生的提示詞時，也是用 id 回來這裡查。
  *
  *   templates   版型：介面風格、儀表板參考、完整頁面示範。image 是參考圖（相對於 showcase/），href 是原站或示範頁。
+ *               spec 是設計規格（palette 色彩 / shape 形狀 / type 字型 / layout 版面 / motion 動效 / signature 招牌元件 / avoid 禁忌）。
  *   components  元件：html + css 就是型錄上即時渲染的程式碼，可以直接改寫進專案。behavior 描述需要補上的互動。
  *   fonts       字型：spec 是 Google Fonts css2 的 family 參數，url 是非 Google 來源的 CSS。
  *   pairings    字型配對：head / body 指向 fonts 的 id。
@@ -15,6 +16,7 @@ window.UIMAX = {
 templates: [
   {
     "id": "tpl.style.flat",
+    "spec": {"palette": "白底 #FFFFFF、淺灰面 #F6F8FA、文字 #0F172A / 次要 #64748B、邊框 #E2E8F0；品牌色一個（例如 #635BFF），只用在主按鈕和連結", "shape": "圓角 6–8px，卡片 1px 邊框、不加陰影；只有懸浮層（選單、對話框）用一層小陰影 0 4px 12px rgb(0 0 0/.08)", "type": "Inter / 系統 sans；正文 15–16px、標題 32–48px 字重 600–700、行高 1.5", "layout": "12 欄、內容最寬 1200px、區塊間距 96–128px、8px 間距系統", "motion": "150–200ms ease-out，只做顏色與位移 2px 的 hover", "signature": "實色按鈕、細邊框卡片、扁平插圖、清楚的 CTA 區", "avoid": "漸層背景、玻璃模糊、超過兩種陰影"},
     "kind": "style",
     "group": "介面風格",
     "name": "Flat 2.0",
@@ -39,6 +41,7 @@ templates: [
   },
   {
     "id": "tpl.style.neumorphism",
+    "spec": {"palette": "整頁同一個背景色 #E6E9EF（或 #E0E5EC），元件和背景同色；亮影 #FFFFFF、暗影 #A3B1C6；文字 #4A5568，強調色一個低飽和藍 #6C8EEF", "shape": "大圓角 16–32px；凸起 = 9px 9px 18px 暗影 + -9px -9px 18px 亮影；按下 = 同樣兩道改 inset", "type": "Nunito / Poppins 等圓潤 sans，字重 500–700", "layout": "元件之間留大間距 24–40px，少量元件、儀表或控制面板式排列", "motion": "按下時陰影由外轉內 150ms", "signature": "凸起卡片、凹陷輸入框、圓形儀表、旋鈕", "avoid": "文字對比不足（正文至少 4.5:1，必要時加深文字或加細邊框）、多種背景色"},
     "kind": "style",
     "group": "介面風格",
     "name": "Neumorphism",
@@ -59,6 +62,7 @@ templates: [
   },
   {
     "id": "tpl.style.glassmorphism",
+    "spec": {"palette": "底層要有鮮豔漸層或照片（紫 #7C3AED → 粉 #DB2777 → 橙 #F59E0B）；玻璃面 rgb(255 255 255/.15–.25)、邊框 rgb(255 255 255/.35)；文字白", "shape": "圓角 16–24px，backdrop-filter: blur(16–24px) saturate(160%)，1px 半透明白邊", "type": "Inter / SF Pro，字重 500–600，白字加極淡文字陰影提可讀性", "layout": "玻璃只用在浮在內容上的層：導覽列、卡片、對話框；背景保持大面積色塊", "motion": "200–300ms，hover 時玻璃透明度 +5%", "signature": "毛玻璃卡片、浮動導覽列、彩色光斑背景", "avoid": "玻璃疊玻璃、在純白背景上用玻璃（看不出效果）、正文放在模糊層上沒加深"},
     "kind": "style",
     "group": "介面風格",
     "name": "Glassmorphism",
@@ -79,6 +83,7 @@ templates: [
   },
   {
     "id": "tpl.style.claymorphism",
+    "spec": {"palette": "粉嫩畫布 #F4EEFF / #FFF1E6；元件用飽和粉彩 #A78BFA、#FCA5A5、#6EE7B7；文字深紫 #2E1065", "shape": "超大圓角 24–40px；兩層內陰影（左上亮 inset 6px 6px 12px rgb(255 255 255/.6)、右下暗 inset -6px -6px 12px rgb(0 0 0/.12)）+ 一層大外陰影 0 20px 40px rgb(80 40 160/.25)", "type": "圓潤粗字 Nunito / Baloo / Fredoka，標題 700–800", "layout": "大元件、大留白、卡通 3D 圖示當主視覺", "motion": "彈跳 cubic-bezier(.34,1.56,.64,1) 300ms，按下縮 0.96", "signature": "膨膨的 3D 按鈕與卡片、黏土質感圖示", "avoid": "細線條、銳角、灰階配色"},
     "kind": "style",
     "group": "介面風格",
     "name": "Claymorphism",
@@ -99,6 +104,7 @@ templates: [
   },
   {
     "id": "tpl.style.neo-brutalism",
+    "spec": {"palette": "米白 #FFFDF5 或純白底；未調過的原色 黃 #FFD43B、粉 #FF6B9D、綠 #A7F3D0、藍 #74C0FC；全部配黑 #111", "shape": "2–4px 實心黑邊、硬偏移陰影 4px 4px 0 #111（無模糊）、圓角 0–8px", "type": "粗 grotesk：Space Grotesk / Archivo Black / Lexend Mega，標題 800、大寫", "layout": "破格、刻意不對齊、色塊拼貼、標籤貼紙", "motion": "按下時元件位移到陰影位置 translate(4px,4px) 並移除陰影，80ms", "signature": "黑框色塊卡片、貼紙標籤、粗按鈕", "avoid": "柔和陰影、漸層、細字"},
     "kind": "style",
     "group": "介面風格",
     "name": "Neo-Brutalism",
@@ -123,6 +129,7 @@ templates: [
   },
   {
     "id": "tpl.style.bento",
+    "spec": {"palette": "淺底 #F5F5F7 或深底 #0A0A0A；每磚各自一個底色（中性 + 1–2 個重點磚用品牌色）", "shape": "磚塊圓角 16–24px、磚間距 12–16px", "type": "SF Pro / Inter，磚內大數字或一句話，標題 24–40px 600", "layout": "CSS grid 不對稱：大磚 2×2、長磚 2×1、小磚 1×1，一磚只講一件事，混合圖片、數字、圖表、互動", "motion": "進場逐磚 stagger 60ms、hover 微放大 1.02", "signature": "Apple 發表會式功能格、儀表板總覽格", "avoid": "每磚塞多段文字、所有磚同大小"},
     "kind": "style",
     "group": "介面風格",
     "name": "Bento Grid",
@@ -147,6 +154,7 @@ templates: [
   },
   {
     "id": "tpl.style.swiss",
+    "spec": {"palette": "白 #FFFFFF、黑 #000000，加一個強調色（紅 #E30613 或藍 #0057B8）", "shape": "直角、無陰影、粗細兩種線", "type": "Helvetica Neue / Inter / Neue Haas Grotesk，靠左對齊、標題超大 80–160px 字重 700、緊字距 -0.02em", "layout": "嚴格 12 欄網格、大章節編號、不對稱留白、文字對齊網格線", "motion": "幾乎不用，最多 200ms 線性", "signature": "超大數字編號、網格可見的版面、旗幟式標題", "avoid": "置中排版、裝飾插圖、圓角"},
     "kind": "style",
     "group": "介面風格",
     "name": "Swiss",
@@ -167,6 +175,7 @@ templates: [
   },
   {
     "id": "tpl.style.editorial",
+    "spec": {"palette": "暖米白 #FAF7F2、墨黑 #1A1A1A、暖灰 #6B6459，一個強調色（磚紅 #B4532A）", "shape": "直角或 2–4px、細髮絲線分隔", "type": "Serif 顯示字（Instrument Serif / PP Editorial / Noto Serif TC）標題 48–96px + sans 正文 17–19px、行高 1.6–1.7、首字放大", "layout": "多欄排版、引言放大、圖說、寬鬆行距與段落間距", "motion": "淡入上浮 400–600ms，滾動時慢慢揭露", "signature": "雜誌式標題、引言、大圖配圖說", "avoid": "圓角卡片、按鈕過多、霓虹色"},
     "kind": "style",
     "group": "介面風格",
     "name": "Editorial",
@@ -191,6 +200,7 @@ templates: [
   },
   {
     "id": "tpl.style.minimalism",
+    "spec": {"palette": "黑 #000、白 #FFF、灰 #8E8E8E，一個極小強調色（Nothing 紅 #D71921）", "shape": "直角或全圓，點陣圖示", "type": "點陣 / 等寬字（Doto、Space Mono、NDot）配 sans；字小、字距寬", "layout": "極端留白、元件極少、隱藏式導覽", "motion": "點陣逐格顯示、極慢淡入", "signature": "點陣數字、黑白介面、單一紅點強調", "avoid": "多色、陰影、裝飾"},
     "kind": "style",
     "group": "介面風格",
     "name": "Minimalism / Nothing",
@@ -215,6 +225,7 @@ templates: [
   },
   {
     "id": "tpl.style.y2k",
+    "spec": {"palette": "鍍鉻銀 #C0C0C0、粉紫 #FF71CE、青 #01CDFE、洋紅 #B967FF、深紫底 #1A0B2E", "shape": "鍍鉻漸層字、光斑、星星貼圖、圓角膠囊", "type": "寬體 / 像素字（Monument Extended、Press Start 2P、VT323）", "layout": "拼貼、斜放元素、掃描線疊層", "motion": "閃爍、跑馬燈、彩虹漸層流動 3–6s 循環", "signature": "鍍鉻 3D 字、光斑、Windows 98 視窗框", "avoid": "用在需要長時間閱讀的頁面"},
     "kind": "style",
     "group": "介面風格",
     "name": "Y2K / Vaporwave",
@@ -231,6 +242,7 @@ templates: [
   },
   {
     "id": "tpl.style.skeuomorphism",
+    "spec": {"palette": "依材質而定：金屬 #D9D9D9→#8C8C8C 漸層、皮革 #6B4226、紙 #F5F0E1", "shape": "真實材質：多層漸層 + 內外陰影 + 高光，按鈕有厚度", "type": "SF Pro / 系統字，標籤刻印效果（inset 文字陰影）", "layout": "模擬實體物件（旋鈕、開關、儀表），一個畫面一個物件為主角", "motion": "物理感：彈簧、慣性、按下沉入", "signature": "實體開關、旋鈕、儀表板、Liquid Glass 式材質", "avoid": "整頁都擬物（只用在主互動元件）"},
     "kind": "style",
     "group": "介面風格",
     "name": "Skeuomorphism Revival",
@@ -251,6 +263,7 @@ templates: [
   },
   {
     "id": "tpl.style.dark-oled",
+    "spec": {"palette": "近黑底 #0A0A0A、面 #111111 / #171717、邊框 rgb(255 255 255/.08)、文字 #EDEDED / 次要 #A1A1A1、降飽和強調色（#3B82F6 調暗）", "shape": "圓角 6–10px、1px 低不透明度邊框代替陰影", "type": "Geist / Inter，正文 14px、字重 400–500、等寬數字", "layout": "高密度、側欄 + 內容、細分隔線", "motion": "150ms，hover 時邊框變亮", "signature": "Linear / Vercel 式深色介面、鍵盤快捷鍵提示", "avoid": "純黑 #000 大面積、高飽和色、白色大陰影"},
     "kind": "style",
     "group": "介面風格",
     "name": "Dark Mode / OLED-first",
@@ -279,6 +292,7 @@ templates: [
   },
   {
     "id": "tpl.style.cyber",
+    "spec": {"palette": "近黑 #05070A、螢光綠 #00FF9C、青 #00E5FF、琥珀 #FFB000；線條半透明", "shape": "直角、角落括號裝飾 ⌜⌟、切角 clip-path", "type": "等寬 JetBrains Mono / IBM Plex Mono，全大寫標籤、寬字距", "layout": "HUD 面板、格線背景、ASCII 圖", "motion": "掃描線、打字機、數字亂碼解碼 400ms", "signature": "HUD 框、終端機輸出、螢光數據", "avoid": "圓角、柔和色、serif"},
     "kind": "style",
     "group": "介面風格",
     "name": "Cyber / HUD",
@@ -299,6 +313,7 @@ templates: [
   },
   {
     "id": "tpl.style.hand-drawn",
+    "spec": {"palette": "紙色 #FDFBF7、鉛筆黑 #2B2B2B、螢光筆黃 #FFE066、粉 #FFADAD", "shape": "SVG 手繪筆觸邊框（rough.js）、不完美圓角、紙紋", "type": "手寫字 Caveat / Patrick Hand / 霞鶩文楷 搭清楚的 sans 正文", "layout": "塗鴉箭頭、手繪圈選、便條紙", "motion": "筆畫描繪 stroke-dashoffset 600–1000ms", "signature": "手繪框、塗鴉插圖、螢光筆標記", "avoid": "正文也用手寫字（降低可讀性）"},
     "kind": "style",
     "group": "介面風格",
     "name": "Hand-Drawn",
@@ -323,6 +338,7 @@ templates: [
   },
   {
     "id": "tpl.style.organic",
+    "spec": {"palette": "粉嫩網狀漸層：桃 #FFB4A2、薰衣草 #CDB4DB、薄荷 #B5EAD7、奶油 #FFF1E6", "shape": "SVG 不規則形狀（blob）、大圓角 24px+、無直線", "type": "柔性 serif（Fraunces、Recoleta）標題 + 圓潤 sans 正文", "layout": "流動曲線分隔區塊、形狀疊在內容後", "motion": "blob 緩慢變形 8–12s 循環", "signature": "有機色塊、漸層網格、柔性插圖", "avoid": "格線感、銳角、高對比黑白"},
     "kind": "style",
     "group": "介面風格",
     "name": "Organic / Blobby",
@@ -343,6 +359,7 @@ templates: [
   },
   {
     "id": "tpl.style.3d-spatial",
+    "spec": {"palette": "淡色或深色漸層空間背景，玻璃層 rgb(255 255 255/.12)", "shape": "景深分層、z 軸分離的浮動卡片、玻璃材質", "type": "SF Pro，正文半粗 500–600（空間介面需要更粗的字）", "layout": "前景工具列浮在卡片前、WebGL hero", "motion": "視差、滑鼠跟隨傾斜、60fps 3D", "signature": "visionOS 式浮動視窗、3D 物件", "avoid": "沒有效能預算就上 WebGL"},
     "kind": "style",
     "group": "介面風格",
     "name": "3D / Spatial UI",
@@ -367,6 +384,7 @@ templates: [
   },
   {
     "id": "tpl.style.dashboard",
+    "spec": {"palette": "深色優先：#0F1115 底、#16181D 面、格線 rgb(255 255 255/.06)；資料色 4–6 個降飽和色", "shape": "圓角 6–8px、1px 邊框", "type": "Inter / Geist，基礎字 13–14px、tabular-nums、等寬 ID", "layout": "側欄 + 頂列 + 高密度表格與圖表、鍵盤快捷鍵可見", "motion": "100–150ms，幾乎無裝飾動畫", "signature": "密集表格、KPI 列、命令面板 ⌘K", "avoid": "大圓角、大留白、裝飾插圖"},
     "kind": "style",
     "group": "介面風格",
     "name": "Dashboard / Linear-style",
@@ -391,6 +409,7 @@ templates: [
   },
   {
     "id": "tpl.style.ai-native",
+    "spec": {"palette": "暖米白 #F5F0E8、墨 #191919、暖灰 #73726C、低調強調色（陶土橘 #D97757）", "shape": "圓角 8–12px、細邊框、柔和陰影", "type": "編輯 serif 顯示字（Tiempos / Instrument Serif）+ 人文 sans 正文（Söhne / Inter）", "layout": "內容至上、寬鬆、長文可讀、對話框式輸入", "motion": "淡入 300ms、串流文字逐字出現", "signature": "對話輸入框、串流回覆、編輯感標題", "avoid": "霓虹漸層、機器人圖示、科技藍"},
     "kind": "style",
     "group": "介面風格",
     "name": "AI-Native",
@@ -415,6 +434,7 @@ templates: [
   },
   {
     "id": "tpl.style.awwwards-motion",
+    "spec": {"palette": "依品牌，常見深底 + 一個螢光色", "shape": "全螢幕區塊、自訂游標", "type": "超大顯示字 120–240px、可變字體動畫", "layout": "整頁 WebGL、橫向捲軸、延遲揭露", "motion": "GSAP ScrollTrigger + Lenis 平滑滾動，編排 1–4s", "signature": "滾動驅動敘事、文字遮罩揭露、游標互動", "avoid": "用在工具型產品；一定要 prefers-reduced-motion 降級"},
     "kind": "style",
     "group": "介面風格",
     "name": "Awwwards Motion-Heavy",
@@ -439,6 +459,7 @@ templates: [
   },
   {
     "id": "tpl.style.apple-liquid-glass",
+    "spec": {"palette": "跟隨背景取色的透明材質；文字自動黑白切換", "shape": "膠囊與大圓角（與裝置圓角同心）、折射邊緣高光", "type": "SF Pro，標題 600–700", "layout": "浮動 tab bar 隨滾動縮小、控制項浮在內容上", "motion": "材質隨滾動變形、彈簧動畫", "signature": "Liquid Glass tab bar、浮動控制項", "avoid": "大面積玻璃蓋住正文；要有 prefers-reduced-transparency 降級"},
     "kind": "style",
     "group": "介面風格",
     "name": "Apple Liquid Glass",
@@ -459,6 +480,7 @@ templates: [
   },
   {
     "id": "tpl.style.material-3",
+    "spec": {"palette": "M3 色彩角色（baseline 紫，淺色）：primary #6750A4、on-primary #FFFFFF、primary-container #EADDFF、on-primary-container #4F378B、secondary-container #E8DEF8、on-secondary-container #4A4458、tertiary #7D5260、tertiary-container #FFD8E4、surface #FEF7FF、surface-container-low #F7F2FA、surface-container #F3EDF7、surface-container-high #ECE6F0、surface-container-highest #E6E0E9、on-surface #1D1B20、on-surface-variant #49454F、outline #79747E、outline-variant #CAC4D0；深色 primary #D0BCFF、primary-container #4F378B、surface #141218、surface-container #211F26、on-surface #E6E0E9。可用 Material Theme Builder 從品牌色產生整組", "shape": "形狀尺度 4 / 8 / 12 / 16 / 28 / 全圓；Expressive 加入 20、32、48 與 35 種造型形狀（cookie、clover、burst、flower 等），按下時形狀變形（圓→方角）", "type": "Roboto Flex / Google Sans 配 Noto Sans TC；Display L 57/64、Headline L 32/40、Title L 22/28、Body L 16/24、Label L 14/20 字重 500；Expressive 標題用更粗的強調字重", "layout": "Navigation rail（寬 80px、選中項 56×32 藥丸指示器）或 navigation bar；容器用 surface-container 分層、少用陰影；觸控目標至少 48px", "motion": "Expressive 彈簧動效（略帶回彈），可近似 cubic-bezier(.34,1.4,.64,1)；強調減速 cubic-bezier(.05,.7,.1,1) 用在進場；狀態層 hover 8%、focus 10%、pressed 10%", "signature": "FAB（56px 圓角 16 / Large 96px 圓角 28）、extended FAB、按鈕群組、分段按鈕、filter chip（高 32、圓角 8、選中帶勾）、search bar（高 56 全圓）、形狀變形載入指示器、浮動工具列", "avoid": "自己亂配色（一律用色彩角色）、用陰影做層次（改用 surface-container 階層）、按鈕方角"},
     "kind": "style",
     "group": "介面風格",
     "name": "Material 3 Expressive",
@@ -479,6 +501,7 @@ templates: [
   },
   {
     "id": "tpl.style.fluent-2",
+    "spec": {"palette": "Windows 中性灰 #F3F3F3 / #FFFFFF、品牌藍 #0F6CBD、文字 #242424；深色 #202020 / #292929", "shape": "圓角 4px（控制項）/ 8px（卡片、視窗）、Mica 背景取樣、Acrylic 毛玻璃", "type": "Segoe UI Variable，正文 14px、標題 20–28px 600", "layout": "左側導覽、命令列、卡片清單，密度可切換", "motion": "Fluent 曲線 cubic-bezier(.33,0,.67,1) 200–300ms、reveal 高光跟游標", "signature": "Mica 視窗、Acrylic 側欄、reveal 邊框光", "avoid": "大圓角、鮮豔多色"},
     "kind": "style",
     "group": "介面風格",
     "name": "Fluent 2 (Microsoft)",
@@ -499,6 +522,7 @@ templates: [
   },
   {
     "id": "tpl.style.generative-ui",
+    "spec": {"palette": "中性底 #FAFAFA / #0A0A0A，品牌色一個；生成中用流動漸層", "shape": "圓角 12–16px、卡片式生成區塊", "type": "Geist / Inter，等寬字顯示程式碼與參數", "layout": "對話輸入 + 依意圖生成的元件區（卡片、表格、圖表即時出現）、可編輯的 artifact 面板", "motion": "骨架屏 → 內容逐塊出現、串流文字", "signature": "prompt 輸入框、生成中的骨架、可互動的生成元件", "avoid": "假裝已經生成好（要有生成中狀態）"},
     "kind": "style",
     "group": "介面風格",
     "name": "Generative UI",

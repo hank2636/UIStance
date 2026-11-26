@@ -4,27 +4,27 @@
   const STORE_KEY = 'uimax-catalog-v1';
 
   const KINDS = {
-    templates:  { label: '版型', code: 'T', items: DATA.templates },
-    components: { label: '元件', code: 'C', items: DATA.components },
-    fonts:      { label: '字型', code: 'F', items: DATA.fonts },
-    pairings:   { label: '配對', code: 'P', items: DATA.pairings },
-    motions:    { label: '動畫', code: 'M', items: DATA.motions },
+    templates:  { label: '版型', items: DATA.templates },
+    components: { label: '元件', items: DATA.components },
+    fonts:      { label: '字型', items: DATA.fonts },
+    pairings:   { label: '配對', items: DATA.pairings },
+    motions:    { label: '動畫', items: DATA.motions },
   };
   const byId = new Map();
-  for (const [kind, { code, items }] of Object.entries(KINDS)) {
-    items.forEach((item, i) => byId.set(item.id, { kind, item, code: `${code}-${String(i + 1).padStart(3, '0')}` }));
-  }
+  for (const [kind, { items }] of Object.entries(KINDS)) for (const item of items) byId.set(item.id, { kind, item });
   const fontById = id => byId.get(id).item;
   const groupOf = x => x.group || x.category || '';
-  const shortGroup = g => g.replace('儀表板・', '');
+  const shortGroup = g => g.replace('儀表板・', '儀表板 · ');
+  const SPEC_LABEL = { palette: '色彩', shape: '形狀', type: '字型', layout: '版面', motion: '動效', signature: '招牌元件', avoid: '避免' };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const SVGNS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs = {}, ...children) => {
-    const node = document.createElement(tag);
+    const node = ['svg', 'path', 'circle', 'g'].includes(tag) ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
       if (v == null || v === false) continue;
-      if (k === 'class') node.className = v;
+      if (k === 'class') node.setAttribute('class', v);
       else if (k === 'html') node.innerHTML = v;
       else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
       else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
@@ -33,6 +33,40 @@
     for (const c of children.flat()) if (c != null && c !== false) node.append(c);
     return node;
   };
+  const icon = (name, fill) => el('span', { class: `ms${fill ? ' fill' : ''}`, 'aria-hidden': 'true' }, name);
+
+  // ---------- M3 Expressive 造型形狀 ----------
+  const SHAPES = {
+    cookie:   { n: 9,  a: 0.075 },
+    cookie12: { n: 12, a: 0.06 },
+    clover:   { n: 4,  a: 0.16 },
+    flower:   { n: 8,  a: 0.11 },
+    burst:    { n: 12, a: 0.14, sharp: true },
+  };
+  const shapePath = name => {
+    const { n, a, sharp } = SHAPES[name];
+    const pts = [];
+    const R = 50 / (1 + a);
+    for (let i = 0; i < 240; i++) {
+      const t = (i / 240) * Math.PI * 2;
+      const w = sharp ? 1 - 2 * Math.abs(((n * t) / (2 * Math.PI)) % 1 - 0.5) * 2 : Math.cos(n * t);
+      const r = R * (1 + a * w);
+      pts.push(`${(50 + r * Math.cos(t - Math.PI / 2)).toFixed(2)},${(50 + r * Math.sin(t - Math.PI / 2)).toFixed(2)}`);
+    }
+    return `M${pts.join('L')}Z`;
+  };
+  for (const p of $$('[data-shape-path]')) p.setAttribute('d', shapePath(p.dataset.shapePath));
+  const TONES = {
+    primary: ['--primary-container', '--on-primary-container'],
+    secondary: ['--secondary-container', '--on-secondary-container'],
+    tertiary: ['--tertiary-container', '--on-tertiary-container'],
+  };
+  for (const box of $$('.sec-shape')) {
+    const [bg, fg] = TONES[box.dataset.tone];
+    box.prepend(el('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, el('path', { d: shapePath(box.dataset.shape), style: { fill: `var(${bg})` } })));
+    box.style.color = `var(${fg})`;
+  }
+  const COOKIE = shapePath('cookie');
 
   // ---------- 狀態 ----------
   const store = {
@@ -45,23 +79,29 @@
   let dockOpen = !!saved.dockOpen;
   const persist = () => store.write({ selected, need, dockOpen });
 
-  // ---------- 載入字型與元件樣式 ----------
   for (const f of DATA.fonts) {
     document.head.append(el('link', { rel: 'stylesheet', href: f.url || `https://fonts.googleapis.com/css2?family=${f.spec}&display=swap` }));
   }
   document.head.append(el('style', { id: 'catalog-css' }, [...DATA.components, ...DATA.motions].map(x => x.css).join('\n')));
 
-  // ---------- 共用 ----------
+  // ---------- 卡片 ----------
   const searchText = (...parts) => parts.filter(Boolean).join(' ').toLowerCase();
 
-  const meta = (id, { name, zh, desc, spec = [] }) => el('div', {
-    class: 'meta', role: 'button', tabindex: '0', 'data-pick': id, 'aria-pressed': 'false',
-    'aria-label': `加入 ${name}`,
+  const body = (id, { name, zh, desc, spec = [] }) => el('div', {
+    class: 'card-body sl', role: 'button', tabindex: '0', 'data-pick': id, 'aria-pressed': 'false', 'aria-label': `加入 ${name}`,
   },
-    el('div', { class: 'meta-top mono' }, el('span', {}, byId.get(id).code), el('span', { class: 'act' }, '+ 加入')),
-    el('h3', { class: 'meta-name' }, name, zh ? el('small', {}, zh) : null),
-    desc ? el('p', { class: 'meta-desc' }, desc) : null,
-    spec.length ? el('div', { class: 'meta-spec mono' }, spec.map(s => el('span', {}, s))) : null);
+    el('h3', { class: 'card-name' }, name, zh ? el('small', {}, zh) : null),
+    el('div', { class: 'pick', 'aria-hidden': 'true' },
+      el('svg', { viewBox: '0 0 44 44' },
+        el('circle', { class: 'ring', cx: '22', cy: '22', r: '19' }),
+        el('g', { transform: 'scale(.44)' }, el('path', { class: 'cookie', d: COOKIE }))),
+      icon('add'), el('b')),
+    desc ? el('p', { class: 'card-desc' }, desc) : null,
+    spec.length ? el('div', { class: 'card-spec' }, spec.map(s => el('span', {}, s))) : null);
+
+  const card = (item, kind, top, extra, info) => el('article', {
+    class: 'card', 'data-id': item.id, 'data-group': groupOf(item), 'data-search': searchText(item.id, item.name, item.zh, item.desc, item.use, groupOf(item), item.source),
+  }, top, extra, body(item.id, info));
 
   const codePanel = item => el('div', { class: 'code' },
     ['HTML', 'CSS'].map(label => {
@@ -70,197 +110,148 @@
         el('div', { class: 'code-head' }, label, el('button', { type: 'button', onclick: () => copyText(text, `已複製 ${label}`) }, '複製')),
         el('pre', {}, text));
     }));
-
-  const codeButton = panel => el('button', {
-    type: 'button', 'aria-expanded': 'false',
+  const codeTool = panel => el('button', {
+    type: 'button', class: 'tool', 'aria-expanded': 'false',
     onclick: e => e.currentTarget.setAttribute('aria-expanded', String(panel.classList.toggle('is-open'))),
-  }, 'Code');
+  }, icon('code'), '程式碼');
 
-  // ---------- 版型 ----------
-  const renderTemplate = t => el('article', {
-    class: 'tile', 'data-id': t.id, 'data-group': t.group, 'data-search': searchText(t.id, t.name, t.zh, t.desc, t.group),
-  },
-    el('button', { type: 'button', class: 'thumb', 'aria-label': `放大 ${t.name}`, onclick: () => openLightbox(t) },
+  const renderTemplate = t => card(t, 'templates',
+    el('button', { type: 'button', class: 'thumb', 'aria-label': `放大 ${t.name}`, onclick: () => openDialog(t) },
       el('span', { class: 'ph' }, t.name),
       el('img', { src: t.image, alt: '', loading: 'lazy', onerror: e => e.target.remove() }),
-      el('span', { class: 'zoom mono' }, '放大')),
-    meta(t.id, { name: t.name, zh: t.zh, desc: t.desc, spec: [shortGroup(t.group)] }));
+      el('span', { class: 'tag' }, shortGroup(t.group)),
+      el('span', { class: 'zoom' }, icon('open_in_full'))),
+    null,
+    { name: t.name, zh: t.zh, desc: t.desc });
 
-  // ---------- 元件 ----------
   const renderComponent = c => {
     const panel = codePanel(c);
-    return el('article', {
-      class: 'tile', 'data-id': c.id, 'data-group': c.group, 'data-search': searchText(c.id, c.name, c.zh, c.desc, c.group),
-    },
+    return card(c, 'components',
       el('div', { class: `stage${c.stage ? ` stage--${c.stage}` : ''}` },
         el('div', { html: c.html, style: { display: 'contents' } }),
-        el('div', { class: 'stage-tools' }, codeButton(panel))),
+        el('div', { class: 'stage-tools' }, codeTool(panel))),
       panel,
-      meta(c.id, { name: c.name, zh: c.zh, desc: c.desc, spec: [c.group, c.id] }));
+      { name: c.name, zh: c.zh, desc: c.desc, spec: [c.group] });
   };
 
-  // ---------- 字型 ----------
   const SAMPLE = { latin: 'Typography sets the tone 0123456789', cjk: '字體決定第一印象，排版決定讀不讀得下去' };
   let typeText = '';
   const sampleFor = cjk => typeText || (cjk ? SAMPLE.cjk : SAMPLE.latin);
-
   const renderFont = f => {
     const [min, max] = f.range;
     const initial = Math.min(Math.max(400, min), max);
     const out = el('output', {}, String(initial));
     const spec = el('div', { class: 'specimen', style: { fontFamily: `${f.family}, sans-serif`, fontWeight: initial } },
       el('span', { class: 'glyph' }, f.cjk ? '永 Aa' : 'Aa Rg'),
-      el('span', { class: 'line', 'data-cjk': f.cjk ? '1' : null }, sampleFor(f.cjk)));
-    spec.append(min === max
-      ? el('div', { class: 'weight' }, `字重固定 ${min}`)
-      : el('label', { class: 'weight' }, 'wght',
-          el('input', { type: 'range', min, max, step: f.step || 1, value: initial,
-            oninput: e => { spec.style.fontWeight = e.target.value; out.value = e.target.value; } }),
-          out));
-    return el('article', {
-      class: 'tile', 'data-id': f.id, 'data-group': f.category, 'data-search': searchText(f.id, f.name, f.zh, f.use, f.category, f.source),
-    },
-      spec,
-      meta(f.id, { name: f.name, zh: f.zh, desc: f.use, spec: [f.category, f.source, min === max ? `${min}` : `${min}–${max}`] }));
+      el('span', { class: 'line', 'data-cjk': f.cjk ? '1' : null }, sampleFor(f.cjk)),
+      min === max
+        ? el('div', { class: 'weight' }, `字重固定 ${min}`)
+        : el('label', { class: 'weight' }, 'wght',
+            el('input', { type: 'range', min, max, step: f.step || 1, value: initial, 'aria-label': `${f.name} 字重`,
+              oninput: e => { spec.style.fontWeight = e.target.value; out.value = e.target.value; } }),
+            out));
+    return card(f, 'fonts', spec, null,
+      { name: f.name, zh: f.zh, desc: f.use, spec: [f.category, f.source, min === max ? `${min}` : `${min}–${max}`] });
   };
 
   const renderPairing = p => {
-    const head = fontById(p.head), body = fontById(p.body);
-    return el('article', {
-      class: 'tile', 'data-id': p.id, 'data-search': searchText(p.id, p.name, p.use, p.ref, head.name, body.name),
-    },
+    const head = fontById(p.head), bodyFont = fontById(p.body);
+    return card(p, 'pairings',
       el('div', { class: 'pair' },
         el('h3', { class: p.headUpper ? 'upper' : null, style: { fontFamily: `${head.family}, serif` } },
           p.headUpper ? 'Release notes · v2.4' : (p.cjk ? '把複雜的事，說得簡單' : 'Make the complex feel simple')),
-        el('p', { style: { fontFamily: `${body.family}, sans-serif` } },
+        el('p', { style: { fontFamily: `${bodyFont.family}, sans-serif` } },
           p.cjk ? '好的字型配對讓標題有個性、內文讀起來不累。標題負責第一眼，內文負責讀完。'
                 : 'A good pairing gives headlines character and keeps body text easy to read for the long haul.')),
-      meta(p.id, { name: p.name, desc: `${p.use}參考：${p.ref}`, spec: [head.name, body.name] }));
+      null,
+      { name: p.name, desc: `${p.use}參考：${p.ref}`, spec: [head.name, bodyFont.name] });
   };
 
-  // ---------- 動畫 ----------
   const renderMotion = m => {
     const panel = codePanel(m);
     const play = el('div', { html: m.html, style: { display: 'contents' } });
     const tools = el('div', { class: 'stage-tools' });
-    if (m.trigger === 'replay') {
-      tools.append(el('button', { type: 'button', onclick: () => { play.innerHTML = m.html; } }, '↻ Replay'));
-    }
-    tools.append(codeButton(panel));
-    return el('article', {
-      class: 'tile', 'data-id': m.id, 'data-group': m.group, 'data-search': searchText(m.id, m.name, m.zh, m.use, m.group),
-    },
+    if (m.trigger === 'replay') tools.append(el('button', { type: 'button', class: 'tool', onclick: () => { play.innerHTML = m.html; } }, icon('replay'), '重播'));
+    tools.append(codeTool(panel));
+    return card(m, 'motions',
       el('div', { class: 'stage' },
-        m.trigger === 'replay' ? null : el('span', { class: 'stage-note' }, m.trigger === 'hover' ? 'Hover' : 'Loop'),
+        m.trigger === 'replay' ? null : el('span', { class: 'stage-note' }, icon(m.trigger === 'hover' ? 'touch_app' : 'all_inclusive'), m.trigger === 'hover' ? '滑過' : '循環'),
         play, tools),
       panel,
-      meta(m.id, { name: m.name, zh: m.zh, desc: m.use, spec: [m.duration, m.easing] }));
+      { name: m.name, zh: m.zh, desc: m.use, spec: [m.duration, m.easing] });
   };
 
   const renderers = { templates: renderTemplate, components: renderComponent, fonts: renderFont, pairings: renderPairing, motions: renderMotion };
   for (const [kind, render] of Object.entries(renderers)) {
     $(`[data-list="${kind}"]`).append(...KINDS[kind].items.map(render), el('div', { class: 'empty', hidden: true }));
   }
-  for (const node of $$('[data-count]')) {
-    const kind = node.dataset.count;
-    node.textContent = KINDS[kind].items.length + (kind === 'fonts' ? DATA.pairings.length : 0);
-  }
+  for (const node of $$('[data-count]')) node.textContent = KINDS[node.dataset.count].items.length;
 
-  // ---------- 索引欄與分類 ----------
-  const SECTIONS = ['templates', 'components', 'fonts', 'motions'];
-  const active = Object.fromEntries(Object.keys(renderers).map(k => [k, null]));
-  const groupsOf = kind => {
+  // ---------- 篩選 ----------
+  const active = {};
+  for (const box of $$('[data-chips]')) {
+    const kind = box.dataset.chips;
     const counts = new Map();
     for (const it of KINDS[kind].items) counts.set(groupOf(it), (counts.get(groupOf(it)) || 0) + 1);
-    return [...counts];
-  };
-
-  const index = $('#index');
-  SECTIONS.forEach((kind, i) => {
-    const total = KINDS[kind].items.length + (kind === 'fonts' ? DATA.pairings.length : 0);
-    const sub = el('ul', { class: 'index-sub' });
-    let dashLabel = false;
-    for (const [g, n] of groupsOf(kind)) {
-      if (g.startsWith('儀表板・') && !dashLabel) {
-        sub.append(el('li', { class: 'label' }, '儀表板'));
-        dashLabel = true;
-      }
-      sub.append(el('li', {}, el('button', { type: 'button', 'data-filter': `${kind}|${g}`, 'aria-pressed': 'false' },
-        shortGroup(g), el('span', {}, n))));
-    }
-    if (kind === 'fonts') {
-      sub.append(el('li', {}, el('button', { type: 'button', 'data-jump': 'pairings' }, '配對', el('span', {}, DATA.pairings.length))));
-    }
-    index.append(el('li', { class: 'index-sec', 'data-sec': kind },
-      el('a', { href: `#${kind}`, onclick: () => setFilter(kind, null) },
-        el('span', { class: 'no' }, String(i + 1).padStart(2, '0')),
-        el('span', { class: 'tt' }, KINDS[kind].label),
-        el('span', { class: 'ct' }, total)),
-      sub));
-  });
-
-  for (const box of $$('[data-tabs]')) {
-    const kind = box.dataset.tabs;
-    box.append(el('button', { type: 'button', 'data-filter': `${kind}|`, 'aria-pressed': 'true' }, '全部', el('span', {}, KINDS[kind].items.length)));
-    for (const [g, n] of groupsOf(kind)) {
-      box.append(el('button', { type: 'button', 'data-filter': `${kind}|${g}`, 'aria-pressed': 'false' }, shortGroup(g), el('span', {}, n)));
+    active[kind] = '';
+    for (const [g, n] of [['', KINDS[kind].items.length], ...counts]) {
+      box.append(el('button', { type: 'button', class: 'chip', 'data-filter': `${kind}|${g}`, 'aria-pressed': String(g === '') },
+        icon('check'), g ? shortGroup(g) : '全部', el('span', { class: 'n' }, n)));
     }
   }
-
-  document.addEventListener('click', e => {
-    const f = e.target.closest('[data-filter]');
-    if (f) {
-      const [kind, g] = f.dataset.filter.split('|');
-      const next = g && active[kind] !== g ? g : null;
-      setFilter(kind, next);
-      if (f.closest('.rail')) document.getElementById(kind).scrollIntoView({ behavior: 'smooth' });
-    }
-    const j = e.target.closest('[data-jump]');
-    if (j) document.getElementById(j.dataset.jump).scrollIntoView({ behavior: 'smooth' });
-  });
-
   const query = $('#q');
-  const setFilter = (kind, g) => {
-    active[kind] = g;
-    applyFilters();
-  };
   const applyFilters = () => {
     const q = query.value.trim().toLowerCase();
     for (const kind of Object.keys(renderers)) {
       const list = $(`[data-list="${kind}"]`);
-      const g = active[kind];
+      const g = active[kind] || '';
       let shown = 0;
-      for (const tile of list.querySelectorAll('.tile')) {
-        tile.hidden = !((!g || tile.dataset.group === g) && (!q || tile.dataset.search.includes(q)));
-        if (!tile.hidden) shown++;
+      for (const c of list.querySelectorAll('.card')) {
+        c.hidden = !((!g || c.dataset.group === g) && (!q || c.dataset.search.includes(q)));
+        if (!c.hidden) shown++;
       }
       const empty = $('.empty', list);
       empty.hidden = shown > 0;
       empty.textContent = q ? `沒有符合「${query.value.trim()}」的${KINDS[kind].label}` : `沒有${KINDS[kind].label}`;
-      const total = KINDS[kind].items.length;
-      const state = $(`[data-state="${kind}"]`);
-      state.replaceChildren(
-        el('span', {}, shown === total ? `全部 ${total}` : `顯示 ${shown} / ${total}${g ? ` · ${shortGroup(g)}` : ''}${q ? ` · 「${query.value.trim()}」` : ''}`),
-        g || q ? el('button', { type: 'button', onclick: () => { query.value = ''; setFilter(kind, null); } }, '清除篩選') : el('span'));
     }
     for (const b of $$('[data-filter]')) {
       const [kind, g] = b.dataset.filter.split('|');
       b.setAttribute('aria-pressed', String((active[kind] || '') === g));
     }
   };
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-filter]');
+    if (!f) return;
+    const [kind, g] = f.dataset.filter.split('|');
+    active[kind] = g;
+    applyFilters();
+  });
   query.addEventListener('input', applyFilters);
+  $('#search-fab').addEventListener('click', () => { query.focus(); query.select(); });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); query.focus(); }
   });
 
   const io = new IntersectionObserver(entries => {
-    for (const en of entries) {
-      if (en.isIntersecting) {
-        for (const li of $$('.index-sec')) li.classList.toggle('is-current', li.dataset.sec === en.target.id);
-      }
+    for (const en of entries) if (en.isIntersecting) {
+      for (const a of $$('.rail-item')) a.classList.toggle('is-current', a.dataset.sec === en.target.id);
     }
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  SECTIONS.forEach(k => io.observe(document.getElementById(k)));
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  ['templates', 'components', 'fonts', 'motions'].forEach(id => io.observe(document.getElementById(id)));
+
+  // ---------- 深淺色 ----------
+  const themeBtn = $('#theme');
+  const isDark = () => document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncThemeIcon = () => { $('.ms', themeBtn).textContent = isDark() ? 'light_mode' : 'dark_mode'; };
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('uimax-theme', next); } catch {}
+    syncThemeIcon();
+  });
+  syncThemeIcon();
 
   // ---------- 字型試排 ----------
   $('#font-text').addEventListener('input', e => {
@@ -275,28 +266,28 @@
   sizeIn.addEventListener('input', applySize);
   applySize();
 
-  // ---------- 燈箱 ----------
-  const lb = $('#lightbox');
-  const openLightbox = t => {
-    $('img', lb).src = t.image;
-    $('img', lb).alt = `${t.name} 參考圖`;
-    $('.lb-code', lb).textContent = byId.get(t.id).code;
-    $('.lb-title', lb).textContent = t.name;
-    $('.lb-zh', lb).textContent = t.zh;
-    $('.lb-desc', lb).textContent = t.desc;
-    $('.lb-group', lb).textContent = t.group;
-    $('.lb-id', lb).textContent = t.id;
-    const links = $('.lb-links', lb);
+  // ---------- 大圖與規格 ----------
+  const dlg = $('#lightbox');
+  const openDialog = t => {
+    $('img', dlg).src = t.image;
+    $('img', dlg).alt = `${t.name} 參考圖`;
+    $('.dlg-group', dlg).textContent = shortGroup(t.group);
+    $('.dlg-title', dlg).textContent = t.name;
+    $('.zh', dlg).textContent = t.zh;
+    $('.desc', dlg).textContent = t.desc;
+    $('.dlg-id', dlg).textContent = t.id;
+    $('.dlg-spec', dlg).replaceChildren(...Object.entries(t.spec || {}).map(([k, v]) => el('div', {}, el('dt', {}, SPEC_LABEL[k] || k), el('dd', {}, v))));
+    const links = $('.dlg-links', dlg);
     links.replaceChildren();
-    if (t.kind === 'demo') links.append(el('a', { href: t.href, target: '_blank', rel: 'noopener' }, '開啟示範頁'));
-    else if (t.href) links.append(el('a', { href: t.href, target: '_blank', rel: 'noopener' }, '原站'));
+    if (t.kind === 'demo') links.append(el('a', { href: t.href, target: '_blank', rel: 'noopener' }, icon('open_in_new'), '開啟示範頁'));
+    else if (t.href) links.append(el('a', { href: t.href, target: '_blank', rel: 'noopener' }, icon('open_in_new'), '原站'));
     for (const l of t.links || []) links.append(el('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.label));
-    $('.lb-pick', lb).dataset.pick = t.id;
+    $('.dlg-pick', dlg).dataset.pick = t.id;
     syncSelection(false);
-    lb.showModal();
+    dlg.showModal();
   };
-  lb.addEventListener('click', e => {
-    if (e.target === lb || e.target.closest('[data-close]')) lb.close();
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
   });
 
   // ---------- 選取 ----------
@@ -310,12 +301,13 @@
       const id = node.dataset.pick;
       const n = selected.indexOf(id) + 1;
       node.setAttribute('aria-pressed', String(n > 0));
-      if (node.classList.contains('meta')) {
-        node.closest('.tile').classList.toggle('is-on', n > 0);
-        $('.act', node).textContent = n ? `已選 #${n}` : '+ 加入';
-        node.setAttribute('aria-label', `${n ? '移除' : '加入'} ${byId.get(id).item.name}`);
+      if (node.classList.contains('card-body')) {
+        node.closest('.card').classList.toggle('is-on', n > 0);
+        $('.pick b', node).textContent = n || '';
+        node.setAttribute('aria-label', `${n ? `移除第 ${n} 個` : '加入'} ${byId.get(id).item.name}`);
       } else {
-        node.textContent = n ? `已加入 #${n} · 再按一次移除` : '加入';
+        $('.ms', node).textContent = n ? 'check' : 'add';
+        $('.lbl', node).textContent = n ? `已加入第 ${n} 個` : '加入';
       }
     }
     renderDock();
@@ -326,23 +318,26 @@
     if (node) toggle(node.dataset.pick);
   });
   document.addEventListener('keydown', e => {
-    const node = e.target.closest?.('.meta[data-pick]');
+    const node = e.target.closest?.('.card-body[data-pick]');
     if (node && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(node.dataset.pick); }
   });
 
   // ---------- 提示詞 ----------
   const repoPath = p => (p.startsWith('../') ? p.slice(3) : `showcase/${p}`);
-  const firstSentence = s => (s.match(/^.+?[。！？]/) || [s])[0];
   const PROMPT = [
     {
       kinds: ['templates'], title: '版型',
-      note: '整體視覺方向照這些參考；第一個是主方向，其他只借局部特徵。',
-      line: t => `- ${t.id}｜${t.name}（${t.zh}）：${firstSentence(t.desc)}參考圖 ${repoPath(t.image)}${t.kind === 'demo' ? `，完整頁面 ${repoPath(t.href)}` : ''}`,
+      note: '整體視覺方向照這些參考；第一個是主方向，其他只借局部特徵。規格是硬性要求，參考圖用來對照氣氛和密度。',
+      line: t => {
+        const out = [`- ${t.id}｜${t.name}（${t.zh}）`, `  說明：${t.desc}`, `  參考圖：${repoPath(t.image)}${t.kind === 'demo' ? `；完整頁面原始碼：${repoPath(t.href)}` : ''}`];
+        for (const [k, v] of Object.entries(t.spec || {})) out.push(`  ${SPEC_LABEL[k]}：${v}`);
+        return out.join('\n');
+      },
     },
     {
       kinds: ['components'], title: '元件',
-      note: '從 catalog.js 的 components 取 html + css，改寫成專案用的框架；結構、狀態和互動保留，顏色改用版型的配色。',
-      line: c => `- ${c.id}｜${c.name}（${c.zh}）${c.behavior ? `：互動 ${c.behavior}` : ''}`,
+      note: '從 catalog.js 的 components 取 html + css，改寫成專案用的框架；結構、狀態和互動保留，顏色、圓角改用版型的規格。',
+      line: c => `- ${c.id}｜${c.name}（${c.zh}）：${c.desc}${c.behavior ? ` 互動：${c.behavior}` : ''}`,
     },
     {
       kinds: ['fonts', 'pairings'], title: '字型',
@@ -362,26 +357,27 @@
     const lines = [
       `我要做：${need.trim() || 'xx 管理系統的網頁，桌機、手機、平板都要'}`,
       '',
-      `請用 UI-Max 設計庫裡我挑好的項目來做。UI-Max 在 ${REPO}，每個項目的完整資料（說明、參考圖、HTML/CSS 程式碼）都在 showcase/catalog.js，用下面的 id 查。`,
+      `請用 UI-Max 設計庫裡我挑好的項目來做。UI-Max 在 ${REPO}，每個項目的完整資料（說明、設計規格、參考圖、HTML/CSS 程式碼）都在 showcase/catalog.js，用下面的 id 查；做之前先打開參考圖看過。`,
     ];
     for (const sec of PROMPT) {
       const items = selected.map(id => byId.get(id)).filter(x => sec.kinds.includes(x.kind)).map(x => x.item);
       if (!items.length) continue;
       lines.push('', `【${sec.title}】${sec.note}`, ...items.map(sec.line));
     }
-    lines.push('', '沒選到的部分（例如沒選元件或字型）由你依版型判斷，但要跟已選的項目一致。');
+    lines.push('', '沒選到的部分（例如沒選元件或字型）依版型規格判斷，不要混用其他風格。');
+    lines.push('做完用桌機 1440px、平板 820px、手機 390px 各看一次，對照參考圖檢查色彩、圓角、字級、間距是否符合規格。');
     return lines.join('\n');
   };
 
   const dock = $('#dock');
   const renderDock = () => {
     dock.classList.toggle('is-visible', selected.length > 0);
-    dock.classList.toggle('is-open', dockOpen);
+    dock.classList.toggle('is-open', dockOpen && selected.length > 0);
     $('#dock-more').setAttribute('aria-expanded', String(dockOpen));
     $('#dock-n').textContent = selected.length;
-    $('#dock-chips').replaceChildren(...selected.map((id, i) => el('button', {
-      type: 'button', class: 'dock-chip', title: '移除', 'aria-label': `移除 ${byId.get(id).item.name}`, onclick: () => toggle(id),
-    }, el('i', {}, `${i + 1}`), byId.get(id).item.name)));
+    $('#picked').replaceChildren(...selected.map((id, i) => el('button', {
+      type: 'button', class: 'input-chip', 'aria-label': `移除 ${byId.get(id).item.name}`, onclick: () => toggle(id),
+    }, el('i', {}, i + 1), byId.get(id).item.name, icon('close'))));
     $('#prompt').textContent = buildPrompt();
   };
   $('#dock-more').addEventListener('click', () => { dockOpen = !dockOpen; renderDock(); persist(); });
@@ -391,19 +387,17 @@
   $('#copy').addEventListener('click', () => copyText(buildPrompt(), '提示詞已複製，貼給 AI 就可以'));
   $('#clear').addEventListener('click', () => { selected.splice(0); syncSelection(); });
 
-  // ---------- 複製 ----------
-  const toastEl = $('#toast');
-  let toastTimer;
+  const snack = $('#snackbar');
+  let snackTimer;
   const notify = msg => {
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2200);
+    snack.textContent = msg;
+    snack.classList.add('is-on');
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(() => snack.classList.remove('is-on'), 2400);
   };
   async function copyText(text, msg) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
       const ta = el('textarea', { style: { position: 'fixed', opacity: '0' } });
       ta.value = text;
       document.body.append(ta);
@@ -459,9 +453,9 @@
     }
     const dlgWrap = t.closest('[data-ux="dialog"]');
     if (dlgWrap) {
-      const dlg = dlgWrap.querySelector('dialog');
-      if (t.closest('.x-dlg-open')) dlg.showModal();
-      else if (t.closest('dialog button')) dlg.close();
+      const d = dlgWrap.querySelector('dialog');
+      if (t.closest('.x-dlg-open')) d.showModal();
+      else if (t.closest('dialog button')) d.close();
     }
     const dd = t.closest('[data-ux="dropdown"]');
     for (const other of $$('[data-ux="dropdown"] .x-dd__trigger[aria-expanded="true"]')) {
@@ -485,9 +479,7 @@
       for (const tr of $$('.x-dd__trigger[aria-expanded="true"]')) { tr.setAttribute('aria-expanded', 'false'); tr.focus(); }
     }
     const t = e.target;
-    if (e.key === 'Backspace' && t.closest?.('[data-ux="otp"]') && !t.value && t.previousElementSibling) {
-      t.previousElementSibling.focus();
-    }
+    if (e.key === 'Backspace' && t.closest?.('[data-ux="otp"]') && !t.value && t.previousElementSibling) t.previousElementSibling.focus();
   });
   document.addEventListener('input', e => {
     const t = e.target;

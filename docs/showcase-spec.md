@@ -22,11 +22,19 @@
 
 ## 視覺與操作
 
-- 方向是「設計樣本冊」，不走 SaaS 卡片：左側固定索引欄（章節編號、分類、數量）取代藥丸篩選鈕；樣本格用細線分格、不加圓角和陰影；章節標題用襯線大字（Noto Serif TC + Instrument Serif 斜體英文），編號和規格用 JetBrains Mono 全大寫。
-- 只有一個強調色（淺色 `#E0452A`、深色 `#FF5B3A`），用在章節編號、已選序號、複製按鈕。
-- **點樣本格下半部（名稱區）就是選取**，沒有獨立的選取按鈕。選中後下半部反白並顯示「已選 #n」，n 是加入順序。上半部是預覽或可操作的元件，不會觸發選取；版型縮圖點了開大圖。
-- 提示詞面板是底部 dock：已選數量、依序的項目（點一下移除）、「需求與預覽」展開需求輸入和提示詞全文、「複製提示詞」。需求欄提示文字是「xx 管理系統的網頁，桌機、手機、平板都要」，沒填時提示詞第一行也用這句。
-- 1080px 以下索引欄變成頂部列，分類改成每個章節上方的文字分頁。
+2026-11-26 第三版改成照 UI-Max 自己的 `tpl.style.material-3`（Material 3 Expressive）規格做，不再自創風格。
+
+- 色彩全部用 M3 baseline 色彩角色（primary #6750A4、surface #FEF7FF、surface-container 階層⋯），深色模式用官方深色組；層次靠 surface-container 而不是陰影。
+- 形狀尺度 8 / 12 / 16 / 20 / 28 / 32 / 48；章節標頭用 Expressive 造型形狀（cookie、clover、flower、burst，由 `app.js` 的 `shapePath()` 產生 SVG）。
+- Navigation rail（96px、56×32 藥丸指示器、頂部 FAB 搜尋），900px 以下變底部 navigation bar；搜尋列 56px 全圓；分類用 filter chip（32px、圓角 8、選中帶勾）。
+- **點卡片下半部就是選取**。未選是外框圓 + 加號；選了卡片變 secondary-container、圓角變大，徽章彈成 cookie 形狀並顯示加入順序。
+- 已選項目在底部浮動工具列（數量、input chip、展開鈕、extended FAB「複製提示詞」），展開是 bottom sheet，裡面有需求欄（提示文字「xx 管理系統的網頁，桌機、手機、平板都要」）和提示詞預覽。
+- 動效用 Expressive 彈簧 cubic-bezier(.34,1.4,.64,1) 和強調減速 cubic-bezier(.05,.7,.1,1)；狀態層 hover 8%、pressed 10%；有 prefers-reduced-motion 降級。
+- 右下角可以切深淺色，存在 localStorage `uimax-theme`。
+
+## 版型設計規格
+
+23 種介面風格都有 `spec`（色彩、形狀、字型、版面、動效、招牌元件、避免），燈箱會列出來，提示詞會整段帶上。之前提示詞只截描述第一句，像 Material 3 只剩「Google I/O 2025 發表。」，AI 拿不到任何設計資訊，做出來比參考差；新增版型時一定要寫 `spec`。儀表板和完整頁面目前只有描述和參考圖，之後要補。
 
 ## 命名規則
 
@@ -56,4 +64,4 @@
 
 ---
 
-*最後更新：2026-11-26 | 改成樣本冊視覺、點下半部選取、底部 dock*
+*最後更新：2026-11-26 | 改用 Material 3 Expressive、版型補設計規格*
