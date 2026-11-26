@@ -221,3 +221,9 @@
 **根因：** 用 `position: fixed; left:50%; top:50%; transform: translate(-50%,-50%)` 置中，但開場動畫的 keyframe 又寫了 `transform: scale(0.98)→scale(1)`。**同一個元素的 `transform` 只能有一個值**，動畫期間 `scale(...)` 蓋掉了 `translate(-50%,-50%)` → 元素左上角被釘在畫面正中心、往右下展開；動畫結束恢復成 class 的 `translate(-50%,-50%)` → 瞬間彈回中央。Radix/shadcn Dialog + Tailwind 很容易這樣寫出來。
 **正解：** 置中 modal 的開場 keyframe 要**把置中位移一起寫進 transform**：`from { transform: translate(-50%,-50%) scale(.98) } to { transform: translate(-50%,-50%) scale(1) }`，resting 態 class 仍是 `-translate-x-1/2 -translate-y-1/2`，兩者一致 → 全程不跳。給置中 modal 一支專用動畫（如 `dialog-in`），別跟 dropdown/popover/drawer 共用「只 scale」的那支（那些由 Radix popper 用父層 transform 定位，子層只 scale 不衝突；但置中 modal 是同一個元素定位＋動畫，會衝突）。
 **通則：** 只要一個元素「靠 transform 定位」又「靠 transform 做動畫」，就會打架。定位和動畫要嘛拆到父子兩層，要嘛在 keyframe 裡把定位 transform 一起帶上。切版後**一定要實際點開看一次**，這種 bug 靜態看不出來。
+
+### T2. 按了面板裡的按鈕，面板捲回最上面（★踩過）
+**症狀：** 右側詳情窗格捲到下面按「產生草稿」，結果整個窗格跳回頂端，使用者得再捲下去找結果。
+**根因：** 按鈕的 handler 為了更新一小段內容，把整個面板 `innerHTML` 重寫一次。捲動容器本身被換成新元素，`scrollTop` 歸零。
+**正解：** 只重繪變動的那一段（給該段一個容器，換它的 `innerHTML`）；真的要整塊重繪時，重繪前記下捲動容器的 `scrollTop`、重繪後設回去。新內容出現後用 `scrollIntoView({ block: "nearest" })` 帶到可視範圍，不要用 `start` 把畫面猛拉。打開「另一筆」資料時才歸零。
+**驗收：** 捲到面板底部再按每一顆會更新內容的按鈕，畫面不能跳。
