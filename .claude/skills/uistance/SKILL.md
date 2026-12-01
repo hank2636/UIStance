@@ -23,6 +23,7 @@ description: 讓 AI 做出不帶「AI 感」的前端。一套去 AI 化設計�
 - 開型錄給人挑（見下方「啟動型錄」），使用者選完會產生一段提示詞，把那段貼回來。
 - 或直接指名 `templates/` 裡的參考卡（dashboards / admin-apps / forms / dropdowns / buttons-and-cards）。
 - 或貼一張你喜歡的網站截圖當範例，叫 AI「照這個的取捨做，不要自己加東西」。
+- 沒有現成範例時，去 `templates/inspiration-galleries.md` 收錄的外部設計畫廊（如 Memorables）挑幾個喜歡的設計，記下它的具體取捨再回來照做。
 給了範例，AI 的工作就從「憑空發揮」變成「照明確決定執行」，品質天差地遠。
 
 **第三步 — 照鐵則＋範例實作，查對應主題。**
