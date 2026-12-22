@@ -56,7 +56,7 @@
 
 
   const getJSON = async url => {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`${url} ${res.status}`);
     return res.json();
   };
@@ -120,7 +120,7 @@
   };
   const texts = new Map();
   const loadText = url => {
-    if (!texts.has(url)) texts.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.text(); }));
+    if (!texts.has(url)) texts.set(url, fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.text(); }));
     return texts.get(url);
   };
 
@@ -169,7 +169,7 @@
       ? 'body{margin:0;min-height:100vh}#fit{min-height:100vh;display:grid;align-content:center}'
       : `body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden}#fit{display:grid;place-items:center;min-width:0;max-width:100vw${data.bundle ? ';width:calc(100vw - 32px)' : ''}}#root{width:100%}`;
     const fit = full ? '' : `<script>${FIT.replaceAll('PAD', pad)}<\/script>`;
-    return `<!doctype html><html lang="zh-Hant" class="${scheme}" data-theme="${scheme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${closeTag(css.join('\n'))}</style><style>${layout}html,body{background:${bg}}body{font-family:system-ui,"Noto Sans TC",sans-serif}</style><script>${GUARD}<\/script></head><body><div id="fit">${body}</div>${tail.join('')}${fit}</body></html>`;
+    return `<!doctype html><html lang="zh-Hant" class="${scheme}" data-theme="${scheme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${closeTag(css.join('\n'))}</style><style>${layout}html,body{background:${bg};overflow-x:clip}body{font-family:system-ui,"Noto Sans TC",sans-serif}</style><script>${GUARD}<\/script></head><body><div id="fit">${body}</div>${tail.join('')}${fit}</body></html>`;
   };
 
   // scripts/library/check.py 用這幾個逐一檢查預覽和複製出去的程式碼

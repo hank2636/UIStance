@@ -79,6 +79,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 96px; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+.chips, .picked { overscroll-behavior-x: contain; }
 body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 14px/20px var(--font); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
@@ -158,10 +160,10 @@ button { font: inherit; color: inherit; }
 .chip span.n { font: 500 12px var(--mono); opacity: .7; }
 
 .grid { display: grid; gap: 12px; }
-.grid--tpl { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.grid--cmp { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
-.grid--font { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
-.grid--mo { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.grid--tpl { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.grid--cmp { grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); }
+.grid--font { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.grid--mo { grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); }
 .grid > .empty { grid-column: 1 / -1; padding: 40px; text-align: center; border-radius: var(--shape-xl); background: var(--surface-low); color: var(--on-surface-variant); font-size: 16px; }
 
 .card {
@@ -185,7 +187,7 @@ button { font: inherit; color: inherit; }
 .card.is-on .card-spec span { background: color-mix(in srgb, var(--on-secondary-container) 10%, transparent); color: var(--on-secondary-container); }
 .card.is-on .card-name small, .card.is-on .card-desc { color: var(--on-secondary-container); }
 
-.grid--sites { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.grid--sites { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
 .site-card { padding: 8px; text-decoration: none; color: var(--on-surface); }
 .site-card:hover { background: var(--surface-container); }
 .site-top { position: relative; display: flex; align-items: center; gap: 10px; height: 88px; padding: 0 14px; border-radius: var(--shape-li); background: linear-gradient(135deg, var(--primary-container), var(--surface-high)); overflow: hidden; }
@@ -531,8 +533,8 @@ input[type="range"] { accent-color: var(--primary); }
 
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
-<script src="catalog.js"></script>
-<script src="behaviors.js"></script>
-<script src="app.js"></script>
+<script src="catalog.js?v=4a9bb3a465"></script>
+<script src="behaviors.js?v=e44707f452"></script>
+<script src="app.js?v=eaa1ac11e7"></script>
 </body>
 </html>
