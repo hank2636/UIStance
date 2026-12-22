@@ -303,9 +303,10 @@ input[type="range"] { accent-color: var(--primary); }
 .card-tools .tool:hover { background: var(--surface-highest); }
 .card.is-on .card-tools .tool { background: color-mix(in srgb, var(--on-secondary-container) 10%, transparent); color: var(--on-secondary-container); }
 .chip:disabled { opacity: .4; cursor: default; }
-.more { grid-column: 1 / -1; justify-self: center; height: 48px; margin-top: 8px; padding: 0 24px; display: inline-flex; align-items: center; gap: 12px; border: 0; border-radius: 24px; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 15px; font-weight: 600; cursor: pointer; }
-.more:hover { background: var(--primary-container); color: var(--on-primary-container); }
-.more span { font-size: 13px; font-weight: 500; opacity: .75; }
+.tail { grid-column: 1 / -1; height: 1px; }
+#elsewhere { align-items: center; margin: 16px 0 0; }
+#elsewhere > span { flex: none; font-size: 14px; color: var(--on-surface-variant); }
+#elsewhere a { text-decoration: none; }
 .site-top { background: var(--surface-high); }
 .dlg-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 13px; color: var(--on-surface-variant); }
 .dlg-links:empty { display: none; }
@@ -403,7 +404,7 @@ input[type="range"] { accent-color: var(--primary); }
 </head>
 <body>
 
-<nav class="rail" aria-label="章節">
+<nav class="rail" aria-label="分類">
   <button class="rail-fab" type="button" id="search-fab" aria-label="搜尋"><span class="ms">search</span></button>
   <div class="rail-nav">
     <a class="rail-item" href="#layouts" data-sec="layouts"><span class="rail-ind"><span class="ms">space_dashboard</span></span>版型</a>
@@ -432,6 +433,8 @@ input[type="range"] { accent-color: var(--primary); }
     </label>
   </header>
 
+  <div class="chips" id="elsewhere" hidden></div>
+
   <section class="sec" id="layouts">
     <div class="sec-head">
       <div class="sec-shape" data-shape="cookie" data-tone="primary"><span class="ms fill">space_dashboard</span></div>
@@ -444,7 +447,7 @@ input[type="range"] { accent-color: var(--primary); }
     <div class="grid grid--tpl" data-list="layouts"></div>
   </section>
 
-  <section class="sec" id="templates">
+  <section class="sec" id="templates" hidden>
     <div class="sec-head">
       <div class="sec-shape" data-shape="cookie12" data-tone="primary"><span class="ms fill">palette</span></div>
       <div>
@@ -456,7 +459,7 @@ input[type="range"] { accent-color: var(--primary); }
     <div class="grid grid--tpl" data-list="templates"></div>
   </section>
 
-  <section class="sec" id="components">
+  <section class="sec" id="components" hidden>
     <div class="sec-head">
       <div class="sec-shape" data-shape="clover" data-tone="tertiary"><span class="ms fill">widgets</span></div>
       <div>
@@ -469,7 +472,7 @@ input[type="range"] { accent-color: var(--primary); }
     <div class="grid grid--cmp" data-list="components"></div>
   </section>
 
-  <section class="sec" id="fonts">
+  <section class="sec" id="fonts" hidden>
     <div class="sec-head">
       <div class="sec-shape" data-shape="flower" data-tone="secondary"><span class="ms fill">match_case</span></div>
       <div>
@@ -487,7 +490,7 @@ input[type="range"] { accent-color: var(--primary); }
     <div class="grid grid--font" data-list="pairings"></div>
   </section>
 
-  <section class="sec" id="motions">
+  <section class="sec" id="motions" hidden>
     <div class="sec-head">
       <div class="sec-shape" data-shape="burst" data-tone="primary"><span class="ms fill">animation</span></div>
       <div>
@@ -500,7 +503,7 @@ input[type="range"] { accent-color: var(--primary); }
     <div class="grid grid--mo" data-list="motions"></div>
   </section>
 
-  <section class="sec" id="sites">
+  <section class="sec" id="sites" hidden>
     <div class="sec-head">
       <div class="sec-shape" data-shape="cookie12" data-tone="secondary"><span class="ms fill">collections_bookmark</span></div>
       <div>
@@ -554,6 +557,6 @@ input[type="range"] { accent-color: var(--primary); }
 
 <script src="catalog.js?v=9267614b54"></script>
 <script src="behaviors.js?v=e44707f452"></script>
-<script src="app.js?v=e8e795b5dd"></script>
+<script src="app.js?v=12f2826823"></script>
 </body>
 </html>

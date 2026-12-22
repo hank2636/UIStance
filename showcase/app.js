@@ -420,6 +420,12 @@
       onclick: () => { Object.assign(active[kind], { [field]: value, limit: PAGE }); render(kind); },
     }, icon('check'), value ? labelOf(value) : (field === 'source' ? '全部來源' : '全部'), el('span', { class: 'n' }, n)));
   };
+  const tails = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) if (isIntersecting && target.isConnected) {
+      active[target.dataset.kind].limit += PAGE;
+      render(target.dataset.kind);
+    }
+  }, { rootMargin: '0px 0px 900px 0px' });
   const render = kind => {
     const list = $(`[data-list="${kind}"]`);
     const items = matches(kind);
@@ -427,30 +433,72 @@
     const have = new Map($$('.card', list).map(c => [c.dataset.id, c]));
     const next = shown.map(x => have.get(x.id) || renderers[kind](x));
     for (const [id, node] of have) if (!shown.some(x => x.id === id)) for (const b of $$('.live', node)) { live.unobserve(b); b.unmount(); }
-    list.replaceChildren(...next);
+    const tail = $('.tail', list);
+    const kept = $$('.card', list);
+    // 往下載入時只補新卡片；重插舊卡片會讓裡面的 iframe 重新載入
+    if (tail && kept.length && kept.every((c, i) => c === next[i])) tail.before(...next.slice(kept.length));
+    else list.replaceChildren(...next);
+    if (tail) { tails.unobserve(tail); tail.remove(); }
     if (!items.length) list.append(el('div', { class: 'empty' }, query.value.trim() ? `沒有符合「${query.value.trim()}」的${KINDS[kind].label}` : `沒有${KINDS[kind].label}`));
-    const left = items.length - shown.length;
-    if (left > 0) list.append(el('button', { type: 'button', class: 'more', onclick: () => { active[kind].limit += PAGE; render(kind); } }, `再顯示 ${Math.min(PAGE, left)} 個`, el('span', {}, `還有 ${left.toLocaleString()} 個`)));
+    if (items.length > shown.length) {
+      const end = el('div', { class: 'tail', 'data-kind': kind });
+      list.append(end);
+      tails.observe(end);
+    }
     const chips = $(`[data-chips="${kind}"]`);
     if (chips) chips.replaceChildren(...chipRow(kind, 'group', groupOf, g => g));
     const sources = $(`[data-sources="${kind}"]`);
     if (sources) sources.replaceChildren(...chipRow(kind, 'source', x => x.s, s => SOURCES[s].name));
     markPicked();
   };
-  const renderAll = () => { for (const kind of Object.keys(renderers)) { active[kind].limit = PAGE; render(kind); } };
+  const VIEWS = { layouts: ['layouts'], templates: ['templates'], components: ['components'], fonts: ['fonts', 'pairings'], motions: ['motions'], sites: [] };
+  let view = 'layouts';
+  const renderElsewhere = () => {
+    const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const found = kind => KINDS[kind].items.filter(x => words.every(w => haystack.get(x.id).includes(w))).length;
+    const hits = !words.length ? [] : Object.entries(VIEWS)
+      .filter(([id]) => id !== view)
+      .map(([id, kinds]) => [id, kinds.reduce((n, k) => n + found(k), 0)])
+      .filter(([, n]) => n);
+    const row = $('#elsewhere');
+    row.hidden = !hits.length;
+    row.replaceChildren(el('span', {}, '其他分類也有'), ...hits.map(([id, n]) => el('a', { class: 'chip', href: `#${id}` }, KINDS[id].label, el('span', { class: 'n' }, n))));
+  };
+  const renderView = () => {
+    for (const kind of VIEWS[view]) { active[kind].limit = PAGE; render(kind); }
+    renderElsewhere();
+  };
+  const openView = () => {
+    const id = location.hash.slice(1);
+    view = VIEWS[id] ? id : 'layouts';
+    for (const [key, kinds] of Object.entries(VIEWS)) {
+      document.getElementById(key).hidden = key !== view;
+      if (key === view) continue;
+      for (const kind of kinds) {
+        const list = $(`[data-list="${kind}"]`);
+        for (const b of $$('.live', list)) { live.unobserve(b); b.unmount(); }
+        list.replaceChildren();
+      }
+    }
+    for (const a of $$('.rail-item')) {
+      const on = a.dataset.sec === view;
+      a.classList.toggle('is-current', on);
+      a.setAttribute('aria-current', on ? 'page' : 'false');
+    }
+    renderView();
+    scrollTo({ top: 0, behavior: 'instant' });
+  };
+  history.scrollRestoration = 'manual';
+  addEventListener('hashchange', openView);
+  $('.rail-nav').addEventListener('click', e => {
+    if (e.target.closest('.rail-item.is-current')) { e.preventDefault(); scrollTo({ top: 0 }); }
+  });
   let typing;
-  query.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(renderAll, 180); });
+  query.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(renderView, 180); });
   $('#search-fab').addEventListener('click', () => { query.focus(); query.select(); });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); query.focus(); }
   });
-
-  const io = new IntersectionObserver(entries => {
-    for (const en of entries) if (en.isIntersecting) {
-      for (const a of $$('.rail-item')) a.classList.toggle('is-current', a.dataset.sec === en.target.id);
-    }
-  }, { rootMargin: '-30% 0px -65% 0px' });
-  ['layouts', 'templates', 'components', 'fonts', 'motions', 'sites'].forEach(id => io.observe(document.getElementById(id)));
 
   const themeBtn = $('#theme');
   const syncThemeIcon = () => { $('.ms', themeBtn).textContent = isDark() ? 'light_mode' : 'dark_mode'; };
@@ -655,6 +703,6 @@
     notify(ok ? msg : '瀏覽器擋住複製，打開程式碼手動選取');
   }
 
-  renderAll();
+  openView();
   renderDock();
 })();
