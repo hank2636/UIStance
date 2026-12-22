@@ -48,7 +48,7 @@ export function render(layout) {
     if (box) {
       add('display', t === 'grid' ? 'grid' : 'flex'); if (t === 'col') add('flex-direction', 'column');
       if (t === 'grid') { add('grid-template-columns', typeof node.cols === 'number' ? `repeat(${node.cols},minmax(0,1fr))` : node.cols || '1fr'); if (node.rows) add('grid-template-rows', node.rows); if (node.mob !== 'keep') mob.push('grid-template-columns:' + (node.mob === 'two' ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)')); }
-      if (t === 'row' && node.mob !== 'keep') mob.push('flex-direction:column');
+      if (t === 'row' && node.mob !== 'keep') mob.push((node.kids || []).length > 1 && node.kids.every(k => k.t === 'btn' || k.t === 'dot') ? 'flex-wrap:wrap' : 'flex-direction:column');
       if (node.wrap) add('flex-wrap', 'wrap'); if (node.gap != null) add('gap', px(node.gap));
       if (node.pad != null) { add('padding', px(node.pad)); if (parseInt(String(node.pad).split(' ').pop()) > 24) mob.push('padding-inline:20px'); }
       if (node.border === true) add('border', '1.5px solid #111'); else if (node.border) for (const s of node.border.split(' ')) add(`border-${s}`, '1.5px solid #111');
@@ -58,13 +58,13 @@ export function render(layout) {
     if (node.bg) add('background', { black: '#111', gray: '#f2f2f2', white: '#fff' }[node.bg] || (errors.push(`${node.n}: bg 只能 black/gray/white`), '#fff'));
     if (node.bg) add('color', node.bg === 'black' ? '#fff' : '#111');
     const sizedFlex = parent === 'row';
-    if (typeof node.w === 'string' && node.w.endsWith('fr')) add('flex', `${parseFloat(node.w)} 1 0`), add('min-width', '0'), stacks && mob.push('flex:none;width:100%'); else if (node.w != null) { add('width', px(node.w)); add('flex', t === 'input' ? '0 1 auto' : 'none'); if (t === 'input') add('min-width', '0'); if (parseInt(node.w) > 200 || /%/.test(node.w)) mob.push('width:100%'); } else if (sizedFlex && box) add('min-width', '0');
+    if (typeof node.w === 'string' && node.w.endsWith('fr')) add('flex', `${parseFloat(node.w)} 1 0`), add('min-width', '0'), stacks && mob.push('flex:none;width:100%'); else if (node.w != null) { add('width', px(node.w)); add('flex', t === 'input' ? '0 1 auto' : 'none'); if (t === 'input') add('min-width', '0'); if (parseInt(node.w) > (node.pos ? 320 : 200) || /%/.test(node.w)) mob.push('width:100%'); } else if (sizedFlex && box) add('min-width', '0');
     if (parent === 'col' && box && !node.pos && node.h == null && node.minH == null && node.w == null) add('width', '100%');
     if (node.max) { add('width', '100%'); add('max-width', px(node.max)); } if (node.center) add('margin-inline', 'auto');
     if (node.h != null) { if (typeof node.h === 'string' && node.h.endsWith('fr')) add('flex', `${parseFloat(node.h)} 1 0`), add('min-height', '0'); else { add('height', px(node.h)); if (box && parseInt(node.h) > 90) mob.push('height:auto'); if (parent === 'col') add('flex', 'none'); } }
     if (node.minH) add('min-height', px(node.minH)); if (node.ratio) add('aspect-ratio', node.ratio); if (node.r != null) add('border-radius', typeof node.r === 'number' ? `${node.r}px` : node.r);
     if (node.colSpan) { add('grid-column', `span ${node.colSpan}`); mob.push('grid-column:auto'); } if (node.rowSpan) { add('grid-row', `span ${node.rowSpan}`); mob.push('grid-row:auto'); }
-    if (node.pos) { add('position', 'absolute'); for (const [k, v] of Object.entries(node.pos)) add(k, px(v)); } else if (node.sticky) { add('position', 'sticky'); add('top', '0'); } else if ((node.kids || []).some(k => k.pos)) add('position', 'relative');
+    if (node.pos) { add('position', 'absolute'); if (t === 'input' && node.w == null) add('width', 'auto'); for (const [k, v] of Object.entries(node.pos)) add(k, px(v)); } else if (node.sticky) { add('position', 'sticky'); add('top', '0'); } else if ((node.kids || []).some(k => k.pos)) add('position', 'relative');
     if (node.mob === 'hide') mob.push('display:none');
     if (t === 'title') add('--size', px(node.size || 24)); if (t === 'dot') { add('width', px(node.size || 32)); add('height', px(node.size || 32)); } if (t === 'table') add('--row', px(node.size || 40));
     if (t === 'line' || t === 'bars' || t === 'donut' || t === 'map') if (node.h == null) add('height', '160px');
