@@ -296,7 +296,7 @@
 
   for (const f of DATA.fonts) document.head.append(el('link', { rel: 'stylesheet', href: fontHref(f) }));
 
-  const body = (id, { name, zh, desc, ratio, spec = [] }) => el('div', {
+  const body = (id, { name, zh, desc, spec = [] }) => el('div', {
     class: 'card-body sl', role: 'button', tabindex: '0', 'data-pick': id, 'aria-pressed': 'false', 'aria-label': `加入 ${name}`,
   },
     el('h3', { class: 'card-name' }, name, zh ? el('small', {}, zh) : null),
@@ -306,7 +306,6 @@
         el('g', { transform: 'scale(.44)' }, el('path', { class: 'cookie', d: COOKIE }))),
       icon('add'), el('b')),
     desc ? el('p', { class: 'card-desc' }, desc) : null,
-    ratio ? el('p', { class: 'card-ratio' }, icon('straighten'), el('span', {}, ratio)) : null,
     spec.length ? el('div', { class: 'card-spec' }, spec.map(s => el('span', {}, s))) : null);
 
   const copyItem = async id => {
@@ -332,7 +331,7 @@
         el('span', { class: 'ph' }, t.n),
         el('img', { src: `library/layouts/thumbs/${t.id}.webp`, alt: '', loading: 'lazy', onerror: e => e.target.remove() }))),
     el('div', { class: 'card-tools' }, tools(t)),
-    body(t.id, { name: t.n, zh: t.en, desc: t.d, ratio: t.ratio, spec: [t.g] }));
+    body(t.id, { name: t.n, spec: [t.g] }));
 
   const renderLive = c => {
     const box = c.w ? frame(c, 480, 270) : frame(c, 440, 300);
