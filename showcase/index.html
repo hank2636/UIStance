@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UIStance 元件與版型型錄</title>
-<meta name="description" content="版型、元件、字型、動畫的設計型錄。每一個都能試玩，直接複製 HTML、CSS、JS 或 React。">
+<title>UIStance 版型與元件型錄</title>
+<meta name="description" content="版型、風格、元件、字型、動畫的設計型錄。每一個都能試玩，直接複製 HTML、CSS、JS 或 React。">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -182,6 +182,10 @@ button { font: inherit; color: inherit; }
 .card-name { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .01em; }
 .card-name small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--on-surface-variant); }
 .card-desc { grid-column: 1; margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.card-ratio { grid-column: 1; display: flex; gap: 6px; margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--on-surface); }
+.card-ratio .ms { flex: none; font-size: 18px; color: var(--primary); }
+.card.is-on .card-ratio { color: var(--on-secondary-container); }
 .card-spec { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .card-spec span { height: 24px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: var(--shape-s); background: var(--surface-container); color: var(--on-surface-variant); font: 500 11px/16px var(--mono); }
 .card.is-on .card-spec span { background: color-mix(in srgb, var(--on-secondary-container) 10%, transparent); color: var(--on-secondary-container); }
@@ -225,6 +229,9 @@ button { font: inherit; color: inherit; }
 .thumb:hover img { transform: scale(1.04); }
 .thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--on-surface-variant); font-weight: 600; }
 .thumb .tag { position: absolute; z-index: 2; left: 10px; top: 10px; height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 14px; background: rgb(255 255 255 / .92); color: #1D1B20; font-size: 12px; font-weight: 600; }
+.thumb--layout { aspect-ratio: 1; background: #fff; }
+.thumb--layout .ph { color: #49454F; }
+.live--phone { max-width: 390px; margin-inline: auto; }
 .thumb .zoom { position: absolute; z-index: 2; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: var(--shape-m); background: var(--inverse-surface); color: var(--inverse-on-surface); display: grid; place-items: center; transform: scale(.6); opacity: 0; transition: transform .35s var(--spring), opacity .15s; }
 .thumb:hover .zoom, .thumb:focus-visible .zoom { transform: none; opacity: 1; }
 
@@ -281,7 +288,7 @@ input[type="range"] { accent-color: var(--primary); }
 .dlg-group { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: var(--shape-s); background: var(--tertiary-container); color: var(--on-tertiary-container); font-size: 12px; font-weight: 600; }
 .dlg-side h3 { margin: 4px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; }
 .dlg-side .zh { margin: 0; font-size: 14px; color: var(--on-surface-variant); }
-.dlg-side .desc { margin: 8px 0 0; max-height: 66px; overflow: auto; font-size: 14px; line-height: 22px; color: var(--on-surface-variant); }
+.dlg-side .desc { margin: 8px 0 0; max-height: 88px; white-space: pre-line; overflow: auto; font-size: 14px; line-height: 22px; color: var(--on-surface-variant); }
 .dlg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 8px; }
 .dlg-tab { height: 32px; padding: 0 12px; border: 0; border-radius: var(--shape-s); background: transparent; color: var(--on-surface-variant); font-size: 13px; font-weight: 600; cursor: pointer; }
 .dlg-tab:hover { background: var(--surface-highest); }
@@ -362,7 +369,9 @@ input[type="range"] { accent-color: var(--primary); }
   .rail { inset: auto 0 0 0; width: auto; height: 80px; flex-direction: row; justify-content: space-around; padding: 12px 0 16px; gap: 0; background: var(--surface-container); }
   .rail-fab, .rail-foot { display: none; }
   .rail-nav { flex-direction: row; width: 100%; justify-content: space-around; }
-  .rail-ind { width: 64px; }
+  .rail-item { flex: 1; width: auto; min-width: 0; }
+  .rail-ind { width: min(56px, 100%); }
+  .dlg-side .desc { max-height: none; }
   .app { margin-left: 0; padding: 0 12px 200px; }
   .topbar { flex-wrap: wrap; padding: 12px 0 8px; gap: 10px 12px; }
   .topbar h1 { font-size: 18px; white-space: normal; }
@@ -400,7 +409,8 @@ input[type="range"] { accent-color: var(--primary); }
 <nav class="rail" aria-label="章節">
   <button class="rail-fab" type="button" id="search-fab" aria-label="搜尋"><span class="ms">search</span></button>
   <div class="rail-nav">
-    <a class="rail-item" href="#templates" data-sec="templates"><span class="rail-ind"><span class="ms">space_dashboard</span></span>版型</a>
+    <a class="rail-item" href="#layouts" data-sec="layouts"><span class="rail-ind"><span class="ms">space_dashboard</span></span>版型</a>
+    <a class="rail-item" href="#templates" data-sec="templates"><span class="rail-ind"><span class="ms">palette</span></span>風格</a>
     <a class="rail-item" href="#components" data-sec="components"><span class="rail-ind"><span class="ms">widgets</span></span>元件</a>
     <a class="rail-item" href="#fonts" data-sec="fonts"><span class="rail-ind"><span class="ms">match_case</span></span>字型</a>
     <a class="rail-item" href="#motions" data-sec="motions"><span class="rail-ind"><span class="ms">animation</span></span>動畫</a>
@@ -420,16 +430,28 @@ input[type="range"] { accent-color: var(--primary); }
     </h1>
     <label class="searchbar">
       <span class="ms">search</span>
-      <input id="q" type="search" placeholder="搜尋版型、元件、字型、動畫" aria-label="搜尋型錄">
+      <input id="q" type="search" placeholder="搜尋版型、風格、元件、字型、動畫" aria-label="搜尋型錄">
       <kbd>/</kbd>
     </label>
   </header>
 
-  <section class="sec" id="templates">
+  <section class="sec" id="layouts">
     <div class="sec-head">
       <div class="sec-shape" data-shape="cookie" data-tone="primary"><span class="ms fill">space_dashboard</span></div>
       <div>
-        <h2>版型<small data-count="templates"></small></h2>
+        <h2>版型<small data-count="layouts"></small></h2>
+        <p>網站格局的黑白線框。先挑佈局當基底，再套風格和元件；點縮圖看整頁、手機版和每塊的比例。</p>
+      </div>
+    </div>
+    <div class="chips" data-chips="layouts"></div>
+    <div class="grid grid--tpl" data-list="layouts"></div>
+  </section>
+
+  <section class="sec" id="templates">
+    <div class="sec-head">
+      <div class="sec-shape" data-shape="cookie12" data-tone="primary"><span class="ms fill">palette</span></div>
+      <div>
+        <h2>風格<small data-count="templates"></small></h2>
         <p>整套視覺風格。點縮圖看完整頁面，可以複製整頁，也可以只拿導覽、卡片、按鈕其中一塊。</p>
       </div>
     </div>
@@ -533,8 +555,8 @@ input[type="range"] { accent-color: var(--primary); }
 
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
-<script src="catalog.js?v=4a9bb3a465"></script>
+<script src="catalog.js?v=9267614b54"></script>
 <script src="behaviors.js?v=e44707f452"></script>
-<script src="app.js?v=eaa1ac11e7"></script>
+<script src="app.js?v=6f4e28e75c"></script>
 </body>
 </html>

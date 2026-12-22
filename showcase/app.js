@@ -63,7 +63,7 @@
   const library = [];
   const SOURCES = { uistance: { name: 'UIStance' } };
   // private/ 只存在本機（作者沒有授權轉散布），別人 clone 下來沒有這個資料夾
-  const loaded = await Promise.allSettled(['open', 'private'].map(async dir => ({ dir, ...(await getJSON(`library/${dir}/index.json`)) })));
+  const loaded = await Promise.allSettled(['open', 'layouts', 'private'].map(async dir => ({ dir, ...(await getJSON(`library/${dir}/index.json`)) })));
   for (const r of loaded) {
     if (r.status !== 'fulfilled') continue;
     Object.assign(SOURCES, r.value.sources);
@@ -83,7 +83,8 @@
 
   const inKind = kind => [...own, ...library].filter(x => x.kind === kind);
   const KINDS = {
-    templates:  { label: '版型', items: inKind('templates') },
+    layouts:    { label: '版型', items: inKind('layouts') },
+    templates:  { label: '風格', items: inKind('templates') },
     components: { label: '元件', items: inKind('components') },
     motions:    { label: '動畫', items: inKind('motions') },
     fonts:      { label: '字型', items: DATA.fonts },
@@ -154,6 +155,7 @@
       css.push(`.sk-part{position:relative}.sk-card,.sk-button,.sk-input{padding:40px;display:grid;justify-items:center}.sk-card>*,.sk-input>*{width:min(100%,420px)}`);
     }
     if (item.s === 'stylekit') markup = withPhotos(markup);
+    if (item.kind === 'layouts') { css.push(await loadText('library/layouts/wireframe.css')); bg = '#fff'; full = true; }
     if (item.s === 'lucian') { css.push(await loadText('library/open/lucian-tokens.css')); bg = 'var(--ux-page)'; }
     if (data.twcss) css.push(data.twcss);
     if (item.s === 'sunui') bg = 'var(--stage)';
@@ -245,7 +247,7 @@
       ...(data.twcss ? [{ name: '編譯後 CSS', text: data.twcss }] : []),
       { name: '安裝', text: data.deps },
     ];
-    const tokens = data.tokens ? await loadText(`library/open/${data.tokens}`) : '';
+    const tokens = data.tokens ? await loadText(`library/${item.dir}/${data.tokens}`) : '';
     const libs = (data.scripts || []).map(s => `<script src="${s}"><\/script>`).join('\n');
     const single = isDoc(data) ? data.html : [tokens && styleTag(tokens), styleTag(data.css), data.html, libs, data.js && scriptTag(data.js)].filter(Boolean).join('\n');
     return [
@@ -255,7 +257,7 @@
       ...(data.js ? [{ name: 'JS', text: data.js }] : []),
       ...(libs ? [{ name: '外部套件', text: libs }] : []),
       ...(data.react ? [{ name: 'React', text: data.react }] : []),
-      ...(tokens ? [{ name: '共用變數', text: tokens }] : []),
+      ...(tokens ? [{ name: item.kind === 'layouts' ? '線框 CSS' : '共用變數', text: tokens }] : []),
     ];
   };
 
@@ -294,7 +296,7 @@
 
   for (const f of DATA.fonts) document.head.append(el('link', { rel: 'stylesheet', href: fontHref(f) }));
 
-  const body = (id, { name, zh, desc, spec = [] }) => el('div', {
+  const body = (id, { name, zh, desc, ratio, spec = [] }) => el('div', {
     class: 'card-body sl', role: 'button', tabindex: '0', 'data-pick': id, 'aria-pressed': 'false', 'aria-label': `加入 ${name}`,
   },
     el('h3', { class: 'card-name' }, name, zh ? el('small', {}, zh) : null),
@@ -304,6 +306,7 @@
         el('g', { transform: 'scale(.44)' }, el('path', { class: 'cookie', d: COOKIE }))),
       icon('add'), el('b')),
     desc ? el('p', { class: 'card-desc' }, desc) : null,
+    ratio ? el('p', { class: 'card-ratio' }, icon('straighten'), el('span', {}, ratio)) : null,
     spec.length ? el('div', { class: 'card-spec' }, spec.map(s => el('span', {}, s))) : null);
 
   const copyItem = async id => {
@@ -322,6 +325,14 @@
         el('img', { src: `library/open/thumbs/${t.id}.webp`, alt: '', loading: 'lazy', onerror: e => e.target.remove() }))),
     el('div', { class: 'card-tools' }, tools(t)),
     body(t.id, { name: t.n, zh: t.en, desc: t.d, spec: [t.g, ...(t.lay ? ['版面'] : [])] }));
+
+  const renderLayout = t => el('article', { class: 'card', 'data-id': t.id },
+    el('div', { class: 'card-top' },
+      el('button', { type: 'button', class: 'thumb thumb--layout', 'aria-label': `看 ${t.n} 的完整格局和程式碼`, onclick: () => openDialog(t) },
+        el('span', { class: 'ph' }, t.n),
+        el('img', { src: `library/layouts/thumbs/${t.id}.webp`, alt: '', loading: 'lazy', onerror: e => e.target.remove() }))),
+    el('div', { class: 'card-tools' }, tools(t)),
+    body(t.id, { name: t.n, zh: t.en, desc: t.d, ratio: t.ratio, spec: [t.g] }));
 
   const renderLive = c => {
     const box = c.w ? frame(c, 480, 270) : frame(c, 440, 300);
@@ -386,11 +397,11 @@
 
   for (const node of $$('[data-count]')) node.textContent = (KINDS[node.dataset.count]?.items || DATA[node.dataset.count]).length.toLocaleString();
 
-  const renderers = { templates: renderTemplate, components: renderLive, motions: renderLive, fonts: renderFont, pairings: renderPairing };
+  const renderers = { layouts: renderLayout, templates: renderTemplate, components: renderLive, motions: renderLive, fonts: renderFont, pairings: renderPairing };
   const active = Object.fromEntries(Object.keys(renderers).map(k => [k, { group: '', source: '', limit: PAGE }]));
   const haystack = new Map();
   for (const { item } of byId.values()) {
-    haystack.set(item.id, [item.id, item.n, item.en, item.d, item.k, item.name, item.zh, item.use, groupOf(item), SOURCES[item.s]?.name, item.source, item.t].filter(Boolean).join(' ').toLowerCase());
+    haystack.set(item.id, [item.id, item.n, item.en, item.d, item.k, item.name, item.zh, item.use, groupOf(item), SOURCES[item.s]?.name, item.source, item.t, item.use, item.ratio].filter(Boolean).join(' ').toLowerCase());
   }
   const query = $('#q');
   const matches = (kind, skip) => {
@@ -440,7 +451,7 @@
       for (const a of $$('.rail-item')) a.classList.toggle('is-current', a.dataset.sec === en.target.id);
     }
   }, { rootMargin: '-30% 0px -65% 0px' });
-  ['templates', 'components', 'fonts', 'motions', 'sites'].forEach(id => io.observe(document.getElementById(id)));
+  ['layouts', 'templates', 'components', 'fonts', 'motions', 'sites'].forEach(id => io.observe(document.getElementById(id)));
 
   const themeBtn = $('#theme');
   const syncThemeIcon = () => { $('.ms', themeBtn).textContent = isDark() ? 'light_mode' : 'dark_mode'; };
@@ -499,12 +510,19 @@
   };
   const showPreview = () => {
     const { item, part } = open;
-    const box = item.s === 'stylekit' ? frame(item, 1280, 860, { part }) : item.w ? frame(item, 720, 405) : frame(item, 760, 520);
+    const box = item.kind === 'layouts' ? frame(item, open.phone ? 390 : 1440, open.phone ? 700 : 960) : item.s === 'stylekit' ? frame(item, 1280, 860, { part }) : item.w ? frame(item, 720, 405) : frame(item, 760, 520);
     box.data = open.data;
+    box.classList.toggle('live--phone', !!open.phone);
     $('.dlg-live', dlg).replaceChildren(box);
     box.mount(open.data);
   };
   const showParts = () => {
+    if (open.item.kind === 'layouts') {
+      $('.dlg-parts', dlg).replaceChildren(...[['桌機 1440', false], ['手機 390', true]].map(([label, phone]) => el('button', {
+        type: 'button', class: 'chip', 'aria-pressed': String(!!open.phone === phone), onclick: () => { open.phone = phone; showParts(); showPreview(); },
+      }, icon('check'), label)));
+      return;
+    }
     const parts = open.item.s === 'stylekit' ? [{ k: '', label: '整頁' }, ...open.data.parts] : [];
     $('.dlg-parts', dlg).replaceChildren(...parts.map(p => el('button', {
       type: 'button', class: 'chip', 'aria-pressed': String(open.part === p.k), onclick: () => { open.part = p.k; showParts(); showPreview(); showCode(); },
@@ -543,11 +561,11 @@
     open = { item, data: edits.get(item.id) || original, part: '', tab: '' };
     $('.dlg-title', dlg).textContent = item.n;
     $('.zh', dlg).textContent = item.en;
-    $('.desc', dlg).textContent = item.d || '';
+    $('.desc', dlg).textContent = [item.d, item.ratio && `比例：${item.ratio}`].filter(Boolean).join('\n');
     $('.desc', dlg).hidden = !item.d;
     $('.dlg-group', dlg).textContent = item.g;
     const src = SOURCES[item.s];
-    $('.dlg-links', dlg).replaceChildren(...(original.url ? [
+    $('.dlg-links', dlg).replaceChildren(...(original.refs?.length ? [el('span', {}, '線框是參考這些網站重新整理的，不是照搬：'), ...original.refs.map(r => el('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, icon('open_in_new'), r.name))] : []), ...(original.url ? [
       el('a', { href: original.url, target: '_blank', rel: 'noopener noreferrer' }, icon('open_in_new'), `${src.name} 原頁`),
       el('span', {}, `授權：${src.license}`)] : []));
     $('.dlg-pick', dlg).dataset.pick = item.id;

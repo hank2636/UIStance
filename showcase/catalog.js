@@ -22,7 +22,7 @@ sites: [
     id: 'site.stylekit', name: 'StyleKit', zh: '154 種設計風格', url: 'https://www.stylekit.top/', group: '風格庫',
     desc: '每種風格都有色票、按鈕、卡片、輸入框、主視覺的 React + Tailwind 範例，也能用 MCP 讓 AI 直接讀。',
     best: '決定整體視覺方向', tags: ['React', 'Tailwind', 'MCP', 'MIT'],
-    note: 'MIT 授權。版型區就是從這裡轉成 HTML 和 CSS 的。'
+    note: 'MIT 授權。風格區就是從這裡轉成 HTML 和 CSS 的。'
   },
   {
     id: 'site.sunui', name: 'SunUI', zh: '繁中互動區塊', url: 'https://sunui.synvize.com/', group: '元件庫',

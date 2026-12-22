@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-skill-1B32E0">
   <img src="https://img.shields.io/badge/works%20with-any%20LLM-111111">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-111111">
-  <img src="https://img.shields.io/badge/型錄-版型%20·%20元件%20·%20字型%20·%20動畫-1B32E0">
+  <img src="https://img.shields.io/badge/型錄-版型%20·%20風格%20·%20元件%20·%20字型%20·%20動畫-1B32E0">
 </p>
 
 <p align="center">
@@ -117,7 +117,8 @@ npm run showcase          # 等同 python3 -m http.server --bind 0.0.0.0 --direc
 
 `showcase/` 是一個純前端的可互動型錄（開 `npm run showcase`）：
 
-- **版型** 154 種視覺風格，可以複製整頁，也可以只拿導覽、主視覺、卡片、按鈕或輸入框
+- **版型** 69 種網站格局的黑白線框，附比例、桌機與手機預覽和程式碼
+- **風格** 154 種視覺風格，可以複製整頁，也可以只拿導覽、主視覺、卡片、按鈕或輸入框
 - **元件** 550 多個，直接操作；程式碼有 HTML／CSS／JS，或 React + Tailwind
 - **字型** 可試排、調字重，複製出來是載入字型的 CSS；另有配對建議
 - **動畫** 110 多個進場、文字、捲動、背景效果
