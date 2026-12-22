@@ -56,10 +56,10 @@ export function render(layout) {
       if (node.r) add('overflow', 'hidden');
     }
     if (node.bg) add('background', { black: '#111', gray: '#f2f2f2', white: '#fff' }[node.bg] || (errors.push(`${node.n}: bg 只能 black/gray/white`), '#fff'));
-    if (node.bg === 'black') add('color', '#fff');
+    if (node.bg) add('color', node.bg === 'black' ? '#fff' : '#111');
     const sizedFlex = parent === 'row';
     if (typeof node.w === 'string' && node.w.endsWith('fr')) add('flex', `${parseFloat(node.w)} 1 0`), add('min-width', '0'), stacks && mob.push('flex:none;width:100%'); else if (node.w != null) { add('width', px(node.w)); add('flex', t === 'input' ? '0 1 auto' : 'none'); if (t === 'input') add('min-width', '0'); if (parseInt(node.w) > 200 || /%/.test(node.w)) mob.push('width:100%'); } else if (sizedFlex && box) add('min-width', '0');
-    if (parent === 'col' && box && node.h == null && node.minH == null && node.w == null) add('width', '100%');
+    if (parent === 'col' && box && !node.pos && node.h == null && node.minH == null && node.w == null) add('width', '100%');
     if (node.max) { add('width', '100%'); add('max-width', px(node.max)); } if (node.center) add('margin-inline', 'auto');
     if (node.h != null) { if (typeof node.h === 'string' && node.h.endsWith('fr')) add('flex', `${parseFloat(node.h)} 1 0`), add('min-height', '0'); else { add('height', px(node.h)); if (box && parseInt(node.h) > 90) mob.push('height:auto'); if (parent === 'col') add('flex', 'none'); } }
     if (node.minH) add('min-height', px(node.minH)); if (node.ratio) add('aspect-ratio', node.ratio); if (node.r != null) add('border-radius', typeof node.r === 'number' ? `${node.r}px` : node.r);

@@ -126,7 +126,7 @@
   };
 
   const closeTag = s => s.replace(/<\/(script|style)/gi, '<\\/$1');
-  const FIT = `(()=>{const box=document.getElementById('fit');const fit=()=>{box.style.zoom=1;let w=box.scrollWidth,h=box.scrollHeight;for(const c of box.children){const r=c.getBoundingClientRect();w=Math.max(w,r.width);h=Math.max(h,r.height)}const z=Math.min(1,(innerWidth-PAD)/w,(innerHeight-PAD)/h);if(z<1)box.style.zoom=Math.max(z,.3)};addEventListener('load',()=>{fit();setTimeout(fit,400)})})();`;
+  const FIT = `(()=>{const box=document.getElementById('fit');const fit=()=>{if(innerWidth<=PAD||innerHeight<=PAD)return;box.style.zoom=1;let w=box.scrollWidth,h=box.scrollHeight;for(const c of box.children){const r=c.getBoundingClientRect();w=Math.max(w,r.width);h=Math.max(h,r.height)}const z=Math.min(1,(innerWidth-PAD)/w,(innerHeight-PAD)/h);if(z<1)box.style.zoom=Math.max(z,.3)};addEventListener('resize',fit);addEventListener('load',()=>{fit();setTimeout(fit,400)})})();`;
   const GUARD = `addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()});addEventListener('submit',e=>e.preventDefault());`;
 
   const PHOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d99a6"/><stop offset="1" stop-color="#4b5563"/></linearGradient></defs><path fill="url(#a)" d="M0 0h1200v800H0z"/><path fill="#fff" opacity=".12" d="M0 800 380 380l240 260 200-190 380 350z"/><circle cx="900" cy="220" r="70" fill="#fff" opacity=".18"/></svg>').replace(/'/g, '%27')}`;
