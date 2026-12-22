@@ -15,3 +15,6 @@ CLAUDE.md
 references/*
 !references/styles/
 !references/dashboards/
+
+# Components whose authors have not granted redistribution: local copy only
+showcase/library/private/

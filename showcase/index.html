@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UIStance 讓你的 AI 懂你要的設計</title>
-<meta name="description" content="版型、元件、字型、動畫的設計型錄。點選想要的項目，組成給 AI 的提示詞。">
+<title>UIStance 元件與版型型錄</title>
+<meta name="description" content="版型、元件、字型、動畫的設計型錄。每一個都能試玩，直接複製 HTML、CSS、JS 或 React。">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -226,14 +226,6 @@ button { font: inherit; color: inherit; }
 .thumb .zoom { position: absolute; z-index: 2; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: var(--shape-m); background: var(--inverse-surface); color: var(--inverse-on-surface); display: grid; place-items: center; transform: scale(.6); opacity: 0; transition: transform .35s var(--spring), opacity .15s; }
 .thumb:hover .zoom, .thumb:focus-visible .zoom { transform: none; opacity: 1; }
 
-.stage {
-  position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
-  min-height: 210px; padding: 44px 20px 28px; border-radius: var(--shape-li);
-  background: var(--stage); color: #1D1B20; isolation: isolate;
-}
-.stage--gradient { background: linear-gradient(135deg, #6750A4 0%, #B5487A 55%, #F2A65A 100%); }
-.stage--neu { background: #E6E9EF; }
-.stage--dark { background: #1D1B20; }
 .stage-tools { position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; gap: 4px; }
 .tool {
   height: 32px; padding: 0 12px 0 8px; display: inline-flex; align-items: center; gap: 4px;
@@ -244,16 +236,7 @@ button { font: inherit; color: inherit; }
 .tool:hover { background: #fff; }
 .tool:active { border-radius: 8px; }
 .tool[aria-expanded="true"] { background: #4A4458; color: #fff; border-radius: 10px; }
-.stage-note { position: absolute; left: 10px; top: 10px; z-index: 3; height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; border-radius: 14px; background: rgb(255 255 255 / .8); color: #49454F; font-size: 12px; font-weight: 600; }
-.stage-note .ms { font-size: 16px; }
 
-.code { display: none; margin-top: 8px; border-radius: var(--shape-li); background: var(--inverse-surface); color: var(--inverse-on-surface); overflow: hidden; }
-.code.is-open { display: block; animation: rise .35s var(--emph-dec); }
-@keyframes rise { from { opacity: 0; transform: translateY(-6px); } }
-.code-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0 16px; font: 500 11px var(--mono); letter-spacing: .06em; opacity: .7; }
-.code-head button { border: 0; background: none; cursor: pointer; font: 600 12px var(--font); color: inherit; padding: 4px 8px; border-radius: 8px; }
-.code-head button:hover { background: rgb(255 255 255 / .1); }
-.code pre { margin: 0; padding: 4px 16px 14px; max-height: 220px; overflow: auto; font: 11.5px/1.65 var(--mono); white-space: pre-wrap; word-break: break-all; }
 
 .type-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 16px; }
 .field { position: relative; flex: 1; min-width: 240px; max-width: 520px; }
@@ -277,27 +260,52 @@ input[type="range"] { accent-color: var(--primary); }
 .sub-head { display: flex; align-items: center; gap: 12px; margin: 32px 0 16px; font-size: 24px; line-height: 32px; font-weight: 700; }
 .sub-head small { font-size: 14px; font-weight: 500; color: var(--on-surface-variant); }
 
-.dialog { width: min(1180px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: var(--shape-xl); background: var(--surface-high); color: var(--on-surface); overflow: hidden; box-shadow: var(--elev-3); }
+.dialog { width: min(1320px, 96vw); height: min(860px, 94vh); max-height: none; padding: 0; border: 0; border-radius: var(--shape-xl); background: var(--surface-high); color: var(--on-surface); overflow: hidden; box-shadow: var(--elev-3); }
 .dialog::backdrop { background: var(--scrim); }
-.dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) 340px; animation: dlg .4s var(--emph-dec); }
-@keyframes dlg { from { opacity: 0; transform: scale(.94); } }
-.dlg-img { margin: 8px 0 8px 8px; border-radius: var(--shape-li); overflow: auto; max-height: calc(92vh - 16px); background: var(--surface-highest); }
-.dlg-img img { display: block; width: 100%; }
-.dlg-side { display: flex; flex-direction: column; gap: 12px; padding: 24px; overflow: auto; max-height: 92vh; }
+.dialog[open] { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); animation: dlg .3s var(--emph-dec); }
+@keyframes dlg { from { opacity: 0; transform: scale(.96); } }
+.dlg-main { min-height: 0; overflow: auto; padding: 16px 8px 16px 16px; }
+.dlg-parts:empty { display: none; }
+.dlg-parts { margin-bottom: 12px; }
+.dlg-live .live { border-radius: var(--shape-li); }
+.dlg-adjust { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 20px; margin-top: 12px; padding: 14px 16px; border-radius: var(--shape-l); background: var(--surface-container); }
+.adj { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 13px; font-weight: 500; color: var(--on-surface-variant); }
+.adj span { flex: none; min-width: 56px; }
+.adj input[type="range"] { flex: 1; min-width: 0; }
+.adj input[type="color"] { width: 48px; height: 32px; padding: 0; border: 1px solid var(--outline-variant); border-radius: var(--shape-s); background: none; cursor: pointer; }
+.adj output { width: 48px; text-align: right; font: 500 12px var(--mono); color: var(--on-surface); }
+.dlg-side { display: flex; flex-direction: column; min-height: 0; padding: 16px 20px 20px 16px; }
 .dlg-top { display: flex; justify-content: space-between; align-items: center; }
-.dlg-top span { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: var(--shape-s); background: var(--tertiary-container); color: var(--on-tertiary-container); font-size: 12px; font-weight: 600; }
-.dlg-side h3 { margin: 8px 0 0; font-size: 32px; line-height: 40px; font-weight: 800; }
-.dlg-side .zh { margin: 0; font-size: 16px; color: var(--on-surface-variant); }
-.dlg-side .desc { margin: 4px 0; font-size: 14px; line-height: 22px; color: var(--on-surface-variant); }
-.dlg-spec { display: grid; gap: 8px; margin: 0; }
-.dlg-spec div { padding: 10px 12px; border-radius: var(--shape-m); background: var(--surface-container); }
-.dlg-spec dt { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
-.dlg-spec dd { margin: 0; font-size: 13px; line-height: 19px; color: var(--on-surface); overflow-wrap: anywhere; }
-.dlg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.dlg-group { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: var(--shape-s); background: var(--tertiary-container); color: var(--on-tertiary-container); font-size: 12px; font-weight: 600; }
+.dlg-side h3 { margin: 4px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; }
+.dlg-side .zh { margin: 0; font-size: 14px; color: var(--on-surface-variant); }
+.dlg-side .desc { margin: 8px 0 0; max-height: 66px; overflow: auto; font-size: 14px; line-height: 22px; color: var(--on-surface-variant); }
+.dlg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 8px; }
+.dlg-tab { height: 32px; padding: 0 12px; border: 0; border-radius: var(--shape-s); background: transparent; color: var(--on-surface-variant); font-size: 13px; font-weight: 600; cursor: pointer; }
+.dlg-tab:hover { background: var(--surface-highest); }
+.dlg-tab[aria-selected="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.dlg-code, #code { flex: 1; min-height: 120px; margin: 0; overflow: auto; padding: 14px 16px; border-radius: var(--shape-l); background: #1D1B20; color: #E6E0E9; font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.dlg-actions { display: flex; gap: 8px; margin-top: 12px; }
+.dlg-actions > * { flex: 1; justify-content: center; }
+.live { position: relative; width: 100%; overflow: hidden; border-radius: var(--shape-li); background: var(--surface-high); }
+.live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+.live-err { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; color: var(--on-surface-variant); }
+.card-top { position: relative; }
+.card-tools { display: flex; justify-content: flex-end; margin-top: 8px; }
+.card-tools .stage-tools { position: static; }
+.card-tools .tool { background: var(--surface-container); color: var(--on-surface-variant); }
+.card-tools .tool:hover { background: var(--surface-highest); }
+.card.is-on .card-tools .tool { background: color-mix(in srgb, var(--on-secondary-container) 10%, transparent); color: var(--on-secondary-container); }
+.chip:disabled { opacity: .4; cursor: default; }
+.more { grid-column: 1 / -1; justify-self: center; height: 48px; margin-top: 8px; padding: 0 24px; display: inline-flex; align-items: center; gap: 12px; border: 0; border-radius: 24px; background: var(--secondary-container); color: var(--on-secondary-container); font-size: 15px; font-weight: 600; cursor: pointer; }
+.more:hover { background: var(--primary-container); color: var(--on-primary-container); }
+.more span { font-size: 13px; font-weight: 500; opacity: .75; }
+.site-top { background: var(--surface-high); }
+.dlg-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 13px; color: var(--on-surface-variant); }
+.dlg-links:empty { display: none; }
 .dlg-links a { height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--outline-variant); border-radius: var(--shape-s); color: var(--on-surface-variant); text-decoration: none; font-size: 13px; font-weight: 500; }
 .dlg-links a:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
-.dlg-id { font: 500 12px var(--mono); color: var(--on-surface-variant); }
-.dlg-pick { margin-top: auto; height: 56px; border: 0; border-radius: var(--shape-l); background: var(--primary-container); color: var(--on-primary-container); font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: border-radius .35s var(--spring); }
+.dlg-pick { height: 56px; border: 0; border-radius: var(--shape-l); background: var(--primary-container); color: var(--on-primary-container); font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: border-radius .35s var(--spring); }
 .dlg-pick:hover { border-radius: var(--shape-xl); }
 .dlg-pick[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 
@@ -306,20 +314,17 @@ input[type="range"] { accent-color: var(--primary); }
 .sheet {
   width: min(920px, 100%); margin-bottom: 8px; padding: 8px 24px 20px;
   border-radius: var(--shape-xl); background: var(--surface-low); box-shadow: var(--elev-3);
-  display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px;
+  display: none; gap: 10px;
 }
 .dock.is-open .sheet { display: grid; animation: sheet .4s var(--emph-dec); }
 @keyframes sheet { from { opacity: 0; transform: translateY(24px); } }
 .sheet-handle { grid-column: 1 / -1; justify-self: center; width: 32px; height: 4px; margin: 6px 0 4px; border-radius: 2px; background: var(--outline); opacity: .5; }
 .sheet h4 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--on-surface-variant); }
-.need { position: relative; display: block; }
-.need textarea { width: 100%; min-height: 120px; resize: vertical; padding: 26px 16px 12px; border: 1px solid var(--outline); border-radius: var(--shape-xs); background: transparent; font: 400 16px/24px var(--font); color: var(--on-surface); outline: 0; }
-.need textarea:focus { border: 2px solid var(--primary); padding: 25px 15px 11px; }
-.need span { position: absolute; left: 12px; top: -8px; padding: 0 4px; background: var(--surface-low); font-size: 12px; color: var(--on-surface-variant); }
-.need textarea:focus ~ span { color: var(--primary); }
 .text-btn { margin-top: 8px; height: 40px; padding: 0 12px; border: 0; border-radius: 20px; background: none; color: var(--primary); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .text-btn .ms { font-size: 18px; }
-.preview pre { margin: 0; max-height: 34vh; overflow: auto; padding: 14px 16px; border-radius: var(--shape-l); background: var(--surface-container); font: 12px/1.7 var(--mono); color: var(--on-surface); white-space: pre-wrap; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; }
+.sheet-head h4, .sheet-head .text-btn { margin: 0; }
+#code { max-height: 46vh; }
 
 .toolbar {
   display: flex; align-items: center; gap: 8px; max-width: min(920px, 100%);
@@ -368,12 +373,16 @@ input[type="range"] { accent-color: var(--primary); }
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
   .chip { flex: none; }
   .dock { left: 12px; right: 12px; bottom: 92px; }
-  .sheet { grid-template-columns: 1fr; padding: 8px 16px 16px; }
-  .dialog[open] { grid-template-columns: 1fr; overflow: auto; }
-  .dlg-img { margin: 8px 8px 0; max-height: none; }
-  .dlg-side { max-height: none; }
-  .efab span.lbl { display: none; }
-  .efab { padding: 0 16px; }
+  .sheet { padding: 8px 16px 16px; }
+  .dialog[open] { display: block; overflow: auto; }
+  .dlg-main { overflow: visible; padding: 12px 12px 0; }
+  .dlg-parts { margin-right: 0; }
+  .dlg-side { padding: 8px 12px 16px; }
+  .dlg-code { max-height: 46vh; }
+  .dlg-top .icon-btn { position: fixed; top: calc(3vh + 12px); right: calc(2vw + 12px); z-index: 2; background: var(--surface-highest); }
+  .chip, .tool { min-height: 40px; }
+  .toolbar .efab span.lbl { display: none; }
+  .toolbar .efab { padding: 0 16px; }
 }
 @media (max-width: 520px) {
   .grid--cmp, .grid--font { grid-template-columns: 1fr; }
@@ -405,7 +414,7 @@ input[type="range"] { accent-color: var(--primary); }
     <h1 class="brand">
       <img class="brand-mark brand-mark--on-light" src="assets/logo-mark.png" alt="" width="38" height="32">
       <img class="brand-mark brand-mark--on-dark" src="assets/logo-mark-light.png" alt="" width="38" height="32">
-      <span><b>UIStance</b> 讓你的 AI 懂你要的設計</span>
+      <span><b>UIStance</b> 看到喜歡的就複製程式碼</span>
     </h1>
     <label class="searchbar">
       <span class="ms">search</span>
@@ -419,7 +428,7 @@ input[type="range"] { accent-color: var(--primary); }
       <div class="sec-shape" data-shape="cookie" data-tone="primary"><span class="ms fill">space_dashboard</span></div>
       <div>
         <h2>版型<small data-count="templates"></small></h2>
-        <p>整體視覺方向。點縮圖看大圖和設計規格；加入多個時，第一個是主方向。</p>
+        <p>整套視覺風格。點縮圖看完整頁面，可以複製整頁，也可以只拿導覽、卡片、按鈕其中一塊。</p>
       </div>
     </div>
     <div class="chips" data-chips="templates"></div>
@@ -431,9 +440,10 @@ input[type="range"] { accent-color: var(--primary); }
       <div class="sec-shape" data-shape="clover" data-tone="tertiary"><span class="ms fill">widgets</span></div>
       <div>
         <h2>元件<small data-count="components"></small></h2>
-        <p>上半部可以直接操作。程式碼就是畫面上這顆元件的 HTML 和 CSS。</p>
+        <p>上半部可以直接操作。「複製」拿到能直接貼上的完整程式碼，「程式碼」可以分開看 HTML、CSS、JS、React。</p>
       </div>
     </div>
+    <div class="chips" data-sources="components"></div>
     <div class="chips" data-chips="components"></div>
     <div class="grid grid--cmp" data-list="components"></div>
   </section>
@@ -443,7 +453,7 @@ input[type="range"] { accent-color: var(--primary); }
       <div class="sec-shape" data-shape="flower" data-tone="secondary"><span class="ms fill">match_case</span></div>
       <div>
         <h2>字型<small data-count="fonts"></small></h2>
-        <p>全部真的載入。輸入自己的文字試排，滑桿調字重。</p>
+        <p>輸入自己的文字試排，滑桿調字重。「複製」拿到載入字型的 CSS。</p>
       </div>
     </div>
     <div class="type-tools">
@@ -461,9 +471,10 @@ input[type="range"] { accent-color: var(--primary); }
       <div class="sec-shape" data-shape="burst" data-tone="primary"><span class="ms fill">animation</span></div>
       <div>
         <h2>動畫<small data-count="motions"></small></h2>
-        <p>進場類按重播再看一次；標「滑過」的移上去看；「循環」會一直播。</p>
+        <p>滑鼠移上去、點擊或捲動看效果。GSAP 類的程式碼已經附上要載入的套件。</p>
       </div>
     </div>
+    <div class="chips" data-sources="motions"></div>
     <div class="chips" data-chips="motions"></div>
     <div class="grid grid--mo" data-list="motions"></div>
   </section>
@@ -473,53 +484,55 @@ input[type="range"] { accent-color: var(--primary); }
       <div class="sec-shape" data-shape="cookie12" data-tone="secondary"><span class="ms fill">collections_bookmark</span></div>
       <div>
         <h2>網站<small data-count="sites"></small></h2>
-        <p>可以進站挑設計的參考網站。點卡片開新分頁，挑幾個喜歡的、記下它的具體取捨，再回來照著做。</p>
+        <p>元件、風格和靈感的來源網站，點卡片開新分頁。</p>
       </div>
     </div>
     <div class="grid grid--sites" data-list="sites"></div>
   </section>
 </div>
 
-<dialog class="dialog" id="lightbox">
-  <div class="dlg-img"><img alt=""></div>
+<dialog class="dialog" id="detail" aria-label="預覽與程式碼">
+  <div class="dlg-main">
+    <div class="chips dlg-parts"></div>
+    <div class="dlg-live"></div>
+    <div class="dlg-adjust" hidden></div>
+    <div class="dlg-links"></div>
+  </div>
   <div class="dlg-side">
     <div class="dlg-top"><span class="dlg-group"></span><button class="icon-btn sl" type="button" data-close aria-label="關閉"><span class="ms">close</span></button></div>
     <h3 class="dlg-title"></h3>
     <p class="zh"></p>
     <p class="desc"></p>
-    <dl class="dlg-spec"></dl>
-    <div class="dlg-links"></div>
-    <code class="dlg-id"></code>
-    <button type="button" class="dlg-pick" aria-pressed="false"><span class="ms">add</span><span class="lbl">加入</span></button>
+    <div class="dlg-tabs" role="tablist" aria-label="程式碼檔案"></div>
+    <pre class="dlg-code" tabindex="0"></pre>
+    <div class="dlg-actions">
+      <button type="button" class="efab dlg-copy"><span class="ms">content_copy</span>複製</button>
+      <button type="button" class="dlg-pick" data-pick="" aria-pressed="false"><span class="ms">add</span><span class="lbl">加入已選</span></button>
+    </div>
   </div>
 </dialog>
 
 <div class="dock" id="dock">
-  <div class="sheet" aria-label="需求與提示詞">
+  <div class="sheet" aria-label="已選項目的程式碼">
     <div class="sheet-handle"></div>
-    <div>
-      <label class="need">
-        <textarea id="need" placeholder="xx 管理系統的網頁，桌機、手機、平板都要"></textarea>
-        <span>要做什麼</span>
-      </label>
+    <div class="sheet-head">
+      <h4>已選項目的程式碼</h4>
       <button class="text-btn" type="button" id="clear"><span class="ms">delete_sweep</span>清空已選</button>
     </div>
-    <div class="preview">
-      <h4>提示詞預覽</h4>
-      <pre id="prompt"></pre>
-    </div>
+    <pre id="code"></pre>
   </div>
   <div class="toolbar" role="toolbar" aria-label="已選項目">
     <div class="count" aria-label="已選數量"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape-path="cookie12"/></svg><b id="dock-n">0</b></div>
     <div class="picked" id="picked"></div>
-    <button class="tonal" type="button" id="dock-more" aria-expanded="false" aria-label="需求與預覽"><span class="ms">expand_less</span></button>
-    <button class="efab" type="button" id="copy"><span class="ms">content_copy</span><span class="lbl">複製提示詞</span></button>
+    <button class="tonal" type="button" id="dock-more" aria-expanded="false" aria-label="看程式碼"><span class="ms">expand_less</span></button>
+    <button class="efab" type="button" id="copy" aria-label="複製全部程式碼"><span class="ms">content_copy</span><span class="lbl">複製全部程式碼</span></button>
   </div>
 </div>
 
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
 <script src="catalog.js"></script>
+<script src="behaviors.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

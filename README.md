@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-skill-1B32E0">
   <img src="https://img.shields.io/badge/works%20with-any%20LLM-111111">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-111111">
-  <img src="https://img.shields.io/badge/型錄-版型50%20·%20元件%20·%20字型%20·%20動畫-1B32E0">
+  <img src="https://img.shields.io/badge/型錄-版型%20·%20元件%20·%20字型%20·%20動畫-1B32E0">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" alt="在型錄裡往下滑、點選幾個樣板，右下角自動組出給 AI 的提示詞" width="820">
+  <img src="assets/showcase.png" alt="型錄的版型區，每張卡都能預覽和複製程式碼" width="820">
 </p>
 
 ---
@@ -70,7 +70,7 @@ cp -r UIStance/.claude/skills/uistance ~/.claude/skills/
 npm run showcase          # 等同 python3 -m http.server --bind 0.0.0.0 --directory . 8787
 ```
 
-瀏覽器開 `http://localhost:8787/showcase/`（同網域的手機、平板用主機 IP 一樣能開）。往下滑，點選你要的版型、元件、字型、動畫——可以複選，第一個是主方向，其他只借局部特徵。右下角會即時組出一段提示詞，複製貼回對話就好。AI 會照你挑的方向＋鐵則去做。
+瀏覽器開 `http://localhost:8787/showcase/`（同網域的手機、平板用主機 IP 一樣能開）。每張卡都能試玩，按「複製」拿到可以直接貼上的程式碼，按「程式碼」分開看 HTML、CSS、JS、React。選好幾個之後，底部工具列可以一次複製全部，貼回對話請 AI 照這些程式碼整合進你的專案。
 
 **B. 直接指名範例**
 
@@ -117,13 +117,12 @@ npm run showcase          # 等同 python3 -m http.server --bind 0.0.0.0 --direc
 
 `showcase/` 是一個純前端的可互動型錄（開 `npm run showcase`）：
 
-- **版型** 50 種整體視覺方向，縮圖是真網站截圖，點開看大圖與設計規格
-- **元件** 可直接操作，右上角 CODE 是這顆元件的 HTML／CSS
-- **字型** 真的載入，可試排、調字重；另有配對建議
-- **動畫** 進場 / hover / loop 示範，附時長與曲線建議
-
-挑好的項目會在右下角組成一段結構化提示詞，交給 AI 當設計方向。
+- **版型** 154 種視覺風格，可以複製整頁，也可以只拿導覽、主視覺、卡片、按鈕或輸入框
+- **元件** 550 多個，直接操作；程式碼有 HTML／CSS／JS，或 React + Tailwind
+- **字型** 可試排、調字重，複製出來是載入字型的 CSS；另有配對建議
+- **動畫** 110 多個進場、文字、捲動、背景效果
+- **網站** 其他值得逛的元件庫和靈感網站
 
 ## 授權
 
-MIT
+UIStance 自己的內容是 MIT。`showcase/library/open/` 轉自 StyleKit、Lucian UX/UI Prompt 和 SunUI 的免費區塊，都是 MIT，原作者和授權全文在 [LICENSES.md](showcase/library/open/LICENSES.md)。複製出去的程式碼第一行是來源註記，請保留。
