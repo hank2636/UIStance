@@ -126,7 +126,7 @@
   };
 
   const closeTag = s => s.replace(/<\/(script|style)/gi, '<\\/$1');
-  const FIT = `(()=>{const box=document.getElementById('fit');const fit=()=>{if(innerWidth<=PAD||innerHeight<=PAD)return;box.style.zoom=1;let w=box.scrollWidth,h=box.scrollHeight;for(const c of box.children){const r=c.getBoundingClientRect();w=Math.max(w,r.width);h=Math.max(h,r.height)}const z=Math.min(1,(innerWidth-PAD)/w,(innerHeight-PAD)/h);if(z<1)box.style.zoom=Math.max(z,.3)};addEventListener('resize',fit);addEventListener('load',()=>{fit();setTimeout(fit,400)})})();`;
+  const FIT = `(()=>{const box=document.getElementById('fit');const fit=()=>{if(innerWidth<=PAD||innerHeight<=PAD)return;box.style.zoom=1;let w=box.scrollWidth,h=box.scrollHeight;for(const c of box.children){const r=c.getBoundingClientRect();w=Math.max(w,r.width);h=Math.max(h,r.height)}const z=Math.min(1,(innerWidth-PAD)/w,(innerHeight-PAD)/h);if(z<1)box.style.zoom=Math.max(z,.3);else if(GROW)box.style.zoom=grow()};const clipped=e=>{for(let p=e.parentElement;p&&p!==box;p=p.parentElement)if(getComputedStyle(p).overflow!=='visible')return true};const grow=()=>{box.style.translate='';let l=1e9,t=1e9,R=0,B=0;for(const e of box.querySelectorAll('*')){const r=e.getBoundingClientRect();if(!r.width||!r.height||clipped(e))continue;l=Math.min(l,r.left);t=Math.min(t,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}const z=Math.max(1,Math.min(2.4,innerWidth*.8/(R-l),innerHeight*.84/(B-t))),x=innerWidth/2-(l+R)/2,y=innerHeight/2-(t+B)/2;if(Math.abs(x)>4||Math.abs(y)>4)box.style.translate=x+'px '+y+'px';for(const d of box.querySelectorAll('dialog'))d.style.zoom=1/z;return z};addEventListener('resize',fit);addEventListener('load',()=>{fit();setTimeout(fit,400)})})();`;
   const GUARD = `addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()});addEventListener('submit',e=>e.preventDefault());`;
 
   const PHOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d99a6"/><stop offset="1" stop-color="#4b5563"/></linearGradient></defs><path fill="url(#a)" d="M0 0h1200v800H0z"/><path fill="#fff" opacity=".12" d="M0 800 380 380l240 260 200-190 380 350z"/><circle cx="900" cy="220" r="70" fill="#fff" opacity=".18"/></svg>').replace(/'/g, '%27')}`;
@@ -145,7 +145,7 @@
     const css = [], tail = [];
     let markup = data.html || '<div id="root"></div>';
     let bg = data.bg || (dark ? '#141218' : '#F7F2FA');
-    let pad = 24, full = item.w || /^404-/.test(item.id.slice(3)) || item.g === '背景';
+    let pad = 24, full = item.w || /^404-/.test(item.id.slice(3)) || (item.g === '背景' && item.s !== 'uistance');
     if (item.s === 'stylekit') {
       const p = part && data.parts.find(x => x.k === part);
       css.push(cssPhotos(p ? `${data.css}\n${p.css}` : data.css), cssPhotos(data.global));
@@ -170,7 +170,7 @@
     const layout = full
       ? 'body{margin:0;min-height:100vh}#fit{min-height:100vh;display:grid;align-content:center}'
       : `body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden}#fit{display:grid;place-items:center;min-width:0;max-width:100vw${data.bundle ? ';width:calc(100vw - 32px)' : ''}}#root{width:100%}`;
-    const fit = full ? '' : `<script>${FIT.replaceAll('PAD', pad)}<\/script>`;
+    const fit = full ? '' : `<script>${FIT.replaceAll('PAD', pad).replace('GROW', String(item.s === 'uistance'))}<\/script>`;
     return `<!doctype html><html lang="zh-Hant" class="${scheme}" data-theme="${scheme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${closeTag(css.join('\n'))}</style><style>${layout}html,body{background:${bg};overflow-x:clip}body{font-family:system-ui,"Noto Sans TC",sans-serif}</style><script>${GUARD}<\/script></head><body><div id="fit">${body}</div>${tail.join('')}${fit}</body></html>`;
   };
 
