@@ -181,7 +181,27 @@
   for (const [kind, render] of Object.entries(renderers)) {
     $(`[data-list="${kind}"]`).append(...KINDS[kind].items.map(render), el('div', { class: 'empty', hidden: true }));
   }
-  for (const node of $$('[data-count]')) node.textContent = KINDS[node.dataset.count].items.length;
+
+  const renderSite = s => el('a', {
+    class: 'card site-card', href: s.url, target: '_blank', rel: 'noopener noreferrer',
+    'data-id': s.id, 'data-group': groupOf(s),
+    'data-search': searchText(s.id, s.name, s.zh, s.desc, groupOf(s), (s.tags || []).join(' ')),
+  },
+    el('div', { class: 'site-top' },
+      el('span', { class: 'site-logo' }, s.name[0]),
+      el('span', { class: 'tag' }, s.group),
+      el('span', { class: 'site-go' }, icon('open_in_new'))),
+    el('div', { class: 'site-body' },
+      el('h3', { class: 'card-name' }, s.name, s.zh ? el('small', {}, s.zh) : null),
+      el('p', { class: 'site-desc' }, s.desc),
+      s.best ? el('p', { class: 'site-best' }, icon('ads_click'), el('span', {}, s.best)) : null,
+      (s.tags && s.tags.length) ? el('div', { class: 'card-spec' }, s.tags.map(t => el('span', {}, t))) : null,
+      s.note ? el('p', { class: 'site-note' }, icon('info'), el('span', {}, s.note)) : null,
+      el('span', { class: 'site-cta' }, '前往挑設計', icon('arrow_forward'))));
+  const siteList = $('[data-list="sites"]');
+  if (siteList) siteList.append(...(DATA.sites || []).map(renderSite), el('div', { class: 'empty', hidden: true }));
+
+  for (const node of $$('[data-count]')) node.textContent = (KINDS[node.dataset.count]?.items || DATA[node.dataset.count] || []).length;
 
   const active = {};
   for (const box of $$('[data-chips]')) {
@@ -232,7 +252,7 @@
       for (const a of $$('.rail-item')) a.classList.toggle('is-current', a.dataset.sec === en.target.id);
     }
   }, { rootMargin: '-30% 0px -65% 0px' });
-  ['templates', 'components', 'fonts', 'motions'].forEach(id => io.observe(document.getElementById(id)));
+  ['templates', 'components', 'fonts', 'motions', 'sites'].forEach(id => io.observe(document.getElementById(id)));
 
   const themeBtn = $('#theme');
   const isDark = () => document.documentElement.dataset.theme

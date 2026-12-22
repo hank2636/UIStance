@@ -1,4 +1,28 @@
 window.UISTANCE = {
+sites: [
+  {
+    id: 'site.memorables',
+    name: 'Memorables',
+    zh: '動態設計典藏',
+    url: 'https://memorabl.es/',
+    group: '精選策展',
+    desc: '手工精選、以動態為主的設計靈感庫，涵蓋 Web／介面／Motion／3D／品牌／字體，多數用影片呈現真實互動與 timing，看得到靜圖藏起來的設計決定。',
+    best: '互動網頁、kinetic typography、品牌識別、WebGL／3D',
+    tags: ['動態為主', '品牌/互動網頁', '可依工具標籤', '有 MCP'],
+    note: '偏消費端高裝飾風；內部工具借版面與互動取捨就好，別整包照搬裝飾。',
+  },
+  {
+    id: 'site.pinterest',
+    name: 'Pinterest',
+    zh: '視覺探索・Mood Board',
+    url: 'https://www.pinterest.com/',
+    group: '通用探索',
+    desc: '搜關鍵字抓海量圖片、釘成 mood board。定氛圍、配色、版面方向最快的地方，搜具體詞最有效（dashboard UI、login page、color palette dark…）。',
+    best: '定大方向：氛圍、配色、版面、字型感覺',
+    tags: ['量大廣泛', '氛圍/配色', '需登入深用', '靜態截圖'],
+    note: '多為 concept 轉載，好看≠做得出；這裡「AI 感平均值」最多，別被帶偏，細節取捨回查參考卡與 Memorables。',
+  },
+],
 templates: [
   {
     "id": "tpl.style.flat",

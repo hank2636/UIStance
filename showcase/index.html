@@ -185,6 +185,27 @@ button { font: inherit; color: inherit; }
 .card.is-on .card-spec span { background: color-mix(in srgb, var(--on-secondary-container) 10%, transparent); color: var(--on-secondary-container); }
 .card.is-on .card-name small, .card.is-on .card-desc { color: var(--on-secondary-container); }
 
+.grid--sites { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.site-card { padding: 8px; text-decoration: none; color: var(--on-surface); }
+.site-card:hover { background: var(--surface-container); }
+.site-top { position: relative; display: flex; align-items: center; gap: 10px; height: 88px; padding: 0 14px; border-radius: var(--shape-li); background: linear-gradient(135deg, var(--primary-container), var(--surface-high)); overflow: hidden; }
+.site-logo { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--surface-lowest); color: var(--primary); font: 800 22px/1 var(--font); }
+.site-top .tag { height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: var(--shape-s); background: color-mix(in srgb, var(--surface-lowest) 72%, transparent); color: var(--on-surface); font: 600 12px/1 var(--font); }
+.site-go { margin-left: auto; width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--surface-lowest); color: var(--on-surface-variant); transition: transform .3s var(--spring), color .2s; }
+.site-card:hover .site-go { transform: translate(2px, -2px); color: var(--primary); }
+.site-go .ms { font-size: 20px; }
+.site-body { padding: 14px 12px 12px 14px; }
+.site-body .card-name { margin: 0 0 6px; }
+.site-desc { margin: 0; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+.site-best, .site-note { display: flex; gap: 6px; margin: 10px 0 0; font-size: 12.5px; line-height: 18px; }
+.site-best { color: var(--on-surface); }
+.site-note { color: var(--on-surface-variant); }
+.site-best .ms, .site-note .ms { font-size: 18px; flex: none; }
+.site-best .ms { color: var(--primary); }
+.site-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; font: 700 13px/1 var(--font); color: var(--primary); }
+.site-cta .ms { font-size: 18px; transition: transform .3s var(--spring); }
+.site-card:hover .site-cta .ms { transform: translateX(3px); }
+
 .pick { grid-row: 1 / span 2; grid-column: 2; position: relative; width: 44px; height: 44px; display: grid; place-items: center; color: var(--on-surface-variant); }
 .pick svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pick .ring { fill: none; stroke: var(--outline); stroke-width: 1.5; transition: opacity .2s; }
@@ -372,6 +393,7 @@ input[type="range"] { accent-color: var(--primary); }
     <a class="rail-item" href="#components" data-sec="components"><span class="rail-ind"><span class="ms">widgets</span></span>元件</a>
     <a class="rail-item" href="#fonts" data-sec="fonts"><span class="rail-ind"><span class="ms">match_case</span></span>字型</a>
     <a class="rail-item" href="#motions" data-sec="motions"><span class="rail-ind"><span class="ms">animation</span></span>動畫</a>
+    <a class="rail-item" href="#sites" data-sec="sites"><span class="rail-ind"><span class="ms">collections_bookmark</span></span>網站</a>
   </div>
   <div class="rail-foot">
     <button class="icon-btn sl" type="button" id="theme" aria-label="切換深淺色"><span class="ms">dark_mode</span></button>
@@ -444,6 +466,17 @@ input[type="range"] { accent-color: var(--primary); }
     </div>
     <div class="chips" data-chips="motions"></div>
     <div class="grid grid--mo" data-list="motions"></div>
+  </section>
+
+  <section class="sec" id="sites">
+    <div class="sec-head">
+      <div class="sec-shape" data-shape="cookie12" data-tone="secondary"><span class="ms fill">collections_bookmark</span></div>
+      <div>
+        <h2>網站<small data-count="sites"></small></h2>
+        <p>可以進站挑設計的參考網站。點卡片開新分頁，挑幾個喜歡的、記下它的具體取捨，再回來照著做。</p>
+      </div>
+    </div>
+    <div class="grid grid--sites" data-list="sites"></div>
   </section>
 </div>
 
